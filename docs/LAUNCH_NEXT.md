@@ -25,41 +25,57 @@ or clicks.
 
 ### 1. Finish the test-order round _(Owner, 5 min)_
 
-- ☐ Confirm `/track` listed all three test orders for the test email.
-- ☐ Archive the three test orders in the CRM admin (Leads → each order's menu,
-  or the toolbar's bulk archive) so they stay out of reports.
+- ☐ Confirm `/track` listed all three test orders for the test email. Not
+  confirmed: the mobile order used a second email, `/track` lists only one
+  email's orders, and it hides archived ones.
+- ☑ Archive the three test orders in the CRM admin so they stay out of reports.
+  Done 2026-11-28 with the owner's approval; they can be restored from the
+  Archive tab.
 
 ### 2. Search engines _(Owner, 10 min; Claude can check afterwards)_
 
-- ☐ Google Search Console: add the **Domain** property `canadianplans.com`,
+- ☑ Google Search Console: add the **Domain** property `canadianplans.com`,
   verify with the TXT record in Cloudflare DNS, submit `sitemap.xml`, and
-  request indexing of `https://canadianplans.com/`.
-- ☐ Bing Webmaster Tools: **Import from Google Search Console**.
+  request indexing of `https://canadianplans.com/`. Done 2026-11-28 in the
+  `cadianplans@gmail.com` account: sitemap read with success (42 pages), live
+  test says the home page can be indexed, indexing requested. Google's last
+  crawl (18 November) still showed `noindex`.
+- ☑ Bing Webmaster Tools: **Import from Google Search Console**. Done
+  2026-11-28; the sitemap did not appear after the import, so it was submitted
+  by hand.
 - Done when both show the sitemap as read without errors.
+- ☐ Check that Bing's sitemap status is no longer **Processing** (it was on
+  2026-11-28, with no errors or warnings).
 
 ### 3. Credit-check consent text _(Both, 15 min)_
 
-Mobile orders still record the placeholder version `TEST-credit-check-v1`
-(`apps/site-1/src/site.config.ts`, `legal.creditCheckConsentVersion`).
+The owner approved the text as written on 2026-11-28. Mobile orders record
+`credit-check-2026-11-v1` once this change is merged and deployed
+(`apps/site-1/src/site.config.ts`, `legal.creditCheckConsentVersion`). The text
+lives in `apps/site-1/content/order-forms.ts`.
 
-- ☐ Claude shows the owner the consent text the mobile form displays (the copy
-  lives in `apps/site-1/content/order-forms.ts`).
-- ☐ The owner approves it as written or gives new wording.
-- ☐ Claude sets a real version (for example `credit-check-2026-11-v1`), updates
-  the tests that name the version, runs unit and browser tests, opens a PR.
+- ☑ Claude shows the owner the consent text the mobile form displays.
+- ☑ The owner approves it as written.
+- ☑ Claude sets the version, updates the test that names it, runs unit and
+  browser tests, opens a PR.
+- ☐ Owner: merge the PR.
 
 ### 4. Resend delivery reports _(Both, 15 min)_
 
-Resend posts delivery and bounce events to the backend, which refuses them
-(`401` on `/api/v1/webhooks/resend/:selector`) because `MACHINE_REGISTRY_JSON`
-on Railway has no Resend webhook entry. Emails still send; bounces and
-deliveries are just not recorded on the lead.
+Working since 2026-11-28. Resend posts delivery, bounce, complaint and failure
+events to `/api/v1/webhooks/resend/resend-site-1`; the backend matches them to
+the `resend-site-1` entry in the `webhooks` list of `MACHINE_REGISTRY_JSON` on
+Railway.
 
-- ☐ Owner: in the Canadian Plans Resend account, open the webhook that points at
-  the backend and copy its signing secret into the password manager.
-- ☐ Claude: add the webhook entry to `MACHINE_REGISTRY_JSON` (format in the CRM's
-  `docs/ENV.md`); the owner pastes the secret on Railway, never in chat.
-- Done when a new email's delivery shows on its lead and the log has no `401`.
+- ☑ Webhook entry added on Railway and deployed; webhook enabled in Resend (it
+  had been disabled).
+- ☑ A replayed delivery from 26 November answered `200 applied`, and that email
+  shows `delivered` in the database.
+- ☐ Check that the next new email also becomes `delivered`, with no `401` in the
+  log. The other four emails of 26 November still show `sent`.
+- When changing a Railway variable, press **Deploy** on the pending change.
+  **Redeploy** keeps the old value. Keep the entry's `providerAccount`
+  (`canadianplans-resend`): another account stops the site's mail.
 
 ### 5. Rename the Railway project _(Owner, 1 min)_
 
@@ -85,7 +101,10 @@ deliveries are just not recorded on the lead.
 
 ### 8. Can wait
 
-- ☐ Lawyer's reply on terms v2 and privacy v3 (OPEN_INPUTS #24).
+- ☐ Lawyer's reply on terms v2 and privacy v3 (OPEN_INPUTS #24). Ask about this
+  too: terms §6 and privacy §1 say we ask for a copy of government ID for mobile
+  plans, but the mobile order form collects none, and the approved consent text
+  does not say when it is asked for or who runs the check.
 - ☐ Branded covers for the 10 guides still on a placeholder
   (`apps/site-1/content/guide-covers.ts`).
 - ☐ Backups: revisit before the customer base grows (CRM
@@ -96,6 +115,8 @@ deliveries are just not recorded on the lead.
 
 ## Useful facts for the next session
 
+- CRM admin: <https://apex.canadianplans.com>. The project's `vercel.app`
+  address shows the same sign-in page, but the backend refuses it.
 - Supabase project `canadianplans` (`ixbhodlvfyxjctpsjibj`); the site's
   workspace id is `60942550-3167-41dd-9256-c712cd8a7bc5`. Read-only SQL against
   `app.leads`, `app.email_messages`, `app.outbox_jobs` and `app.automations`
