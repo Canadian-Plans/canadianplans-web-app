@@ -25,19 +25,27 @@ or clicks.
 
 ### 1. Finish the test-order round _(Owner, 5 min)_
 
-- ☐ Confirm `/track` listed all three test orders for the test email.
-- ☐ Archive the three test orders in the CRM admin (Leads → each order's menu,
-  or the toolbar's bulk archive) so they stay out of reports. None was archived
-  on 2026-11-28.
+- ☐ Confirm `/track` listed all three test orders for the test email. Not
+  confirmed: the mobile order used a second email, `/track` lists only one
+  email's orders, and it hides archived ones.
+- ☑ Archive the three test orders in the CRM admin so they stay out of reports.
+  Done 2026-11-28 with the owner's approval; they can be restored from the
+  Archive tab.
 
 ### 2. Search engines _(Owner, 10 min; Claude can check afterwards)_
 
-- ☐ Google Search Console: add the **Domain** property `canadianplans.com`,
+- ☑ Google Search Console: add the **Domain** property `canadianplans.com`,
   verify with the TXT record in Cloudflare DNS, submit `sitemap.xml`, and
-  request indexing of `https://canadianplans.com/`.
-- ☐ Bing Webmaster Tools: **Import from Google Search Console**.
+  request indexing of `https://canadianplans.com/`. Done 2026-11-28 in the
+  `cadianplans@gmail.com` account: sitemap read with success (42 pages), live
+  test says the home page can be indexed, indexing requested. Google's last
+  crawl (18 November) still showed `noindex`.
+- ☑ Bing Webmaster Tools: **Import from Google Search Console**. Done
+  2026-11-28; the sitemap did not appear after the import, so it was submitted
+  by hand.
 - Done when both show the sitemap as read without errors.
-- On 2026-11-28 DNS had no Google verification record yet.
+- ☐ Check that Bing's sitemap status is no longer **Processing** (it was on
+  2026-11-28, with no errors or warnings).
 
 ### 3. Credit-check consent text _(Both, 15 min)_
 
@@ -54,32 +62,20 @@ lives in `apps/site-1/content/order-forms.ts`.
 
 ### 4. Resend delivery reports _(Both, 15 min)_
 
-Resend posts delivery and bounce events to the backend, which refuses them
-(`401` on `/api/v1/webhooks/resend/:selector`) because `MACHINE_REGISTRY_JSON`
-on Railway has no Resend webhook entry. Emails still send; bounces and
-deliveries are just not recorded on the lead.
+Working since 2026-11-28. Resend posts delivery, bounce, complaint and failure
+events to `/api/v1/webhooks/resend/resend-site-1`; the backend matches them to
+the `resend-site-1` entry in the `webhooks` list of `MACHINE_REGISTRY_JSON` on
+Railway.
 
-- ☐ Owner: in the Canadian Plans Resend account, open the webhook that points at
-  the backend, check that it is still enabled (on 2026-11-28 the logs showed one
-  post since 2026-11-26, for the first of five emails) and copy its signing
-  secret into the password manager.
-- ☐ Owner: add this to the `webhooks` list of `MACHINE_REGISTRY_JSON` on
-  Railway, keeping the other entries, and paste the secret there, never in chat.
-  Keep `providerAccount` as written: it matches the emails already sent, and the
-  CRM's `docs/ENV.md` warns that another account stops the site's mail.
-
-  ```json
-  {
-    "selector": "resend-site-1",
-    "provider": "resend",
-    "providerAccount": "canadianplans-resend",
-    "workspaceId": "60942550-3167-41dd-9256-c712cd8a7bc5",
-    "actorId": "8e8ea263-d0bd-4894-903d-e952844189c2",
-    "verificationSecret": "<signing secret, starts whsec_>"
-  }
-  ```
-
-- Done when a new email's delivery shows on its lead and the log has no `401`.
+- ☑ Webhook entry added on Railway and deployed; webhook enabled in Resend (it
+  had been disabled).
+- ☑ A replayed delivery from 26 November answered `200 applied`, and that email
+  shows `delivered` in the database.
+- ☐ Check that the next new email also becomes `delivered`, with no `401` in the
+  log. The other four emails of 26 November still show `sent`.
+- When changing a Railway variable, press **Deploy** on the pending change.
+  **Redeploy** keeps the old value. Keep the entry's `providerAccount`
+  (`canadianplans-resend`): another account stops the site's mail.
 
 ### 5. Rename the Railway project _(Owner, 1 min)_
 
@@ -119,6 +115,8 @@ deliveries are just not recorded on the lead.
 
 ## Useful facts for the next session
 
+- CRM admin: <https://apex.canadianplans.com>. The project's `vercel.app`
+  address shows the same sign-in page, but the backend refuses it.
 - Supabase project `canadianplans` (`ixbhodlvfyxjctpsjibj`); the site's
   workspace id is `60942550-3167-41dd-9256-c712cd8a7bc5`. Read-only SQL against
   `app.leads`, `app.email_messages`, `app.outbox_jobs` and `app.automations`
