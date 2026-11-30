@@ -168,7 +168,7 @@ try {
     await cookie.evaluate(() => globalThis.document.fonts.ready);
     await cookie.addStyleTag({ content: 'nextjs-portal{visibility:hidden;}' });
     assert.equal(await cookie.evaluate((k) => localStorage.getItem(k), key), null);
-    assert.equal(await cookie.locator('script#umami').count(), 0);
+    assert.equal(await cookie.locator('script#cp-umami-script').count(), 0);
     await cookie.screenshot({ path: resolve(evidence, `cookie-banner-${width}.png`) });
     records.push({
       name: 'banner',
