@@ -5,7 +5,10 @@ vi.mock('server-only', () => ({}));
 
 /** Minimal in-memory stand-in for the httpOnly draft cookie. */
 const jar = new Map<string, string>();
+/** Request headers the hosting proxy set (Vercel's x-real-ip and country). */
+const incoming = new Map<string, string>();
 vi.mock('next/headers', () => ({
+  headers: async () => new Headers([...incoming]),
   cookies: async () => ({
     get: (name: string) => {
       const value = jar.get(name);
@@ -46,7 +49,7 @@ const LEAD_A = '11111111-1111-4111-8111-111111111111';
 const LEAD_B = '22222222-2222-4222-8222-222222222222';
 const PRODUCT_ID = '33333333-3333-4333-8333-333333333333';
 const TERMS = 'terms-2026-10-v2';
-const CONSENT = 'privacy-2026-11-v4';
+const CONSENT = 'privacy-2026-11-v5';
 const CREDIT_CHECK = 'TEST-credit-check-v1';
 const FIRST_CONSENT_AT = '2026-10-20T12:00:00.000Z';
 
@@ -181,6 +184,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
+  incoming.clear();
 });
 
 describe('saveDetails for a SIM order (a resumable draft)', () => {
@@ -863,6 +868,35 @@ describe('requestCallback', () => {
 });
 
 describe('submitOrder for a SIM order', () => {
+  it('sends where the order was placed from, read from the Vercel proxy only', async () => {
+    vi.stubEnv('VERCEL', '1');
+    incoming.set('x-real-ip', '203.0.113.7');
+    incoming.set('x-vercel-ip-country', 'CA');
+    // A browser-supplied forwarding header is never what is sent.
+    incoming.set('x-forwarded-for', '198.51.100.99');
+    await startSimDraft();
+    leadsUpdate.mockResolvedValue({ lead: { id: LEAD_A, externalRef: 'MS-8' } });
+    await submitOrder(submitInput(simDetails));
+    expect(leadsUpdate.mock.calls[0]?.[1]).toMatchObject({
+      submit: true,
+      submittedFrom: { ip: '203.0.113.7', country: 'CA' },
+    });
+  });
+
+  it('sends no origin outside Vercel, and none with a callback request', async () => {
+    incoming.set('x-real-ip', '203.0.113.7');
+    await startSimDraft();
+    leadsUpdate.mockResolvedValue({ lead: { id: LEAD_A, externalRef: 'MS-9' } });
+    await submitOrder(submitInput(simDetails));
+    expect(leadsUpdate.mock.calls[0]?.[1]).not.toHaveProperty('submittedFrom');
+
+    vi.stubEnv('VERCEL', '1');
+    leadsCreate.mockResolvedValue({ lead: { id: LEAD_B }, draftGrant: null });
+    await startSimDraft();
+    await requestCallback({ details: simDetails, turnstileToken: 'callback-proof' });
+    expect(leadsCreate.mock.calls.at(-1)?.[0]).not.toHaveProperty('submittedFrom');
+  });
+
   it('submits the draft with its grant, the idempotency key and both consent versions', async () => {
     await startSimDraft();
     const key = draftKey();

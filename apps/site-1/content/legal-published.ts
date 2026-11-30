@@ -173,7 +173,7 @@ const privacyBody: readonly LegalBlock[] = [
     'Wish list: if we do not yet serve your province, your email address and the plans you are interested in, if you choose to leave them.',
   ),
   paragraph(
-    'We also record the date, time and version of the terms and consents you accepted, so we can show the basis on which we contacted you.',
+    'We also record the date, time and version of the terms and consents you accepted, so we can show the basis on which we contacted you. When you place an order, we also record the IP address it was placed from and the country that address is in, and keep them with your order, to help us detect and prevent fraudulent orders. Only staff who handle orders can see them.',
   ),
   paragraph(
     'Information collected automatically. Like most websites, our site and hosting provider receive standard technical information such as IP address, browser type and the pages you visit. We also count visits with privacy-friendly analytics (Umami): the page viewed, the site that referred you, your screen size, language and country, and the provinces and plans people look at. It does not use cookies, does not keep your IP address and does not follow you to other websites, so it is not used to identify you. You can turn it off at any time (section 7). We use a bot-protection check on forms.',
@@ -188,7 +188,8 @@ const privacyBody: readonly LegalBlock[] = [
     'check availability and pricing at your address, and, for mobile plans, carry out the identity and credit check;',
   ),
   bullet('arrange installation, activation or delivery of your service if you choose to proceed;'),
-  bullet('decide which provinces and plans to add next; and'),
+  bullet('decide which provinces and plans to add next;'),
+  bullet('detect and prevent fraudulent orders; and'),
   bullet('meet our legal, regulatory and record-keeping obligations.'),
   paragraph(
     'We do not sell your personal information, and we do not use it for unrelated marketing without your consent.',
@@ -265,7 +266,7 @@ export const publishedLegal: Record<LegalSlug, PublishedLegal> = {
   },
   privacy: {
     title: 'Privacy Policy',
-    version: 4,
+    version: 5,
     effectiveDate: '2026-11-30',
     body: privacyBody,
   },

@@ -10,6 +10,7 @@ import type { ProvinceCode } from '@canadian-plans/contracts';
 import { z } from 'zod';
 
 import { getBackendClient } from '@/lib/backendClient';
+import { orderSubmittedFrom } from '@/lib/visitor';
 import {
   isDraftCategory,
   leadTypeByCategory,
@@ -517,12 +518,15 @@ export async function submitOrder(
     const offer = await findOffer(draft.productId, order.category, draft.province);
     if (!offer) return planNotAvailable(order);
     const form = formFor(order, offer, draft.consentedAt ?? new Date().toISOString());
+    // The CRM keeps it with the order; it leaves it out of the idempotency check.
+    const submittedFrom = await orderSubmittedFrom();
     const body = {
       contact: order.contact,
       form,
       order: { planId: draft.productId },
       consentVersion: acceptedVersions(order.category),
       submit: true,
+      ...(submittedFrom ? { submittedFrom } : {}),
     };
     const result = hasSavedLead(draft)
       ? await client.leads.update(draft.leadId, body, {

@@ -136,6 +136,24 @@ export const leadOrderIntakeSchema = z
 export type LeadOrderIntake = z.infer<typeof leadOrderIntakeSchema>;
 export type LeadOrderIntakeInput = z.input<typeof leadOrderIntakeSchema>;
 
+/**
+ * Where an order was placed from: the visitor's IP address and, when the
+ * website's host knows it, its two-letter country code (ISO 3166-1 alpha-2).
+ * Sent by the website's server from its own host's headers, never by the
+ * browser. Stored only when an order lead type is submitted, to help staff
+ * spot fake orders; shown to staff who can see contact details.
+ */
+export const submittedFromSchema = z
+  .object({
+    ip: z.union([z.ipv4(), z.ipv6()]),
+    country: z
+      .string()
+      .regex(/^[A-Z]{2}$/)
+      .optional(),
+  })
+  .strict();
+export type SubmittedFrom = z.infer<typeof submittedFromSchema>;
+
 export const createLeadRequestSchema = z.object({
   leadType: leadTypeSchema,
   /**
@@ -159,6 +177,8 @@ export const createLeadRequestSchema = z.object({
   submit: z.boolean().optional(),
   /** For an order lead type (`orderLeadTypes`): the plan the customer chose. */
   order: leadOrderIntakeSchema.optional(),
+  /** With `submit` on an order lead type: where the order was placed from. Ignored otherwise. */
+  submittedFrom: submittedFromSchema.optional(),
 });
 export type CreateLeadRequest = z.infer<typeof createLeadRequestSchema>;
 export type CreateLeadRequestInput = z.input<typeof createLeadRequestSchema>;
@@ -202,6 +222,8 @@ export const updateLeadRequestSchema = z.object({
    * frozen as the site sells it now, and its draft grant edits nothing more.
    */
   submit: z.boolean().optional(),
+  /** With `submit` on an order lead type: where the order was placed from. Ignored otherwise. */
+  submittedFrom: submittedFromSchema.optional(),
 });
 export type UpdateLeadRequest = z.infer<typeof updateLeadRequestSchema>;
 export type UpdateLeadRequestInput = z.input<typeof updateLeadRequestSchema>;
