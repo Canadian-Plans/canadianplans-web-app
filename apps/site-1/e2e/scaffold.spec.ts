@@ -86,8 +86,8 @@ test('Umami loads only with complete public configuration', async ({ page }) => 
     return route.fulfill({ contentType: 'application/javascript', body: trackerStub });
   });
   await page.goto('/');
-  await expect(page.locator('script#cp-umami-script')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Accept all', exact: true }).click();
+  // Owner decision (30 November 2026): Umami runs before any cookie choice.
+  await expect(page.locator('.cp-cookie-banner')).toBeVisible();
   if (process.env['TEST_UMAMI_ENABLED'] === '1') {
     await expect(page.locator('html')).toHaveAttribute('data-umami-loaded', 'true');
     await expect(page.locator('script#cp-umami-script')).toHaveAttribute(
@@ -104,8 +104,31 @@ test('Umami loads only with complete public configuration', async ({ page }) => 
     ).toBe('function');
     await expect.poll(() => page.evaluate(() => Reflect.get(window, '__umamiCalls') ?? 0)).toBe(1);
     expect(loads).toBe(1);
+    // Accepting keeps the same tracker and does not count the page twice.
+    await page.getByRole('button', { name: 'Accept all', exact: true }).click();
+    await expect(page.locator('script#cp-umami-script')).toHaveCount(1);
+    expect(await page.evaluate(() => Reflect.get(window, '__umamiCalls'))).toBe(1);
+    expect(loads).toBe(1);
   } else {
+    await page.getByRole('button', { name: 'Accept all', exact: true }).click();
     await expect(page.locator('script#cp-umami-script')).toHaveCount(0);
     expect(loads).toBe(0);
   }
+});
+
+test('rejecting non-essential cookies stops Umami', async ({ page }) => {
+  test.skip(process.env['TEST_UMAMI_ENABLED'] !== '1', 'Umami is not configured in this build.');
+  await page.route('https://analytics.example.test/script.js', (route) =>
+    route.fulfill({ contentType: 'application/javascript', body: trackerStub }),
+  );
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, '__umamiCalls') ?? 0)).toBe(1);
+  await page.getByRole('button', { name: 'Reject non-essential', exact: true }).click();
+  // next/script leaves an already-loaded <script> in the document; what matters
+  // is that nothing more is tracked (auto-track is off, so only our code sends).
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => Reflect.get(window, '__umamiCalls'))).toBe(1);
+  await page.goto('/plans');
+  await expect(page.locator('script#cp-umami-script')).toHaveCount(0);
+  expect(await page.evaluate(() => Reflect.get(window, '__umamiCalls') ?? 0)).toBe(0);
 });

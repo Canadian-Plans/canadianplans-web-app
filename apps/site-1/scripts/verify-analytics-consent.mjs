@@ -76,16 +76,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(pathToFileURL(html).href);
   await expect(page.getByRole('button', { name: 'Accept all', exact: true })).toBeVisible();
-  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Choose settings', exact: true }).first().click();
-  await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
-  await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
-  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
-  results.push('marketing-only choice does not load analytics');
-  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
-  await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
-  await page.getByRole('switch', { name: 'Analytics', exact: true }).click();
-  await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
+  // Owner decision (30 November 2026): measured before any choice is made.
   await expect(page.locator('#cp-umami-script')).toHaveCount(1);
   for (const name of ['exclude-search', 'exclude-hash', 'do-not-track'])
     await expect(page.locator('#cp-umami-script')).toHaveAttribute('data-' + name, 'true');
@@ -95,21 +86,43 @@ try {
   await expect.poll(() => page.evaluate(() => globalThis.analyticsEvents?.length ?? 0)).toBe(1);
   await page.evaluate(() => globalThis.selectFixturePlan());
   assert.equal(await page.evaluate(() => globalThis.analyticsEvents.length), 2);
-  results.push('analytics opt-in loads the configured script and enables pageview/plan selection');
-  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
-  await page.getByRole('button', { name: 'Reject non-essential', exact: true }).click();
+  results.push(
+    'before any choice, the configured script loads and records pageview/plan selection',
+  );
+  await page.getByRole('button', { name: 'Choose settings', exact: true }).first().click();
+  // The switch shows the current state: on, because analytics runs before a choice.
+  await expect(page.getByRole('switch', { name: 'Analytics', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await page.getByRole('switch', { name: 'Analytics', exact: true }).click();
+  await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
+  await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
   await expect(page.locator('#cp-umami-script')).toHaveCount(0);
   await page.evaluate(() => {
     globalThis.navigateFixture('/order');
     globalThis.selectFixturePlan();
   });
   assert.equal(await page.evaluate(() => globalThis.analyticsEvents.length), 2);
-  results.push('withdrawal stops pageviews and events even with a loaded tracker global');
+  results.push('a choice without analytics removes the script and stops pageviews and events');
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
   await page.getByRole('switch', { name: 'Analytics', exact: true }).click();
   await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
+  await expect(page.locator('#cp-umami-script')).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => globalThis.analyticsEvents.length)).toBe(3);
-  results.push('re-opt-in resumes once on the current route');
+  await page.evaluate(() => globalThis.selectFixturePlan());
+  assert.equal(await page.evaluate(() => globalThis.analyticsEvents.length), 4);
+  results.push('analytics opt-in resumes once on the current route and enables plan selection');
+  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Reject non-essential', exact: true }).click();
+  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
+  await page.evaluate(() => {
+    globalThis.navigateFixture('/track');
+    globalThis.selectFixturePlan();
+  });
+  assert.equal(await page.evaluate(() => globalThis.analyticsEvents.length), 4);
+  results.push('rejection stops pageviews and events even with a loaded tracker global');
   assert.deepEqual(errors, []);
 } finally {
   await writeFile(

@@ -229,7 +229,7 @@ export const accessibilityCopy = {
 export const cookieCopy = {
   title: 'We use cookies',
   description:
-    'Some cookies keep the site working. With your OK, we also use them to count visits and measure our ads. We never sell your data.',
+    'Some cookies keep the site working. We count visits without cookies to improve the site, and with your OK we measure our ads. Reject non-essential to opt out. We never sell your data.',
   privacy: 'Read our Privacy Policy',
   accept: 'Accept all',
   reject: 'Reject non-essential',

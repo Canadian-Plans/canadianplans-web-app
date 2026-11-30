@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { siteConfig } from '../site.config';
 import { useCookieConsent } from './shared/cookie-consent';
-import { hasAnalyticsConsent } from '@/lib/cookie-consent';
+import { analyticsPermitted } from '@/lib/cookie-consent';
 
 /**
  * Umami integration (T20, REQ 35). Page views are the only client-side event
@@ -28,7 +28,8 @@ function isUntrackedPath(pathname: string): boolean {
 export function Analytics() {
   const { scriptUrl, websiteId } = siteConfig.analytics;
   const pathname = usePathname();
-  const analyticsAllowed = (useCookieConsent()?.analytics ?? false) && !isUntrackedPath(pathname);
+  const analyticsAllowed =
+    (useCookieConsent()?.analyticsPermitted ?? false) && !isUntrackedPath(pathname);
   const [ready, setReady] = useState(false);
   const lastTracked = useRef<string | undefined>(undefined);
 
@@ -37,7 +38,7 @@ export function Analytics() {
       lastTracked.current = undefined;
       return;
     }
-    if (!ready || !window.umami || !hasAnalyticsConsent()) return;
+    if (!ready || !window.umami || !analyticsPermitted()) return;
     if (lastTracked.current === pathname) return;
     lastTracked.current = pathname;
     // Defensive: a stubbed/partial umami global (e.g. a test double, or a
