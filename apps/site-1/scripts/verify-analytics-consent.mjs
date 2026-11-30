@@ -125,7 +125,7 @@ try {
       },
       null,
       2,
-    ),
+    ) + '\n',
   );
   await browser.close();
 }
