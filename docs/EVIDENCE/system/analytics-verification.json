@@ -5,6 +5,7 @@
     "withdrawal stops pageviews and events even with a loaded tracker global",
     "re-opt-in resumes once on the current route"
   ],
-  "externalBoundary": "Next Script / Next pathname lifecycle substituted; real consent provider, Analytics and event helper",
-  "productionBuild": "next build passed with a configured fake analytics URL; no provider contacted"
+  "passed": true,
+  "externalBoundary": "Next Script / Next pathname lifecycle substituted (tracker stand-in uses the real Umami window.umami guard); real consent provider, Analytics and event helper",
+  "scope": "Vite browser fixture only. Does not cover next build, the deployed site, or the Umami collector."
 }

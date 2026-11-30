@@ -17,6 +17,9 @@ import { hasAnalyticsConsent } from '@/lib/cookie-consent';
  * parameters.
  */
 
+/** DOM id of the tracker <script>; must never equal a global the tracker reads. */
+export const UMAMI_SCRIPT_ID = 'cp-umami-script';
+
 /** Editor and design-preview routes are never measured (README: Studio has no analytics). */
 function isUntrackedPath(pathname: string): boolean {
   return pathname === '/studio' || pathname.startsWith('/studio/') || pathname.startsWith('/dev/');
@@ -49,7 +52,11 @@ export function Analytics() {
 
   return (
     <Script
-      id="umami"
+      // Not "umami": an element id becomes a named property of `window`, so
+      // `window.umami` would be this <script>. The tracker only installs its
+      // API when `window.umami` is falsy, so that id silently disables
+      // `track()` and no page view is ever sent.
+      id={UMAMI_SCRIPT_ID}
       src={scriptUrl}
       strategy="afterInteractive"
       data-website-id={websiteId}

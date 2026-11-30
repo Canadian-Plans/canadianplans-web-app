@@ -34,6 +34,7 @@ await build({
     alias: {
       'next/script': resolve('scripts/fixtures/next-script.tsx'),
       'next/navigation': resolve('scripts/fixtures/next-navigation.ts'),
+      'next/image': resolve('scripts/fixtures/next-image.mjs'),
       '@content': resolve('content'),
       '@': resolve('src'),
     },
@@ -42,6 +43,12 @@ await build({
     'process.env.NODE_ENV': '"production"',
     'process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL': '"https://analytics.example.invalid/script.js"',
     'process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID': '"TEST_ONLY_ANALYTICS_ID"',
+    // next/image (via CpAsset in the banner) reads these at module load; Next
+    // inlines them at build time. Without them the bundle throws
+    // "process is not defined" before React mounts and no banner renders.
+    'process.env.__NEXT_IMAGE_OPTS': 'undefined',
+    'process.env.NEXT_DEPLOYMENT_ID': 'undefined',
+    'process.env.NEXT_SUPPORTS_IMMUTABLE_ASSETS': 'undefined',
   },
   esbuild: { jsx: 'automatic' },
   build: {
@@ -63,33 +70,35 @@ await writeFile(
 );
 const browser = await chromium.launch();
 const results = [];
+const errors = [];
 try {
   const page = await browser.newPage();
-  const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(pathToFileURL(html).href);
   await expect(page.getByRole('button', { name: 'Accept all', exact: true })).toBeVisible();
-  await expect(page.locator('#umami')).toHaveCount(0);
+  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
   await page.getByRole('button', { name: 'Choose settings', exact: true }).first().click();
   await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
   await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
-  await expect(page.locator('#umami')).toHaveCount(0);
+  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
   results.push('marketing-only choice does not load analytics');
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
   await page.getByRole('switch', { name: 'Marketing', exact: true }).click();
   await page.getByRole('switch', { name: 'Analytics', exact: true }).click();
   await page.getByRole('button', { name: 'Save my choices', exact: true }).click();
-  await expect(page.locator('#umami')).toHaveCount(1);
+  await expect(page.locator('#cp-umami-script')).toHaveCount(1);
   for (const name of ['exclude-search', 'exclude-hash', 'do-not-track'])
-    await expect(page.locator('#umami')).toHaveAttribute('data-' + name, 'true');
-  await expect(page.locator('#umami')).toHaveAttribute('data-auto-track', 'false');
+    await expect(page.locator('#cp-umami-script')).toHaveAttribute('data-' + name, 'true');
+  await expect(page.locator('#cp-umami-script')).toHaveAttribute('data-auto-track', 'false');
+  // The tracker's own API must own the global, not the <script> element.
+  assert.equal(await page.evaluate(() => typeof globalThis.umami?.track), 'function');
   await expect.poll(() => page.evaluate(() => globalThis.analyticsEvents?.length ?? 0)).toBe(1);
   await page.evaluate(() => globalThis.selectFixturePlan());
   assert.equal(await page.evaluate(() => globalThis.analyticsEvents.length), 2);
   results.push('analytics opt-in loads the configured script and enables pageview/plan selection');
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
   await page.getByRole('button', { name: 'Reject non-essential', exact: true }).click();
-  await expect(page.locator('#umami')).toHaveCount(0);
+  await expect(page.locator('#cp-umami-script')).toHaveCount(0);
   await page.evaluate(() => {
     globalThis.navigateFixture('/order');
     globalThis.selectFixturePlan();
@@ -108,14 +117,15 @@ try {
     JSON.stringify(
       {
         results,
+        passed: errors.length === 0 && results.length === 4,
         externalBoundary:
-          'Next Script / Next pathname lifecycle substituted; real consent provider, Analytics and event helper',
-        productionBuild:
-          'next build passed with a configured fake analytics URL; no provider contacted',
+          'Next Script / Next pathname lifecycle substituted (tracker stand-in uses the real Umami window.umami guard); real consent provider, Analytics and event helper',
+        scope:
+          'Vite browser fixture only. Does not cover next build, the deployed site, or the Umami collector.',
       },
       null,
       2,
-    ),
+    ) + '\n',
   );
   await browser.close();
 }
