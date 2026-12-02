@@ -8,16 +8,21 @@ import { teamAuthor, teamReviewer, type GuideArticle } from './guide-shared';
 export const workFromHomeSpeedGuide: GuideArticle = {
   previewOnly: true,
   slug: 'internet-speed-for-working-from-home-canada',
-  title: 'How much internet speed to work from home in Canada (2026)',
+  title: 'Internet speed you need to work from home in Canada',
   breadcrumbTitle: 'Internet speed for working from home',
   category: 'Home internet',
   description:
-    'How many Mbps you need to work from home in Canada. Download, upload and latency for Zoom, Teams, VPN and cloud files, a speed guide by household, and the CRA internet claim.',
+    'How many Mbps video calls, VPNs and file uploads really need, why upload speed matters, and which plan fits one worker or a whole household.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Figures checked October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Prices checked 2 December 2026',
+  related: [
+    'home-internet-cost-canada-by-province',
+    'vancouver-internet',
+    'first-week-in-canada-checklist',
+  ],
   imageCaption: 'Person on a video call at a home desk next to a WiFi router',
   quickAnswer:
     'Most people working from home in Canada are fine with about 100 Mbps download and 10 to 20 Mbps upload. Upload speed and a steady connection matter more than the biggest number on the plan.',
