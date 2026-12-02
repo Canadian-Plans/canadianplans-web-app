@@ -329,7 +329,7 @@ export const prepaidVsPostpaidCanadaGuide: GuideArticle = {
       kind: 'section',
       id: 'fees',
       title: 'Are there activation or plan change fees?',
-      text: 'Not any more. Since 12 June 2026, Telecom Regulatory Policy CRTC 2026-43 has barred Canadian providers from charging fees to activate or change a plan, and early cancellation fees are only allowed when a subsidized phone is part of the contract (CRTC, checked 24 October 2026). Canadian Plans charges no SIM, activation or shipping fee either. Sales tax still applies to both prepaid and postpaid plans.',
+      text: 'Not any more. Since 12 June 2026, Telecom Regulatory Policy CRTC 2026-43 has barred Canadian providers from charging fees to activate or change a plan, with exceptions for a technician’s physical installation and for optional products you choose. Cancellation-related charges that your contract allows, such as an unpaid phone-financing balance, unreturned equipment or an early cancellation fee on a fixed-term internet contract, can still apply (CCTS, 2 September 2026). Canadian Plans charges no SIM, activation or shipping fee either. Sales tax still applies to both prepaid and postpaid plans.',
     },
     {
       kind: 'plan-cta',
@@ -1684,10 +1684,10 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
           ],
         },
         {
-          label: 'Early cancellation fee',
+          label: 'Cancellation-related charges',
           values: [
-            'Only if a subsidized phone is part of the contract',
-            'Monthly plans on your own phone can be cancelled without one',
+            'Only if your contract includes them: an unpaid phone-financing balance, unreturned equipment or a fixed-term internet contract',
+            'A month-to-month plan on your own phone has none of these; ask before you sign anything with a term',
           ],
         },
         {
@@ -1707,7 +1707,7 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
           values: ['None', 'No SIM, activation or shipping fee, and nothing paid online'],
         },
       ],
-      note: 'After the ban took effect, the CRTC wrote to carriers in June 2026 and later opened a proceeding on new device setup, shipping and SIM charges. Check the CRTC’s current position, and query any one-time charge you do not recognize. If a carrier will not fix a billing problem, the Commission for Complaints for Telecom-television Services (CCTS) handles complaints free (ccts-cprst.ca).',
+      note: 'The CCTS reported on 2 September 2026 that the CRTC had not yet decided whether Rogers’ device set-up, online shipping and SIM fees, and similar charges at Bell and TELUS, are permitted. Check the CRTC’s current position, and query any one-time charge you do not recognize. If a carrier will not fix a billing problem, the Commission for Complaints for Telecom-television Services (CCTS) handles complaints free (ccts-cprst.ca).',
     },
     {
       kind: 'steps',
@@ -1754,7 +1754,7 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
           id: 'activation-fee',
           question: 'Can a carrier still charge an activation fee in 2026?',
           answer:
-            'No. Since 12 June 2026, Telecom Regulatory Policy CRTC 2026-43 has barred providers from charging fees to activate or change a plan. If you see one, ask the carrier to remove it, and contact the CCTS if they refuse.',
+            'Generally no. Since 12 June 2026, Telecom Regulatory Policy CRTC 2026-43 has barred providers from charging fees to activate or change a plan, except where a technician must physically install the service or you agree to an optional product. Some new device set-up, shipping and SIM charges are still under CRTC review. If you see a fee you do not recognize, ask the carrier to explain or remove it, and contact the CCTS if they refuse.',
         },
         {
           id: 'second-bill',
@@ -1778,7 +1778,7 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: CRTC announcement and Telecom Regulatory Policy CRTC 2026-43 (fees banned from 12 June 2026), and the CRTC’s later notices on device setup, shipping and SIM charges (Telecom Notice of Consultation CRTC 2026-155), checked 2 December 2026; Alberta 911 levy (alberta.ca, $0.95 a month per device, checked 2 December 2026); Canada Revenue Agency GST/HST rates and provincial sales tax rates (checked 24 October 2026); CCTS.',
+    'Sources: CRTC announcement and Telecom Regulatory Policy CRTC 2026-43 (fees banned from 12 June 2026) and the CCTS explainer on which fees providers can still charge (posted 2 September 2026), checked 2 December 2026; Alberta 911 levy (alberta.ca, $0.95 a month per device, checked 2 December 2026); Canada Revenue Agency GST/HST rates and provincial sales tax rates (checked 24 October 2026); CCTS.',
   related: [
     'prepaid-vs-postpaid-plans-canada',
     'credit-check-phone-plan-canada',
