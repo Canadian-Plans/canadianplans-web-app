@@ -10,16 +10,16 @@ import { teamAuthor, teamReviewer, type GuideArticle } from './guide-shared';
 export const virtualNumberVsSimGuide: GuideArticle = {
   previewOnly: true,
   slug: 'virtual-canadian-phone-number-vs-sim',
-  title: 'Virtual Canadian phone number vs a real SIM: which one gets bank codes? (2026)',
+  title: 'Virtual Canadian number vs real SIM: which gets bank codes?',
   breadcrumbTitle: 'Virtual number vs real SIM',
   category: 'Moving to Canada',
   description:
-    'Free number apps, data-only travel eSIMs and a real Canadian eSIM compared: which give you a +1 number, which receive bank and sign-in codes, and what each costs.',
+    'Number apps, data-only travel eSIMs and a real Canadian eSIM compared: which give you a +1 number, receive bank codes, and what each costs.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
   imageCaption:
     'Two phones side by side: a calling app with a virtual number and a Canadian eSIM line',
   quickAnswer:
@@ -106,7 +106,7 @@ export const virtualNumberVsSimGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'Prices in CAD before tax, October 2026. Through Canadian Plans, monthly Rogers and Fido plans are for study permit, work permit and permanent resident arrivals staying over 90 days; Chatr prepaid plans are for visitors staying under 90 days.',
+      note: 'Prices in CAD before tax, as published on 2 December 2026. Through Canadian Plans, monthly Rogers and Fido plans are for study permit, work permit and permanent resident arrivals staying over 90 days; Chatr prepaid plans are for visitors staying under 90 days.',
     },
     {
       kind: 'section',
@@ -199,7 +199,7 @@ export const virtualNumberVsSimGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: TextNow help centre on verification codes and number recycling; Rogers community support on short codes not provisioned in Canada; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Checked 24 October 2026.',
+    'Sources: TextNow help centre on verification codes and number recycling and Rogers community support on short codes not provisioned in Canada (both read 24 October 2026; the TextNow page could not be reopened on 2 December 2026); Canadian Plans pre-arrival plan page (prices, checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026).',
   related: [
     'how-to-get-canadian-phone-number-before-arriving',
     'keep-your-home-number-in-canada',
@@ -210,16 +210,16 @@ export const virtualNumberVsSimGuide: GuideArticle = {
 export const prepaidVsPostpaidCanadaGuide: GuideArticle = {
   previewOnly: true,
   slug: 'prepaid-vs-postpaid-plans-canada',
-  title: 'Prepaid vs postpaid phone plans in Canada: which should newcomers choose? (2026)',
+  title: 'Prepaid vs postpaid phone plans in Canada for newcomers',
   breadcrumbTitle: 'Prepaid vs postpaid',
   category: 'Money & credit',
   description:
-    'How prepaid and postpaid plans work in Canada, which needs a credit check, how each is billed, and which one fits your immigration status and length of stay.',
+    'How prepaid and postpaid plans work in Canada, which one needs a credit check, how each is billed and which fits your immigration status and stay.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
   imageCaption: 'A prepaid 30-day plan and a monthly postpaid bill side by side',
   quickAnswer:
     'Prepaid means paying before each 30 or 90 days; postpaid means a bill after each month. For newcomers the real difference is the credit check: store postpaid plans usually need one, prepaid never does.',
@@ -383,7 +383,7 @@ export const prepaidVsPostpaidCanadaGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: CRTC announcement on eliminating activation, plan change and cancellation fees (12 March 2026) and Telecom Regulatory Policy CRTC 2026-43, in force 12 June 2026; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026); Rogers, Fido and Chatr plan pages. Checked 24 October 2026.',
+    'Sources: CRTC announcement on eliminating activation, plan change and cancellation fees (12 March 2026) and Telecom Regulatory Policy CRTC 2026-43, in force 12 June 2026; Canadian Plans pre-arrival plan page (checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). CRTC policy checked 2 December 2026.',
   related: [
     'rogers-vs-fido-vs-chatr-for-newcomers',
     'credit-check-phone-plan-canada',
@@ -394,16 +394,16 @@ export const prepaidVsPostpaidCanadaGuide: GuideArticle = {
 export const studentWorkerPhonePlansGuide: GuideArticle = {
   previewOnly: true,
   slug: 'phone-plans-international-students-canada',
-  title: 'Phone plans for international students and workers in Canada: how to choose (2026)',
+  title: 'Phone plans for international students and workers in Canada',
   breadcrumbTitle: 'Student and worker phone plans',
   category: 'Moving to Canada',
   description:
-    'How Canadian mobile brands fit together, how much data students and work permit holders need, what you can order before you fly, and the documents to keep handy.',
+    'How Canadian mobile brands fit together, how much data students and work permit holders need, what you can order before you fly and what to keep handy.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Prices as of October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Prices checked 2 December 2026',
   imageCaption: 'An international student and a work permit holder comparing Canadian plans',
   quickAnswer:
     'Most international students and workers bring their own unlocked phone and take a monthly plan with 75 to 120 GB. Order before you fly and your number is ready for college, employer and bank forms.',
@@ -458,7 +458,7 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'Brand ownership as of October 2026. Every plan sold through Canadian Plans runs on the Rogers network.',
+      note: 'Brand ownership checked 2 December 2026. Every plan sold through Canadian Plans runs on the Rogers network.',
     },
     {
       kind: 'section',
@@ -500,7 +500,7 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
           mobileDescription: '120 GB · Canada + US calling and roaming',
         },
       ],
-      note: 'Prices in CAD before tax, as of October 2026. Rogers plans continue at reduced speed after 100 GB or 120 GB. ★ Most popular.',
+      note: 'Prices in CAD before tax, as published on 2 December 2026. Rogers plans continue at reduced speed after 100 GB or 120 GB. ★ Most popular.',
     },
     {
       kind: 'section',
@@ -592,23 +592,23 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Canadian Plans plan catalogue (owner-confirmed 20 October 2026); Rogers, Fido and Chatr plan pages; IRCC guidance on permits issued at the port of entry. Checked 24 October 2026.',
+    'Sources: Canadian Plans pre-arrival plan page (prices and inclusions, checked 2 December 2026); Canadian Plans plan catalogue (owner-confirmed 20 October 2026); IRCC guidance on permits issued at the port of entry (read 24 October 2026).',
   related: ['best-sim-for-students-from-india', 'student-sim', 'workers-sim'],
 };
 
 export const airportSimVsOrderingAheadGuide: GuideArticle = {
   previewOnly: true,
   slug: 'canada-airport-sim-vs-ordering-ahead',
-  title: 'Buying a SIM card at a Canadian airport vs ordering before you fly (2026)',
+  title: 'Airport SIM card in Canada vs ordering before you fly',
   breadcrumbTitle: 'Airport SIM vs ordering ahead',
   category: 'Moving to Canada',
   description:
-    'What you can buy at Toronto Pearson and other Canadian airports, what arrival day looks like, and when ordering a Canadian eSIM before you fly is the better choice.',
+    'What you can buy at Toronto Pearson and other Canadian airports, what arrival day looks like and when ordering a Canadian eSIM first is the better choice.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '6 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '6 min read · Checked 2 December 2026',
   imageCaption:
     'Arrivals hall at a Canadian airport, with a traveller switching on a Canadian eSIM',
   quickAnswer:
@@ -636,7 +636,7 @@ export const airportSimVsOrderingAheadGuide: GuideArticle = {
       kind: 'section',
       id: 'what-airports-sell',
       title: 'Can you buy a SIM card at a Canadian airport?',
-      text: 'Yes, at some. At Toronto Pearson, chatr, Rogers’ prepaid brand, sells prepaid SIM cards and eSIMs in the arrivals areas (chatrwireless.com, checked 24 October 2026). Other large airports have fewer options, often a convenience or travel store with a small range of prepaid cards, and counters close at night. What you will rarely find is a carrier store selling monthly postpaid plans in the arrivals hall, which is what most students, workers and new permanent residents end up wanting.',
+      text: 'Yes, at some. At Toronto Pearson, chatr, Rogers’ prepaid brand, sells prepaid SIM cards and eSIMs in the arrivals areas (chatrwireless.com, checked 2 December 2026: Terminal 1 arrivals level, 6 a.m. to midnight, and Terminal 3 arrivals level, 9 a.m. to midnight). Other large airports have fewer options, often a convenience or travel store with a small range of prepaid cards, and counters close at night. What you will rarely find is a carrier store selling monthly postpaid plans in the arrivals hall, which is what most students, workers and new permanent residents end up wanting.',
     },
     {
       kind: 'table',
@@ -678,7 +678,7 @@ export const airportSimVsOrderingAheadGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'Prices in CAD before tax, October 2026. Since 12 June 2026, Canadian providers cannot charge activation fees (Telecom Regulatory Policy CRTC 2026-43), wherever you buy.',
+      note: 'Prices in CAD before tax, as published on 2 December 2026. Since 12 June 2026, Canadian providers cannot charge activation fees (Telecom Regulatory Policy CRTC 2026-43), wherever you buy.',
     },
     {
       kind: 'section',
@@ -760,7 +760,7 @@ export const airportSimVsOrderingAheadGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: chatr Toronto Pearson airport page; Telecom Regulatory Policy CRTC 2026-43; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Checked 24 October 2026. Airport counters and hours change; check before you travel.',
+    'Sources: chatr Toronto Pearson airport page and Telecom Regulatory Policy CRTC 2026-43 (both checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Airport counters and hours change; check before you travel.',
   related: [
     'toronto-pearson',
     'how-to-get-canadian-phone-number-before-arriving',
@@ -771,16 +771,16 @@ export const airportSimVsOrderingAheadGuide: GuideArticle = {
 export const foreignPhoneCompatibilityGuide: GuideArticle = {
   previewOnly: true,
   slug: 'foreign-phone-compatibility-canada',
-  title: 'Will my Indian phone work in Canada? A guide to phones bought abroad (2026)',
+  title: 'Will my Indian phone work in Canada? Phones from abroad',
   breadcrumbTitle: 'Phones bought abroad',
   category: 'Phones & SIMs',
   description:
-    'Which phones from India, Bangladesh, the Philippines, Nigeria and China work on Canadian networks, which struggle with bands, calls or eSIM, and how to check your exact model.',
+    'Which phones from India, Bangladesh, the Philippines, Nigeria and China work on Canadian networks, which struggle, and how to check your exact model.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
   imageCaption:
     'Phones bought in India, the Philippines, Nigeria and China lined up for a compatibility check',
   quickAnswer:
@@ -800,7 +800,7 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
     },
     {
       label: 'No eSIM:',
-      text: 'most iPhones from mainland China, Hong Kong and Macau take two physical SIMs, so a pre-arrival eSIM will not install.',
+      text: 'most iPhones from mainland China, and some from Hong Kong and Macao, take two physical SIMs, so a pre-arrival eSIM may not install.',
     },
   ],
   blocks: [
@@ -828,12 +828,12 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
           ],
         },
         {
-          label: 'iPhone from mainland China, Hong Kong or Macau',
+          label: 'iPhone from mainland China, Hong Kong or Macao',
           values: [
             'Full support',
             'Works',
-            'Not on most models: two physical nano-SIM slots instead',
-            'Use a physical SIM after you land; a pre-arrival eSIM will not install',
+            'Not on most models: two physical nano-SIM slots instead (Apple lists a few newer exceptions)',
+            'Check Apple’s list; otherwise use a physical SIM after you land, as a pre-arrival eSIM will not install',
           ],
         },
         {
@@ -909,7 +909,7 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'A general guide, not a guarantee: support depends on the exact model code and software version. Rogers network bands: LTE B2, B4, B5, B7, B12, B25, B66; 5G n41, n66, n71, n78 (rogers.com, checked 24 October 2026).',
+      note: 'A general guide, not a guarantee: support depends on the exact model code and software version. Rogers network bands as commonly listed: LTE B2, B4, B5, B7, B12, B25, B66; 5G n41, n66, n71, n78. Confirm your exact model with Rogers’ device compatibility checker.',
     },
     {
       kind: 'section',
@@ -967,7 +967,7 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
           id: 'china-iphone',
           question: 'Can I use a Canadian eSIM on an iPhone from mainland China?',
           answer:
-            'No. iPhones made for mainland China, and most made for Hong Kong and Macau, have two physical nano-SIM slots instead of eSIM (Apple support, checked 24 October 2026). They work in Canada with a physical SIM card bought after you land.',
+            'Usually not. Most iPhones made for mainland China, and certain models made for Hong Kong and Macao, have two physical nano-SIM slots instead of eSIM, although Apple lists a few newer mainland-China models that do support eSIM (Apple support, checked 2 December 2026). Check your exact model there. If yours has no eSIM, it works in Canada with a physical SIM card bought after you land.',
         },
         {
           id: 'philippines-locked',
@@ -991,7 +991,7 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Rogers bring-your-own-device page (network bands and VoLTE requirement); Apple support on Dual SIM with two nano-SIM cards in mainland China, Hong Kong and Macao, and on eSIM; manufacturer specification pages. Checked 24 October 2026. Specs change by model and software version; confirm your exact model.',
+    'Sources: Rogers support pages on bringing your own device and VoLTE (VoLTE requirement and compatibility checker); Apple support on Dual SIM and eSIM, including two nano-SIM models in mainland China, Hong Kong and Macao (checked 2 December 2026); manufacturer specification pages. The band list is the set usually quoted for the Rogers network, so confirm your model with Rogers’ checker. Specs change by model and software version; confirm your exact model.',
   related: [
     'will-my-phone-work-in-canada',
     'keep-your-home-number-in-canada',
@@ -1002,16 +1002,16 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
 export const documentsForPhonePlanGuide: GuideArticle = {
   previewOnly: true,
   slug: 'documents-for-phone-plan-canada',
-  title: 'What documents do you need for a phone plan in Canada? (2026)',
+  title: 'What documents do you need for a phone plan in Canada?',
   breadcrumbTitle: 'Documents for a phone plan',
   category: 'Money & credit',
   description:
     'The ID and documents Canadian phone plans ask for, by plan type and by immigration status, and exactly what you need to order a plan before you arrive.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '7 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
   imageCaption: 'Passport, study permit and a phone laid out for a phone plan order',
   quickAnswer:
     'It depends on the plan and where you buy it. Plans ordered before you arrive through Canadian Plans need no uploads; postpaid plans bought in a Canadian store need the most ID and a credit check.',
@@ -1115,7 +1115,7 @@ export const documentsForPhonePlanGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'Monthly plans are for stays over 90 days; Chatr prepaid plans are for visits under 90 days. Prices in CAD before tax, October 2026.',
+      note: 'Monthly plans are for stays over 90 days; Chatr prepaid plans are for visits under 90 days. Prices in CAD before tax, as published on 2 December 2026.',
     },
     {
       kind: 'section',
@@ -1197,7 +1197,7 @@ export const documentsForPhonePlanGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Canadian Plans plan terms and order requirements (owner-confirmed 20 to 22 October 2026); Rogers support on ID for in-store transactions; IRCC guidance on permits issued at the port of entry. Checked 24 October 2026. Store ID rules vary; confirm before you visit.',
+    'Sources: Canadian Plans pre-arrival and mobile plan pages (checked 2 December 2026); Canadian Plans plan terms and order requirements (owner-confirmed 20 to 22 October 2026); Rogers support on ID for in-store transactions and IRCC guidance on permits issued at the port of entry (read 24 October 2026). Store ID rules vary; confirm before you visit.',
   related: [
     'credit-check-phone-plan-canada',
     'phone-plans-international-students-canada',
@@ -1208,16 +1208,16 @@ export const documentsForPhonePlanGuide: GuideArticle = {
 export const lockedPhoneEsimCheckGuide: GuideArticle = {
   previewOnly: true,
   slug: 'canadian-esim-locked-phone-check',
-  title: 'Can you use a Canadian eSIM on a locked phone? How to check before you fly (2026)',
+  title: 'Canadian eSIM on a locked phone: how to check before you fly',
   breadcrumbTitle: 'eSIM on a locked phone',
   category: 'Phones & SIMs',
   description:
-    'Why a carrier-locked phone rejects a Canadian eSIM, how to check the lock on iPhone and Android in a minute, and how to get the phone unlocked before you leave home.',
+    'Why a carrier-locked phone rejects a Canadian eSIM, how to check the lock on iPhone and Android in a minute and how to get it unlocked before you leave.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '6 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '6 min read · Checked 2 December 2026',
   imageCaption: 'iPhone settings showing Carrier Lock: No SIM restrictions next to an eSIM QR code',
   quickAnswer:
     'No. A carrier lock blocks every other network’s SIM card and eSIM, Canadian ones included. If your phone is locked, ask the carrier that sold it to unlock it before you leave home.',
@@ -1287,7 +1287,7 @@ export const lockedPhoneEsimCheckGuide: GuideArticle = {
           ],
         },
       ],
-      note: 'The SIM test needs an active SIM from a different carrier than the one that sold you the phone. Apple’s carrier lock check: support.apple.com, checked 24 October 2026.',
+      note: 'The SIM test needs an active SIM from a different carrier than the one that sold you the phone. Apple’s carrier lock check: support.apple.com. Rogers confirms that devices sold after 1 December 2017 come unlocked (checked 2 December 2026).',
     },
     {
       kind: 'section',
@@ -1305,7 +1305,7 @@ export const lockedPhoneEsimCheckGuide: GuideArticle = {
       kind: 'section',
       id: 'canada-rules',
       title: 'Phones sold in Canada are already unlocked',
-      text: 'Since 1 December 2017, the CRTC’s Wireless Code has required Canadian carriers to sell phones unlocked and to unlock older phones free on request (CRTC Wireless Code, checked 24 October 2026). That protects phones bought in Canada; it does not reach a phone sold by a carrier in another country, so a phone from home has to be unlocked there.',
+      text: 'Since 1 December 2017, the CRTC’s Wireless Code has required Canadian carriers to sell phones unlocked and to unlock older phones free on request (CRTC Wireless Code; Rogers support, checked 2 December 2026). That protects phones bought in Canada; it does not reach a phone sold by a carrier in another country, so a phone from home has to be unlocked there.',
     },
     {
       kind: 'checklist',
@@ -1369,7 +1369,7 @@ export const lockedPhoneEsimCheckGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Apple support on checking carrier lock and on eSIM; CRTC Wireless Code (unlocking rules since 1 December 2017); Rogers bring-your-own-device page. Checked 24 October 2026.',
+    'Sources: Apple support on checking carrier lock and on eSIM; CRTC Wireless Code (unlocking rules since 1 December 2017); Rogers support on unlocking (devices sold after 1 December 2017 come unlocked; unlock free on an account in good standing). Checked 2 December 2026.',
   related: [
     'will-my-phone-work-in-canada',
     'foreign-phone-compatibility-canada',
@@ -1380,16 +1380,16 @@ export const lockedPhoneEsimCheckGuide: GuideArticle = {
 export const activateCanadianEsimGuide: GuideArticle = {
   previewOnly: true,
   slug: 'how-to-activate-canadian-esim',
-  title: 'How to activate a Canadian eSIM: install before you fly, connect when you land (2026)',
+  title: 'How to activate a Canadian eSIM before and after you land',
   breadcrumbTitle: 'Activate a Canadian eSIM',
   category: 'Phones & SIMs',
   description:
-    'Step-by-step eSIM setup for iPhone, Samsung and Pixel, the dual-SIM settings that keep your home number for codes, and what to check if the line does not connect after landing.',
+    'Step-by-step eSIM setup for iPhone, Samsung and Pixel, the dual-SIM settings that keep your home number for codes and what to check if it does not connect.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '7 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
   imageCaption: 'Scanning a Canadian eSIM QR code from a laptop screen at home before a flight',
   quickAnswer:
     'Install the eSIM at home over WiFi when the QR code arrives and leave it switched off. When you land, switch the Canada line on and make it your data line. Until then, “No Service” is normal.',
@@ -1560,7 +1560,7 @@ export const activateCanadianEsimGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Apple support on setting up eSIM; Samsung and Google Pixel eSIM setup help; Rogers bring-your-own-device page; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Checked 24 October 2026.',
+    'Sources: Apple support on setting up eSIM; Samsung and Google Pixel eSIM setup help; Rogers bring-your-own-device page; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Apple eSIM support checked 2 December 2026; Samsung and Pixel steps checked 24 October 2026.',
   related: [
     'esim-vs-physical-sim-canada',
     'keep-your-home-number-in-canada',
@@ -1571,16 +1571,16 @@ export const activateCanadianEsimGuide: GuideArticle = {
 export const firstPhoneBillExplainedGuide: GuideArticle = {
   previewOnly: true,
   slug: 'first-canadian-phone-bill-explained',
-  title: 'Your first phone bill in Canada explained: part-month charges, taxes and fees (2026)',
+  title: 'First phone bill in Canada explained: charges, tax, fees',
   breadcrumbTitle: 'First phone bill explained',
   category: 'Money & credit',
   description:
-    'Why your first Canadian postpaid bill is higher than the plan price, a worked example, sales tax by province, 911 fees, and the fees carriers can no longer charge.',
+    'Why your first Canadian postpaid bill is higher than the plan price, a worked example, sales tax by province, 911 fees, and fees carriers cannot charge.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '8 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
   imageCaption: 'A first Canadian phone bill with the part-month charge and sales tax highlighted',
   quickAnswer:
     'Your first postpaid bill covers the days since activation plus the next month in advance, with tax on both, so it is higher than the plan price. From the second bill, you pay one month plus tax.',
@@ -1707,7 +1707,7 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
           values: ['None', 'No SIM, activation or shipping fee, and nothing paid online'],
         },
       ],
-      note: 'After the ban took effect, the CRTC wrote to some carriers about new device setup, shipping and SIM charges, so query any one-time charge you do not recognize. If a carrier will not fix a billing problem, the Commission for Complaints for Telecom-television Services (CCTS) handles complaints free (ccts-cprst.ca).',
+      note: 'After the ban took effect, the CRTC wrote to carriers in June 2026 and later opened a proceeding on new device setup, shipping and SIM charges. Check the CRTC’s current position, and query any one-time charge you do not recognize. If a carrier will not fix a billing problem, the Commission for Complaints for Telecom-television Services (CCTS) handles complaints free (ccts-cprst.ca).',
     },
     {
       kind: 'steps',
@@ -1778,7 +1778,7 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: CRTC announcement and Telecom Regulatory Policy CRTC 2026-43 (fees banned from 12 June 2026); CRTC staff letters to carriers, June 2026; Canada Revenue Agency GST/HST rates; provincial sales tax and 911 fee notices; CCTS. Checked 24 October 2026.',
+    'Sources: CRTC announcement and Telecom Regulatory Policy CRTC 2026-43 (fees banned from 12 June 2026), and the CRTC’s later notices on device setup, shipping and SIM charges (Telecom Notice of Consultation CRTC 2026-155), checked 2 December 2026; Alberta 911 levy (alberta.ca, $0.95 a month per device, checked 2 December 2026); Canada Revenue Agency GST/HST rates and provincial sales tax rates (checked 24 October 2026); CCTS.',
   related: [
     'prepaid-vs-postpaid-plans-canada',
     'credit-check-phone-plan-canada',
