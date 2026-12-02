@@ -17,7 +17,14 @@ import {
   numberBeforeArrivalGuide,
   phoneCompatibilityGuide,
 } from './guides-newcomer';
-import { emergencyNumbersGuide, decemberGuides, phoneScamsStudentsGuide } from './guides-dec-2026';
+import {
+  areaCodesGuide,
+  decemberGuides,
+  emergencyNumbersGuide,
+  keepNumberSwitchingGuide,
+  phoneScamsStudentsGuide,
+  wirelessCodeGuide,
+} from './guides-dec-2026';
 import {
   activateCanadianEsimGuide,
   airportSimVsOrderingAheadGuide,
@@ -1022,6 +1029,30 @@ export const guideList: readonly GuideListEntry[] = [
     'emergency',
     'health line',
     'alert ready',
+  ]),
+  articleEntry(keepNumberSwitchingGuide, 'phones', [
+    'port number',
+    'number transfer',
+    'switch carrier',
+    'keep my number',
+    'porting',
+  ]),
+  articleEntry(wirelessCodeGuide, 'credit', [
+    'wireless code',
+    'crtc',
+    'ccts',
+    'complaint',
+    'roaming cap',
+    'trial period',
+  ]),
+  articleEntry(areaCodesGuide, 'moving', [
+    'area code',
+    '604',
+    '403',
+    '204',
+    '306',
+    '+1',
+    'ten-digit dialling',
   ]),
   {
     id: 'student-sim',

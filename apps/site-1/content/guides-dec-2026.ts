@@ -365,7 +365,486 @@ export const emergencyNumbersGuide: GuideArticle = {
     'Sources: CRTC on Text with 9-1-1 (registration for Deaf, hard of hearing and speech-impaired users); E-Comm 9-1-1 interpretation services and Nova Scotia 9-1-1 guidance; Alberta Health Services (Health Link 811), HealthLink BC, Government of Saskatchewan HealthLine, Manitoba government and Winnipeg Regional Health Authority (Health Links – Info Santé); 211 Canada provincial sites; 988.ca and CRTC page on 9-8-8; Alert Ready and the CRTC on wireless public alerts. Read 2 December 2026. In an emergency, call 911.',
 };
 
+export const keepNumberSwitchingGuide: GuideArticle = {
+  previewOnly: true,
+  slug: 'keep-your-number-switching-carriers-canada',
+  title: 'Keep your number when you switch phone carriers in Canada',
+  breadcrumbTitle: 'Keep your number when switching carriers',
+  category: 'Phones & SIMs',
+  description:
+    'How number porting works in Canada: what to do before you switch, why you must not cancel first, and what you can and cannot move, including numbers from abroad.',
+  author: teamAuthor,
+  reviewer: teamReviewer,
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
+  related: [
+    'prepaid-vs-postpaid-plans-canada',
+    'credit-check-phone-plan-canada',
+    'keep-your-home-number-in-canada',
+  ],
+  imageCaption: 'Phone showing a number transfer in progress next to a new SIM card',
+  quickAnswer:
+    'In Canada you can keep your mobile number when you change provider. Ask the new provider to move it, and keep your old service active until the move is finished. Do not cancel first.',
+  quickPoints: [
+    {
+      label: 'Who starts it:',
+      text: 'the new provider, not the old one. The CRTC says to ask the new provider for a service transfer.',
+    },
+    {
+      label: 'Do not cancel first:',
+      text: 'once the old service is cancelled, the number can no longer be moved.',
+    },
+    {
+      label: 'You will need:',
+      text: 'your name and account number, plus what the old carrier uses to check it is you.',
+    },
+    {
+      label: 'What cannot move:',
+      text: 'a number from another country, such as an Indian or Philippine mobile number.',
+    },
+  ],
+  blocks: [
+    {
+      kind: 'section',
+      id: 'when',
+      title: 'When a newcomer needs to move a number',
+      text: 'Most newcomers start on one plan and later want another. A visitor on a prepaid plan becomes a student. A new worker who started on a pre-arrival plan wants more data once they have a Canadian ID. Someone finds a better price after a few months. In each case the question is the same: can the Canadian number you have already given to your bank, school, employer and landlord come with you? In Canada the answer is yes, if you follow the order below.',
+    },
+    {
+      kind: 'steps',
+      id: 'steps',
+      title: 'How to move your number, step by step',
+      items: [
+        'Choose the new plan first. Find out what it needs from you, including any identity or credit check, before you touch the old one.',
+        'Keep your current service active and paid. Do not cancel it, do not let it lapse and do not swap the SIM or delete the eSIM yet.',
+        'Ask the new provider to transfer your number. You can do it by phone, email or online. If you use an advisor, tell them it is a transfer, not a new number, at the start.',
+        'Give your account details: your name as it appears on the old account, the account number, and the verification the old carrier uses. Some carriers text a code to the old SIM, so keep it switched on and in coverage.',
+        'Wait for the transfer to finish. On a mobile number it is often completed the same day. The new provider then ends the old service, and you do not have to.',
+        'Check the new line works for calls and texts. Nothing else needs updating: the number is the same, so your bank, school and employer can still reach you.',
+      ],
+    },
+    {
+      kind: 'table',
+      id: 'cases',
+      title: 'Common situations and what to do',
+      caption: 'Number porting for common newcomer situations',
+      columns: ['Your situation', 'Can the number move?', 'What to do'],
+      rows: [
+        {
+          label: 'Prepaid visitor plan to a monthly plan',
+          values: [
+            'Yes, within Canada.',
+            'Ask the new carrier to transfer it before the prepaid plan expires. A monthly plan may need an identity and credit check.',
+          ],
+        },
+        {
+          label: 'Pre-arrival monthly plan to another Canadian provider',
+          values: [
+            'Yes, once the line is active.',
+            'Ask the new provider to transfer it. Keep the old plan running until it is done, then check the final bill.',
+          ],
+        },
+        {
+          label: 'Moving province',
+          values: [
+            'You do not need to move it.',
+            'Canadian mobile numbers keep working in every province. Keep the number and the plan.',
+          ],
+        },
+        {
+          label: 'Mobile number from your home country',
+          values: [
+            'No, not to a Canadian mobile plan.',
+            'Keep your home SIM active in a dual-SIM phone and use a Canadian number as your main line.',
+          ],
+        },
+        {
+          label: 'Number that is already cancelled',
+          values: [
+            'Usually not.',
+            'Ask the carrier straight away whether it can still be recovered; some numbers are held for a short time, but do not count on it.',
+          ],
+        },
+      ],
+      note: 'Based on the CRTC’s guidance to keep service active until the switch is done and to ask the new provider for the transfer, as read on 2 December 2026. Carrier details differ, so confirm yours.',
+    },
+    {
+      kind: 'section',
+      id: 'foreign',
+      title: 'Why a number from home cannot come with you',
+      text: 'Canadian and United States numbers share one numbering system, the North American plan, whose country code is +1. Mobile numbers from India (+91), the Philippines (+63), Nigeria (+234), China (+86) or Bangladesh (+880) belong to other systems, so a Canadian carrier cannot take them over. What you can do is keep the home SIM for one-time codes and use a Canadian number for daily life. Our guide to keeping your home number explains the dual-SIM setup.',
+    },
+    {
+      kind: 'section',
+      id: 'mistakes',
+      title: 'Four mistakes that lose or delay a number',
+      text: 'Cancelling the old plan before the transfer finishes is the big one. The others are smaller. Giving a name that does not match the account, because the old account is in a roommate’s or an employer’s name. Letting the old SIM run out of coverage when the carrier needs a text verification. And taking out a new plan with a new number “just for now”, which means you must change the number on every account later.',
+    },
+    {
+      kind: 'plan-cta',
+      eyebrow: 'Already in Canada with ID',
+      text: 'Bring-your-own-phone plans from $55/mo + tax',
+      mobileLines: ['Bring-your-own-phone plans', 'from $55/mo + tax'],
+      label: 'See mobile plans →',
+      href: '/mobile-plans',
+    },
+    {
+      kind: 'tip',
+      label: 'How we handle it',
+      text: 'On Canadian Plans’ bring-your-own-phone mobile plans, you tell us your account number and PIN, we move the number, usually the same day, and your old plan ends when the transfer completes. These plans include an identity and credit check by the provider, so they suit people who already have Canadian ID.',
+    },
+    {
+      kind: 'faq',
+      id: 'guide-faq',
+      title: 'Frequently asked questions',
+      items: [
+        {
+          id: 'cost',
+          question: 'Does moving a number cost anything?',
+          answer:
+            'Canadian Plans charges nothing for a transfer. Since 12 June 2026 the CRTC has also barred most fees to activate or change a plan. Ask both providers whether any final-bill charge applies, and check your first bill.',
+        },
+        {
+          id: 'time',
+          question: 'How long does it take?',
+          answer:
+            'A mobile transfer is often completed within the same day once the new provider has what it needs, but it can take longer if details do not match. Plan for a day or two and do not cancel anything while you wait.',
+        },
+        {
+          id: 'esim',
+          question: 'What happens to my eSIM?',
+          answer:
+            'The new provider sends a new eSIM or SIM. When the transfer completes, the old profile stops working. Do not delete it until the new line works, in case the transfer needs the old one for verification.',
+        },
+        {
+          id: 'balance',
+          question: 'What if I still owe money on the old account?',
+          answer:
+            'Pay or settle it first. An unpaid balance can delay or block the transfer, and the old provider can still bill you after you leave.',
+        },
+        {
+          id: 'prepaid-credit',
+          question: 'Do I need a credit check to move a prepaid number to a monthly plan?',
+          answer:
+            'Often yes, because a monthly plan is billed after use. The pre-arrival monthly plans sold by Canadian Plans do not need one, but bring-your-own-phone plans for people already in Canada do.',
+        },
+      ],
+    },
+  ],
+  sources:
+    'Sources: CRTC, Switch providers and keep your number (keep service active; ask the new provider; read 2 December 2026); People’s Law School, switching phone providers; Canadian Plans mobile plans page (transfer process, checked 2 December 2026); Telecom Regulatory Policy CRTC 2026-43 on fees; CNA (North American Numbering Plan). Carrier procedures differ; confirm yours.',
+};
+
+export const wirelessCodeGuide: GuideArticle = {
+  previewOnly: true,
+  slug: 'wireless-code-rights-phone-customer-canada',
+  title: 'Wireless Code explained: your rights as a phone customer',
+  breadcrumbTitle: 'Wireless Code and your rights',
+  category: 'Money & credit',
+  description:
+    'What the CRTC’s Wireless Code guarantees: the 15-day trial, caps on overage and roaming, free unlocking, contract limits, the 2026 fee rules and how to complain.',
+  author: teamAuthor,
+  reviewer: teamReviewer,
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
+  related: [
+    'first-canadian-phone-bill-explained',
+    'prepaid-vs-postpaid-plans-canada',
+    'credit-check-phone-plan-canada',
+  ],
+  imageCaption: 'Phone bill and a notepad listing questions for the carrier',
+  quickAnswer:
+    'The Wireless Code is the CRTC’s rulebook for mobile providers. It sets a 15-day trial, caps on data overage and roaming bills, free unlocking and a two-year limit on contracts.',
+  quickPoints: [
+    {
+      label: 'Trial:',
+      text: '15 days to cancel and return a device in near-new condition, if you used no more than half your allowance.',
+    },
+    {
+      label: 'Caps:',
+      text: '$50 a month on data overage and $100 a month on data roaming, unless you agree to more.',
+    },
+    {
+      label: 'Unlocking:',
+      text: 'phones sold since 1 December 2017 come unlocked; older ones are unlocked free.',
+    },
+    { label: 'Complaints:', text: 'try the provider first, then the CCTS, which is free.' },
+  ],
+  blocks: [
+    {
+      kind: 'section',
+      id: 'what',
+      title: 'What the Wireless Code is, and who it protects',
+      text: 'The Wireless Code is a set of rules from the CRTC, Canada’s telecom regulator. Every provider of mobile phone service in Canada has to follow it, including the discount brands. It is written for individual customers of mobile service, whether you pay monthly after use, prepay or finance a phone. You do not have to sign or claim anything to get its protection. Knowing it exists is useful for a newcomer, because the plans, terms and bills are unfamiliar.',
+    },
+    {
+      kind: 'table',
+      id: 'rights',
+      title: 'Your main rights at a glance',
+      caption: 'What the CRTC’s Wireless Code gives you',
+      columns: ['Right', 'What it means', 'Watch for'],
+      rows: [
+        {
+          label: '15-day trial period',
+          values: [
+            'You can cancel within 15 days without penalty if you are unhappy, as long as you used no more than half of your monthly usage and return the device in near-new condition. Customers with disabilities get 30 days and up to all of their usage.',
+            'It is about your service and device. Ask the provider how it applies to a plan on your own phone.',
+          ],
+        },
+        {
+          label: 'Cap on data overage',
+          values: [
+            '$50 a month on charges for going over your data allowance, unless you agree to more.',
+            'The cap is per account, not per phone.',
+          ],
+        },
+        {
+          label: 'Cap on data roaming',
+          values: [
+            '$100 a month on data roaming charges, unless you agree to more.',
+            'The $100 cap is for data roaming only, not every roaming charge such as calls.',
+          ],
+        },
+        {
+          label: 'Two-year contract limit',
+          values: [
+            'You can cancel a contract after two years without cancellation fees, even if you agreed to a longer term.',
+            'A plan on your own phone, billed month to month, has no contract to run.',
+          ],
+        },
+        {
+          label: 'Unlocked phones',
+          values: [
+            'Phones sold by Canadian carriers since 1 December 2017 come unlocked. Older phones can be unlocked free.',
+            'It does not cover a phone sold abroad; that carrier must unlock it.',
+          ],
+        },
+        {
+          label: 'Fees to activate or change a plan',
+          values: [
+            'Since 12 June 2026 most providers cannot charge you to activate or change a plan.',
+            'Exceptions: a technician’s physical installation, and optional items you agree to buy.',
+          ],
+        },
+      ],
+      note: 'Figures as published by the CRTC for the Wireless Code and in Telecom Regulatory Policy CRTC 2026-43. Rules can change; confirm the current wording on the CRTC site before you rely on a deadline.',
+    },
+    {
+      kind: 'section',
+      id: 'still-charge',
+      title: 'Charges that can still appear',
+      text: 'The ban on activation and change fees does not remove every charge. The CCTS lists fees providers can still charge if your contract includes them: unpaid phone-financing balances, equipment that was not returned and early cancellation fees on fixed-term internet contracts. Fees unrelated to activating or changing a plan, such as a reconnection fee after a disconnection for non-payment, can still apply. The CRTC had not decided on 2 September 2026 whether new device set-up, online shipping and SIM fees at some carriers are allowed. If you see one, ask the carrier to explain it.',
+    },
+    {
+      kind: 'steps',
+      id: 'complain',
+      title: 'How to make a complaint',
+      items: [
+        'Keep records: dates, names, bill copies and screenshots. A short timeline on your phone makes everything easier.',
+        'Contact the provider and give it a reasonable chance to fix the problem. Ask for the issue to be escalated if the first agent cannot help.',
+        'If it is still not settled, file a free complaint with the Commission for Complaints for Telecom-television Services (CCTS) at ccts-cprst.ca. The online form is the easiest way.',
+        'The CCTS checks whether the complaint is within its mandate, sends it to the provider and gives the provider time to work with you. If the two sides still disagree, it can make a written recommendation.',
+        'For a problem with a sale made by a reseller or sales agent, tell the reseller as well. A reseller can pass on the problem and help you with the carrier.',
+      ],
+    },
+    {
+      kind: 'tip',
+      label: 'Before you sign anything',
+      text: 'Ask four questions and keep the answers in writing: the total monthly price with tax, whether there is a term or a financed device, what happens if you leave Canada, and what it costs to cancel. If a term is mentioned, ask for the cancellation conditions in plain English first.',
+    },
+    {
+      kind: 'faq',
+      id: 'guide-faq',
+      title: 'Frequently asked questions',
+      items: [
+        {
+          id: 'apply',
+          question: 'Does the Wireless Code protect me if I am on a student or work permit?',
+          answer:
+            'Yes. It protects customers of mobile providers in Canada, not only citizens. Your immigration status does not affect your rights as a customer.',
+        },
+        {
+          id: 'trial-newcomer',
+          question: 'Can I use the 15-day trial on a plan I ordered before I arrived?',
+          answer:
+            'The trial rules depend on your provider’s contract and what you used. Ask the provider before you rely on it. With Canadian Plans, an order can be cancelled at no cost before activation; after activation you cancel with the provider under its terms.',
+        },
+        {
+          id: 'roaming',
+          question: 'I travelled to the US and got a high bill. Is it capped?',
+          answer:
+            'Data roaming is capped at $100 a month unless you agreed to more, and overage at $50. Other charges, such as calls, are not covered by the $100 cap. Check what roaming your plan includes before you cross the border.',
+        },
+        {
+          id: 'credit',
+          question: 'Can a provider ask for a deposit?',
+          answer:
+            'Providers can run a credit check on postpaid plans and some ask for a deposit when you have no Canadian credit history. Ask for the terms in writing, including when it is returned.',
+        },
+        {
+          id: 'who',
+          question: 'Where do I report a business that misled me?',
+          answer:
+            'Start with the provider, then the CCTS for service complaints. The Competition Bureau accepts complaints about misleading advertising.',
+        },
+      ],
+    },
+  ],
+  sources:
+    'Sources: CRTC, The Wireless Code and Mobile service trial period (trial, caps, contract limit, unlocking; as published by the CRTC and read through summaries on 2 December 2026); Telecom Regulatory Policy CRTC 2026-43; CCTS, which fees providers can charge (posted 2 September 2026) and its complaint process; Competition Bureau of Canada. Rules change, so check the CRTC pages for current wording.',
+};
+
+export const areaCodesGuide: GuideArticle = {
+  previewOnly: true,
+  slug: 'canada-area-codes-explained-newcomers',
+  title: 'Canadian area codes explained for newcomers',
+  breadcrumbTitle: 'Canadian area codes explained',
+  category: 'Moving to Canada',
+  description:
+    'What an area code tells people, the codes for BC, Alberta, Manitoba and Saskatchewan and big cities, why you dial 10 digits and why caller ID can lie.',
+  author: teamAuthor,
+  reviewer: teamReviewer,
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '6 min read · Checked 2 December 2026',
+  related: [
+    'how-to-get-canadian-phone-number-before-arriving',
+    'phone-scams-international-students-canada',
+    'keep-your-number-switching-carriers-canada',
+  ],
+  imageCaption: 'Phone keypad showing a +1 Canadian number with an area code highlighted',
+  quickAnswer:
+    'An area code is the three digits after +1. It shows the region a number was first issued for, but on a Canada-wide plan it does not change your price or your coverage.',
+  quickPoints: [
+    {
+      label: 'Format:',
+      text: '+1, then a three-digit area code, then seven digits. Dial all ten for local calls.',
+    },
+    {
+      label: 'Not a price:',
+      text: 'a Canada-wide calling plan costs the same to call any Canadian area code.',
+    },
+    {
+      label: 'Watch out:',
+      text: 'US numbers also start with +1, so a plan that covers only Canada may not cover them.',
+    },
+    {
+      label: 'Not proof:',
+      text: 'scammers fake local area codes, so caller ID alone proves nothing.',
+    },
+  ],
+  blocks: [
+    {
+      kind: 'section',
+      id: 'how',
+      title: 'How a Canadian number is built',
+      text: 'Canada, the United States and several Caribbean countries share one numbering system, the North American Numbering Plan, with the country code +1. A number looks like +1 604 555 0123: the 604 is the area code, 555 is the exchange and 0123 is the line. Area codes began as a map of regions. Today many regions have more than one, because new “overlay” codes were added on top of old ones so that nobody had to change their number.',
+    },
+    {
+      kind: 'table',
+      id: 'codes',
+      title: 'Area codes in the provinces Canadian Plans serves, and some big cities',
+      caption: 'Canadian area codes by province',
+      columns: ['Province or city', 'Area codes', 'Notes'],
+      rows: [
+        {
+          label: 'British Columbia',
+          values: [
+            '236, 250, 257, 604, 672, 778',
+            'Vancouver and the Lower Mainland use 604, 778, 236 and 672; the rest of the province (Vancouver Island, the Interior, the North) uses 250 and 257.',
+          ],
+        },
+        {
+          label: 'Alberta',
+          values: [
+            '368, 403, 587, 780, 825',
+            '403 covers Calgary and the south, 780 Edmonton and the north. The others are overlays.',
+          ],
+        },
+        { label: 'Saskatchewan', values: ['306, 474, 639', 'All three cover the whole province.'] },
+        { label: 'Manitoba', values: ['204, 431, 584', 'Winnipeg and the whole province.'] },
+        {
+          label: 'Toronto',
+          values: [
+            '416, 437, 647',
+            'Ontario: 905, 289 and 365 surround Toronto; Ottawa uses 613 and 343.',
+          ],
+        },
+        { label: 'Montréal', values: ['438, 514', 'Quebec has many more regional codes.'] },
+      ],
+      note: 'Area codes from the Canadian Numbering Administrator and CRTC area code pages, read on 2 December 2026. New overlays can be added; check cnac.ca for the current list.',
+    },
+    {
+      kind: 'section',
+      id: 'matters',
+      title: 'Does your area code matter?',
+      text: 'Almost never. Banks, schools, employers, landlords and delivery apps accept any Canadian mobile number, and a plan that includes unlimited Canada-wide calling charges the same for every Canadian area code, so a Vancouver number calls Winnipeg as cheaply as it calls Vancouver. Moving provinces does not change your number; keep it, and the people you have already given it to will still reach you. Some people like a local-looking code for a business or a rental ad, but it is a preference, not a rule.',
+    },
+    {
+      kind: 'section',
+      id: 'choose',
+      title: 'Can you choose your area code?',
+      text: 'It depends on the provider and on which numbers it has free. Mobile numbers are normally assigned from the provider’s stock for a region, and a number you get before you arrive may come from any region. If a particular area code matters to you, say so when you order and ask your advisor what is possible, but do not assume you can pick one. If you already have a Canadian number, keeping it when you switch is easier than choosing a new one.',
+    },
+    {
+      kind: 'section',
+      id: 'dialling',
+      title: 'Ten-digit dialling, and the US look-alike',
+      text: 'Where an area has overlay codes, you must dial all ten digits even for a local call, because the same seven digits can exist in two area codes. Most of Canada already works this way, so a good habit is to save every number with the area code. The look-alike problem runs the other way: a number with area code 206 (Seattle) or 212 (New York) also starts with +1 but is in the United States. A plan with “Canada-wide” calling does not automatically include calls to the US, so check the plan page for the exact wording. Of the plans Canadian Plans sells before arrival, the Rogers 120 GB plan lists USA and Canada calling; the Fido 75 GB and Rogers 100 GB plans list Canada-wide calling.',
+    },
+    {
+      kind: 'tip',
+      label: 'Caller ID can be faked',
+      text: 'Scammers copy local area codes so that a call looks like it comes from your city or a government office. IRCC warns that caller ID can be faked. Judge a call by what it asks for, not by the number. Our scams guide for international students has the red flags.',
+    },
+    {
+      kind: 'faq',
+      id: 'guide-faq',
+      title: 'Frequently asked questions',
+      items: [
+        {
+          id: 'meaning',
+          question: 'What does +1 mean?',
+          answer:
+            '+1 is the country code for the North American Numbering Plan, which covers Canada, the United States and a number of Caribbean countries. It is not specific to Canada.',
+        },
+        {
+          id: 'long-distance',
+          question: 'Is calling another province “long distance”?',
+          answer:
+            'On a plan with unlimited Canada-wide calling, no. You pay the same whichever Canadian area code you call. Always check what your plan says about calls to the US and abroad.',
+        },
+        {
+          id: 'move',
+          question: 'Do I have to change my number if I move to another province?',
+          answer:
+            'No. Mobile numbers keep working in every province. You can keep the number and the plan.',
+        },
+        {
+          id: 'abroad',
+          question: 'How do I call my family at home from a Canadian number?',
+          answer:
+            'Dial + and then the country code and number, for example +91 for India or +63 for the Philippines, or use WhatsApp over Wi-Fi. Some Canadian Plans monthly plans include 1,000 minutes a month to India, China, Bangladesh, Mexico and the UK.',
+        },
+        {
+          id: 'new-codes',
+          question: 'Why are there new area codes?',
+          answer:
+            'When numbers in a region run low, the CRTC approves a new overlay code. Existing customers keep their numbers, and everyone dials ten digits.',
+        },
+      ],
+    },
+  ],
+  sources:
+    'Sources: Canadian Numbering Administrator (cnac.ca) area code lists and dialling plan; CRTC, How new area codes are created and decisions on overlay codes and 10-digit dialling; IRCC, Fraud targeting newcomers (caller ID can be faked, 14 January 2025); Canadian Plans pre-arrival plan page (calling inclusions, checked 2 December 2026). Read 2 December 2026.',
+};
+
 export const decemberGuides: readonly GuideArticle[] = [
   phoneScamsStudentsGuide,
   emergencyNumbersGuide,
+  keepNumberSwitchingGuide,
+  wirelessCodeGuide,
+  areaCodesGuide,
 ];
