@@ -10,16 +10,21 @@ import { teamAuthor, teamReviewer, type GuideArticle } from './guide-shared';
 export const numberBeforeArrivalGuide: GuideArticle = {
   previewOnly: true,
   slug: 'how-to-get-canadian-phone-number-before-arriving',
-  title: 'How to get a Canadian phone number before you arrive: step by step (2026)',
+  title: 'Get a Canadian phone number before you arrive: steps',
   breadcrumbTitle: 'Canadian number before you arrive',
   category: 'Moving to Canada',
   description:
-    'A three-week timeline for ordering a Canadian eSIM from abroad, what to do with your new number before you fly, and what happens on landing day.',
+    'A three-week timeline for ordering a Canadian eSIM from abroad, what to do with the number before you fly, and what happens when you land.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '7 min read · Prices as of October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '7 min read · Prices checked 2 December 2026',
+  related: [
+    'esim-vs-physical-sim-canada',
+    'how-to-activate-canadian-esim',
+    'keep-your-home-number-in-canada',
+  ],
   imageCaption: 'Boarding pass, passport and a phone showing a new +1 number',
   quickAnswer:
     'Order a Canadian eSIM online 1 to 3 weeks before your flight. An advisor confirms the order by phone or email, your +1 number is assigned, and your eSIM QR code arrives by email.',
@@ -143,22 +148,27 @@ export const numberBeforeArrivalGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026); Rogers, Fido and Chatr plan pages, checked October 2026.',
+    'Sources: Canadian Plans pre-arrival plan page (prices and inclusions, checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026); Rogers and Fido plan pages.',
 };
 
 export const carrierPickerGuide: GuideArticle = {
   previewOnly: true,
   slug: 'rogers-vs-fido-vs-chatr-for-newcomers',
-  title: 'Rogers vs Fido vs Chatr for newcomers: which plan should you pick? (2026)',
+  title: 'Rogers vs Fido vs Chatr for newcomers: which to pick?',
   breadcrumbTitle: 'Rogers vs Fido vs Chatr',
   category: 'Phones & SIMs',
   description:
-    'All three run on the Rogers network. The right one depends on your immigration status, how long you stay and how much data you use. Prices and a decision table inside.',
+    'All three use the Rogers network. Your immigration status, length of stay and data use decide which fits. Prices and a decision table inside.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '6 min read · Prices as of October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '6 min read · Prices checked 2 December 2026',
+  related: [
+    'prepaid-vs-postpaid-plans-canada',
+    'phone-plans-international-students-canada',
+    'credit-check-phone-plan-canada',
+  ],
   imageCaption: 'Three phones side by side showing Rogers, Fido and Chatr plan screens',
   quickAnswer:
     'Rogers, Fido and Chatr all use the Rogers network, so coverage is the same. What differs is price, data and who is eligible, and none needs a credit check when ordered before you arrive.',
@@ -248,7 +258,7 @@ export const carrierPickerGuide: GuideArticle = {
           mobileDescription: '75 GB over 90 days · Super Visa visits',
         },
       ],
-      note: 'Prices in CAD before tax, as of October 2026. Monthly plans include unlimited Canada-wide calling, unlimited international texts and 1,000 minutes to India, China, Bangladesh, Mexico and the UK. ★ Most popular.',
+      note: 'Prices in CAD before tax, as published on 2 December 2026. Monthly plans include unlimited Canada-wide calling, unlimited international texts and 1,000 minutes to India, China, Bangladesh, Mexico and the UK. ★ Most popular.',
     },
     {
       kind: 'section',
@@ -278,8 +288,8 @@ export const carrierPickerGuide: GuideArticle = {
     {
       kind: 'section',
       id: 'switch',
-      title: 'You can change your mind after the first month',
-      text: 'The monthly plans have no contract. If 75 GB turns out to be too little or 120 GB too much, ask your advisor to move you after the first month. Once you have Canadian ID and a few months of history, the bring-your-own-phone mobile plans for people already in Canada (100 GB for $55, 175 GB for $60 as a limited-time offer, unlimited 5G+ for $90) are another option; those do include a credit check.',
+      title: 'You can change your mind later',
+      text: 'The monthly plans have no contract. If 75 GB turns out to be too little or 120 GB too much, ask your advisor to move you; they explain how and when the change starts. Once you have Canadian ID and a few months of history, the bring-your-own-phone mobile plans for people already in Canada (100 GB for $55, 175 GB for $60 as a limited-time offer, unlimited 5G+ for $90) are another option; those do include a credit check.',
     },
     {
       kind: 'faq',
@@ -320,22 +330,27 @@ export const carrierPickerGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Canadian Plans plan catalogue (owner-confirmed 20 October 2026); Rogers, Fido and Chatr plan pages, checked October 2026.',
+    'Sources: Canadian Plans pre-arrival and mobile plan pages (prices and inclusions, checked 2 December 2026); Canadian Plans plan catalogue (owner-confirmed 20 October 2026); Rogers, Fido and Chatr plan pages.',
 };
 
 export const firstWeekGuide: GuideArticle = {
   previewOnly: true,
   slug: 'first-week-in-canada-checklist',
-  title: 'First week in Canada checklist: phone number, SIN, bank account, health card (2026)',
+  title: 'First week in Canada checklist: phone, SIN, bank, health',
   breadcrumbTitle: 'First week in Canada',
   category: 'Moving to Canada',
   description:
-    'A day-by-day order for newcomer admin: Canadian number, SIN, bank account, health card and internet, what each step needs from the last, and the documents to carry.',
+    'A day-by-day order for newcomer admin: Canadian number, SIN, bank account, health card and internet, with what each step needs from the one before.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '9 min read · Checked October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '9 min read · Checked 2 December 2026',
+  related: [
+    'how-to-get-canadian-phone-number-before-arriving',
+    'home-internet-cost-canada-by-province',
+    'first-canadian-phone-bill-explained',
+  ],
   imageCaption: 'Newcomer at a kitchen table with passport, permit and a checklist',
   quickAnswer:
     'Do the admin in the order each step depends on. The phone number comes first because the bank, your employer and most online services text a code to it.',
@@ -366,7 +381,7 @@ export const firstWeekGuide: GuideArticle = {
       items: [
         'Before you fly: order a Canadian eSIM so your number exists already. Put it on your bank and school or employer forms from home. Pack originals: passport, study or work permit or letter of introduction, or confirmation of permanent residence (COPR).',
         'Day 1, landing: switch on your Canadian line, message whoever is meeting you, get to your accommodation. Turn data roaming off on your home SIM.',
-        'Day 2, SIN: apply for your Social Insurance Number. You need a passport plus your work permit, a study permit that says you may work, or your COPR or PR card. Apply online or in person at a Service Canada Centre; in person you usually get the number the same day. There is no fee.',
+        'Day 2, SIN: apply for your Social Insurance Number. You need a passport plus your work permit, a study permit that says you may work, or your COPR or PR card. Apply online, by mail or in person at a Service Canada Centre; canada.ca says that if your documents are in order you get the SIN during an in-person visit. Documents must be clear digital copies of the originals. There is no fee.',
         'Day 3, bank: open a newcomer account. Bring your passport, your permit or COPR, your SIN and proof of where you are staying (a host letter or booking works at most banks). Set up the app and direct deposit while you are there.',
         'Day 4, health: apply for your provincial health card (MSP in BC, Alberta Health Care Insurance Plan, Manitoba Health, eHealth Saskatchewan, OHIP in Ontario). Some provinces have a waiting period of up to about three months, so keep interim private insurance until your card is active.',
         'Day 5, home: once you have an address in BC, Alberta, Manitoba or Saskatchewan, order home internet. An advisor confirms availability and books a free install, usually within about 3 days.',
@@ -402,6 +417,14 @@ export const firstWeekGuide: GuideArticle = {
       id: 'internet',
       title: 'Step 5: home internet',
       text: 'Once you have a lease, order home internet with your move-in date. In British Columbia, Alberta, Manitoba and Saskatchewan, unlimited plans start at $50 to $90 a month depending on the province, with a WiFi router included, free installation and nothing paid up front. An advisor confirms availability at the exact address and books the technician, usually within about 3 days of your call.',
+    },
+    {
+      kind: 'plan-cta',
+      eyebrow: 'Once you have an address',
+      text: 'Unlimited home internet from $50/mo + tax',
+      mobileLines: ['Unlimited home internet', 'from $50/mo + tax'],
+      label: 'See home internet →',
+      href: '/home-internet',
     },
     {
       kind: 'checklist',
@@ -446,7 +469,7 @@ export const firstWeekGuide: GuideArticle = {
           id: 'internet-credit',
           question: 'Can I get home internet with no credit history?',
           answer:
-            'Often, yes. Many newcomers sign up with a passport and permit. If the provider needs a deposit, your advisor tells you before the install is booked.',
+            'Canadian Plans asks for no documents to send an internet request, and nothing is paid online. Your advisor confirms availability at your address and tells you about any requirement from the provider, such as a deposit, before the install is booked.',
         },
         {
           id: 'student-order',
@@ -458,22 +481,22 @@ export const firstWeekGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Service Canada SIN application requirements (canada.ca, checked 23 October 2026); provincial health plan pages; Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Bank and health rules change by province and institution; confirm before you rely on them.',
+    'Sources: Service Canada, apply for a SIN (canada.ca, documents, application methods and fee, checked 2 December 2026); provincial health plan pages; Canadian Plans home internet and pre-arrival plan pages (checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). Bank and health rules change by province and institution; confirm before you rely on them.',
 };
 
 export const phoneCompatibilityGuide: GuideArticle = {
   previewOnly: true,
   slug: 'will-my-phone-work-in-canada',
-  title: 'Will my phone work in Canada? Unlock, bands, VoLTE and eSIM checks (2026)',
+  title: 'Will my phone work in Canada? Unlock, bands, VoLTE',
   breadcrumbTitle: 'Will my phone work in Canada',
   category: 'Phones & SIMs',
   description:
-    'Four checks before you fly: is the phone unlocked, does it support the Rogers network bands, will calls work over VoLTE, and does it support eSIM. With settings paths for iPhone and Android.',
+    'Four checks before you fly: unlocked, right bands, calls over VoLTE and eSIM support, with steps for iPhone and Android and notes by country.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-24',
-  updatedLabel: 'Updated 24 Oct 2026',
-  readingLabel: '9 min read · Checked 24 October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '9 min read · Checked 2 December 2026',
   imageCaption: 'Phone settings screen showing the IMEI and network bands',
   quickAnswer:
     'Most phones from the last five years work in Canada if they pass four checks: unlocked, Canadian bands, calls over LTE (VoLTE) and, for plans ordered before you arrive, eSIM.',
@@ -533,7 +556,7 @@ export const phoneCompatibilityGuide: GuideArticle = {
       id: 'band-table',
       title: 'Bands used on the Rogers network (Rogers, Fido and Chatr)',
       caption:
-        'LTE and 5G bands on the Rogers network, from Rogers’ bring-your-own-device page, checked 24 October 2026',
+        'LTE and 5G bands commonly listed for the Rogers network. Rogers tells you to check your exact model with its compatibility tool.',
       columns: ['Network', 'Bands', 'Why it matters'],
       rows: [
         {
@@ -564,13 +587,13 @@ export const phoneCompatibilityGuide: GuideArticle = {
       kind: 'section',
       id: 'volte',
       title: 'Check 3: will calls work? (VoLTE)',
-      text: 'Rogers requires phones on its network to make calls over LTE, known as voice over LTE (VoLTE), and it is retiring its older 3G network. It also warns that a phone bought elsewhere can lack VoLTE or WiFi calling on its network even with the right bands (rogers.com, checked 24 October 2026). The symptom is a phone with full data that fails the moment you dial, or never rings. Global or international versions, and recent iPhones, Pixels and Galaxy S models sold unlocked, generally work. If your phone was sold by a carrier at home or is a regional budget model, check before you fly or send us the model.',
+      text: 'Rogers requires phones on its network to make calls over LTE, known as voice over LTE (VoLTE), and has been retiring its older 3G network. It also warns that a phone bought elsewhere can lack VoLTE or WiFi calling on its network even with the right bands (Rogers support pages on VoLTE and bringing your own device). The symptom is a phone with full data that fails the moment you dial, or never rings. Global or international versions, and recent iPhones, Pixels and Galaxy S models sold unlocked, generally work. If your phone was sold by a carrier at home or is a regional budget model, check before you fly or send us the model.',
     },
     {
       kind: 'section',
       id: 'esim',
       title: 'Check 4: does it support eSIM?',
-      text: 'The plans you order before you arrive are eSIM only, so your phone also needs eSIM. Dial *#06#: on most eSIM phones a 32-digit EID appears beside the IMEI, or look in Settings › About. iPhone XS, XR and later support eSIM, except most models sold in mainland China, Hong Kong and Macau, which take two physical SIM cards. Most Galaxy S20 and later, Pixel 3 and later, and recent OnePlus phones support it too. If yours does not, you can still get a physical SIM on a bring-your-own-phone mobile plan after you land.',
+      text: 'The plans you order before you arrive are eSIM only, so your phone also needs eSIM. Dial *#06#: on most eSIM phones a 32-digit EID appears beside the IMEI, or look in Settings › About. iPhone XS, XR and later support eSIM, except most models sold in mainland China and certain models sold in Hong Kong and Macao, which take two physical nano-SIM cards. Apple’s Dual SIM page lists the few mainland-China models that do support eSIM, so check yours there. Most Galaxy S20 and later, Pixel 3 and later, and recent OnePlus phones support it too. If yours does not, you can still get a physical SIM on a bring-your-own-phone mobile plan after you land.',
     },
     {
       kind: 'section',
@@ -652,7 +675,7 @@ export const phoneCompatibilityGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Rogers bring-your-own-device page (LTE B2, B4, B5, B7, B12, B25, B66; 5G n41, n66, n71, n78; VoLTE requirement and 3G retirement), checked 24 October 2026; Apple support on carrier lock, eSIM and Dual SIM with two nano-SIM cards; CRTC Wireless Code (unlocking rules). Band lists change as networks grow; confirm your model with the maker.',
+    'Sources: Rogers support pages on bringing your own device, VoLTE and unlocking (VoLTE requirement; devices sold after 1 December 2017 come unlocked; unlock free on an account in good standing), checked 2 December 2026; Apple support on Dual SIM and eSIM (checked 2 December 2026) and on carrier lock; CRTC Wireless Code. The band list is the set usually quoted for the Rogers network and in phone makers’ specification sheets; Rogers publishes a device compatibility checker, so confirm your exact model there and with the maker.',
   related: [
     'foreign-phone-compatibility-canada',
     'canadian-esim-locked-phone-check',
@@ -663,16 +686,21 @@ export const phoneCompatibilityGuide: GuideArticle = {
 export const homeNumberGuide: GuideArticle = {
   previewOnly: true,
   slug: 'keep-your-home-number-in-canada',
-  title: 'How to keep your home number in Canada and still get OTPs (India, Philippines, Nigeria)',
+  title: 'How to keep your home number in Canada and get OTPs',
   breadcrumbTitle: 'Keep your home number in Canada',
   category: 'Moving to Canada',
   description:
-    'Banks, UPI and GCash keep texting codes to your old number. How to keep it alive on a dual-SIM phone, what to switch off, and what to set up before you fly.',
+    'Banks, UPI and GCash keep texting codes to your old number. How to keep it alive on a dual-SIM phone, what to switch off and what to set up before you fly.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '8 min read · Checked October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Checked 2 December 2026',
+  related: [
+    'virtual-canadian-phone-number-vs-sim',
+    'best-sim-for-students-from-india',
+    'from-india',
+  ],
   imageCaption: 'Dual-SIM phone showing two lines: a home number and a Canadian number',
   quickAnswer:
     'Keep your home SIM in the phone as a second line with data roaming switched off, and run your Canadian eSIM as the main line for calls and data.',
@@ -721,7 +749,7 @@ export const homeNumberGuide: GuideArticle = {
       kind: 'section',
       id: 'philippines',
       title: 'Philippines: GCash, bank apps and SIM registration',
-      text: 'GCash now lets Filipinos abroad, including in Canada, register with a non-Philippine number through GCash Overseas, though loan and credit features need a Philippine number. Philippine bank apps and some government portals still text the registered Philippine number, and some Philippine short codes cannot reach Canadian numbers. Keep the Philippine SIM registered and active, with data roaming off, until those accounts are moved.',
+      text: 'GCash Overseas lets Filipinos abroad, including in Canada, register with a non-Philippine number, but it is for Filipinos aged 18 or over with a Philippine government ID, and loan and credit features need a Philippine number. Philippine bank apps and some government portals still text the registered Philippine number, and some Philippine short codes cannot reach Canadian numbers. Keep the Philippine SIM registered and active, with data roaming off, until those accounts are moved.',
     },
     {
       kind: 'section',
@@ -786,7 +814,7 @@ export const homeNumberGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: GCash Help Centre (GCash Overseas registration with a non-PH number, feature limits), Jio and Airtel roaming guidance and user reports on OTP delivery abroad, Canadian Plans plan terms (owner-confirmed 20 October 2026); checked 23 October 2026. Home-carrier roaming rules change; confirm yours before you fly.',
+    'Sources: GCash Help Centre (GCash Overseas registration with a non-PH number, feature limits), Jio and Airtel roaming guidance and user reports on OTP delivery abroad, Canadian Plans plan terms (owner-confirmed 20 October 2026). GCash Overseas eligibility and feature limits rechecked on 2 December 2026 (open to Filipinos aged 18 or over with a Philippine government ID); the rest checked 23 October 2026. Home-carrier roaming rules change; confirm yours before you fly.',
 };
 
 export const newcomerGuides: readonly GuideArticle[] = [
