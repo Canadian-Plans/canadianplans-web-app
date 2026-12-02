@@ -4,9 +4,16 @@ import { Input } from '@canadian-plans/ui';
 import { CpButton, CpChip } from '@canadian-plans/ui/canadian-plans';
 import { guidesIndexCopy, type GuideTopic } from '@content/guides';
 import { filterGuides } from '@/lib/guide-list';
+import type { GuideCard } from '@/lib/guides/library';
 import { GuideIndexCard } from './guide-card';
 
-export function GuidesIndexList({ featured }: { featured: ReactNode }) {
+export function GuidesIndexList({
+  entries,
+  featured,
+}: {
+  entries: readonly GuideCard[];
+  featured: ReactNode;
+}) {
   const [draft, setDraft] = useState('');
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState<GuideTopic>('all');
@@ -14,7 +21,7 @@ export function GuidesIndexList({ featured }: { featured: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLUListElement>(null);
   const focusNew = useRef<number | null>(null);
-  const matches = filterGuides(query, topic);
+  const matches = filterGuides(query, topic, entries);
   const featuredEntry = matches.find((guide) => guide.featured);
   const rows = matches.filter((guide) => !guide.featured).slice(0, limit);
   const changed = query !== '' || topic !== 'all' || limit > guidesIndexCopy.initialCount;

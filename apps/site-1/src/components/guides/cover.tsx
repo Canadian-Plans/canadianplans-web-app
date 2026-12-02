@@ -1,21 +1,21 @@
 import Image from 'next/image';
 import { CpImageSlot } from '@canadian-plans/ui/canadian-plans';
-import { guideCovers } from '@content/guide-covers';
+import type { GuideCoverContent } from '@content/guide-covers';
 import { guideAssets, guideCopy, guidesIndexAssets } from '@content/guides';
 import './cover.css';
 
 export function GuideCover({
-  guideId,
+  cover,
   caption,
   className,
   featured = false,
 }: {
-  guideId: string;
+  /** From the guide library (src/lib/guides); absent shows the placeholder. */
+  cover: GuideCoverContent | undefined;
   caption: string;
   className: string;
   featured?: boolean;
 }) {
-  const cover = guideCovers[guideId];
   if (!cover) {
     return (
       <CpImageSlot
@@ -35,8 +35,8 @@ export function GuideCover({
       <Image
         src={cover.src}
         alt={cover.alt}
-        width={1672}
-        height={941}
+        width={cover.width}
+        height={cover.height}
         sizes={
           articleCover ? '(min-width: 1248px) 1200px, 100vw' : '(min-width: 1024px) 50vw, 100vw'
         }

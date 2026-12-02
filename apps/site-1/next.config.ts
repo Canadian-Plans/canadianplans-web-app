@@ -138,6 +138,12 @@ const config: NextConfig = {
     // optimised copies are kept for a month instead of the default four hours.
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2_592_000,
+    // Guide covers uploaded in the Studio (src/lib/guides), from this site's project only.
+    remotePatterns: [
+      new URL(
+        `https://cdn.sanity.io/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim() || 'unset'}/**`,
+      ),
+    ],
   },
   async headers() {
     return [

@@ -140,8 +140,13 @@ of the existing per-email/per-visitor OTP limits, which are unchanged.
 
 ## Sanity
 
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`
-- `NEXT_PUBLIC_SANITY_DATASET`
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` — `rzso02w8` (project "Canadian Plans")
+- `NEXT_PUBLIC_SANITY_DATASET` — `production`
+
+With both set, the guides (`/guides`, `/guides/<slug>`, the sitemap) come from
+Sanity's published documents, refreshed every 5 minutes, and the Studio at
+`/studio` opens. Unset, the site shows the guides kept in the repo. See
+[the guides spec](superpowers/specs/2026-12-02-guides-in-sanity.md).
 
 - `SANITY_PROJECT_ID`
 - `SANITY_DATASET`

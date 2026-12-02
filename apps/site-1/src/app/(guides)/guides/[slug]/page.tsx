@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation';
 import { SkipLink } from '@canadian-plans/ui';
 import { CpAsset, CpBreadcrumb, CpCtaBand } from '@canadian-plans/ui/canadian-plans';
 import { GuideCover } from '@/components/guides/cover';
-import { guideArticles, guideAssets, guideCopy, guideList, guidesIndexCopy } from '@content/guides';
+import { guideAssets, guideCopy, guidesIndexCopy } from '@content/guides';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { SiteHeader } from '@/components/shared/site-header';
 import { categoryAsset } from '@/components/category-redesign/support';
+import { findGuideIn } from '@/lib/guides/library';
+import { getGuideLibrary } from '@/lib/guides/sanity-source';
 import {
-  findGuide,
   guideContents,
   guideFaqSchema,
   serializeArticleSchema,
@@ -21,11 +22,14 @@ import { GuideContents, GuideHelpful, GuideShare } from '@/components/guides/int
 import { ArticleBodyBlock, GuidePromotion, GuideText } from '@/components/guides/article-body';
 
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() {
-  return guideArticles.map((article) => ({ slug: article.slug }));
+/** Guides come from Sanity, falling back to the repo (src/lib/guides); refreshed every 5 minutes. */
+export const revalidate = 300;
+export async function generateStaticParams() {
+  const { articles } = await getGuideLibrary();
+  return articles.map((article) => ({ slug: article.slug }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = findGuide((await params).slug);
+  const article = findGuideIn(await getGuideLibrary(), (await params).slug);
   if (!article) notFound();
   return pageMetadata(`/guides/${article.slug}`, {
     title: article.title,
@@ -36,12 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 export default async function GuidePage({ params }: Props) {
-  const article = findGuide((await params).slug);
+  const library = await getGuideLibrary();
+  const article = findGuideIn(library, (await params).slug);
   if (!article) notFound();
   const contents = guideContents(article);
   const faqSchema = guideFaqSchema(article);
   // Keep reading: the article's own topical picks, else real pages from the index; never itself.
-  const others = guideList.filter((guide) => !guide.href.endsWith(`/${article.slug}`));
+  const others = library.cards.filter((guide) => !guide.href.endsWith(`/${article.slug}`));
   const picked = (article.related ?? []).flatMap((id) => others.filter((guide) => guide.id === id));
   const related = (picked.length > 0 ? picked : others).slice(0, 3);
   return (
@@ -88,7 +93,7 @@ export default async function GuidePage({ params }: Props) {
                 </div>
               </div>
               <GuideCover
-                guideId={article.slug}
+                cover={library.covers.get(article.slug)}
                 className="cp-guide-header-image"
                 caption={article.imageCaption}
               />
@@ -122,7 +127,7 @@ export default async function GuidePage({ params }: Props) {
                 </section>
                 <GuidePromotion className="cp-guide-mobile-promotion" />
                 <GuideCover
-                  guideId={article.slug}
+                  cover={library.covers.get(article.slug)}
                   className="cp-guide-mobile-image"
                   caption={article.imageCaption}
                 />
@@ -153,7 +158,7 @@ export default async function GuidePage({ params }: Props) {
                 <li key={guide.id}>
                   <a href={guide.href} className="cp-guide-related-card">
                     <GuideCover
-                      guideId={guide.id}
+                      cover={guide.cover}
                       className="cp-guide-related-image"
                       caption={guide.caption}
                     />
