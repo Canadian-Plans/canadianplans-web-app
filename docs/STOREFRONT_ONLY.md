@@ -148,3 +148,13 @@ documents. The storefront reads them once `NEXT_PUBLIC_SANITY_PROJECT_ID` and
 does not fit. Editors work in the Studio at `/studio`, which also needs the site's
 address as a Sanity CORS origin. Design, fallback rules and the remaining owner
 steps: [the guides spec](superpowers/specs/2026-12-02-guides-in-sanity.md).
+
+**Sanity is now behind the code (2 December 2026).** The guides in Sanity are the
+19 articles as they stood on 2 December 2026 before the SEO pass. The repo
+copies in `apps/site-1/content/guides*.ts` now have new titles, descriptions, links and
+facts for those 19 guides, plus 10 new guides (`guides-dec-2026.ts`) and their index
+cards. The owner must **not** add `NEXT_PUBLIC_SANITY_PROJECT_ID` and
+`NEXT_PUBLIC_SANITY_DATASET` on Vercel until a session has copied these guides
+into Sanity (the repo-to-Sanity export in `src/lib/guides/sanity-export.ts` does
+the conversion), or the live site would go back to the old text. Until then
+the site keeps serving the repo copies.
