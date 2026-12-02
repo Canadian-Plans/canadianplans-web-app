@@ -137,3 +137,14 @@ platform as it was. Their backend, admin, database and backup sections are
 history; the storefront sections and the invariants that bind a website (no
 database access, no price trusted from the browser, no PII in logs, no secrets
 in the browser) still apply.
+
+## Guides in Sanity (since 2026-12-02)
+
+The 19 guides, the 8 guide cards for other pages and their 16 covers are in the
+Sanity project `rzso02w8`, dataset `production`, as `guide` and `guideLink`
+documents. The storefront reads them once `NEXT_PUBLIC_SANITY_PROJECT_ID` and
+`NEXT_PUBLIC_SANITY_DATASET` are set on Vercel, and falls back to the repo copies in
+`apps/site-1/content/guides*.ts` when Sanity is unset, unreachable or a document
+does not fit. Editors work in the Studio at `/studio`, which also needs the site's
+address as a Sanity CORS origin. Design, fallback rules and the remaining owner
+steps: [the guides spec](superpowers/specs/2026-12-02-guides-in-sanity.md).

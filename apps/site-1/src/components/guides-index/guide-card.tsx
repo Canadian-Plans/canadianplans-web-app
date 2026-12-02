@@ -1,11 +1,12 @@
-import { guidesIndexCopy, type GuideListEntry } from '@content/guides';
+import { guidesIndexCopy } from '@content/guides';
+import type { GuideCard } from '@/lib/guides/library';
 import { GuideCover } from '@/components/guides/cover';
 
 export function GuideIndexCard({
   guide,
   featured = false,
 }: {
-  guide: GuideListEntry;
+  guide: GuideCard;
   featured?: boolean;
 }) {
   return (
@@ -15,7 +16,7 @@ export function GuideIndexCard({
       data-guide-id={guide.id}
     >
       <GuideCover
-        guideId={guide.id}
+        cover={guide.cover}
         featured={featured}
         caption={guide.caption}
         className={featured ? 'cp-guides-featured-image' : 'cp-guides-card-image'}

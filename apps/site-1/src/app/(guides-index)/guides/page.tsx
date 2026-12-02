@@ -3,7 +3,8 @@ import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
 import { CpBreadcrumb, CpCtaBand } from '@canadian-plans/ui/canadian-plans';
-import { guideList, guidesIndexAssets, guidesIndexCopy } from '@content/guides';
+import { guidesIndexAssets, guidesIndexCopy } from '@content/guides';
+import { getGuideLibrary } from '@/lib/guides/sanity-source';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
@@ -15,8 +16,11 @@ export const metadata: Metadata = pageMetadata('/guides', {
   description: guidesIndexCopy.description,
   robots: publicRobots('/guides'),
 });
-export default function GuidesPage() {
-  const featured = guideList.find((guide) => guide.featured);
+/** Guides come from Sanity, falling back to the repo (src/lib/guides); refreshed every 5 minutes. */
+export const revalidate = 300;
+export default async function GuidesPage() {
+  const { cards } = await getGuideLibrary();
+  const featured = cards.find((guide) => guide.featured);
   return (
     <>
       <SkipLink href="#guides-main" className="cp-guides-skip">
@@ -38,6 +42,7 @@ export default function GuidesPage() {
           />
         </div>
         <GuidesIndexList
+          entries={cards}
           featured={featured ? <GuideIndexCard guide={featured} featured /> : null}
         />
         <section className="cp-guides-questions" aria-labelledby="guides-questions">
