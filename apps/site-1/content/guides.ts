@@ -19,10 +19,15 @@ import {
 } from './guides-newcomer';
 import {
   areaCodesGuide,
+  callHomeGuide,
+  coopWorkTermGuide,
   decemberGuides,
   emergencyNumbersGuide,
+  getOnlineBeforeInstallGuide,
   keepNumberSwitchingGuide,
+  leavingCanadaGuide,
   phoneScamsStudentsGuide,
+  residenceInternetGuide,
   wirelessCodeGuide,
 } from './guides-dec-2026';
 import {
@@ -1053,6 +1058,43 @@ export const guideList: readonly GuideListEntry[] = [
     '306',
     '+1',
     'ten-digit dialling',
+  ]),
+  articleEntry(coopWorkTermGuide, 'moving', [
+    'co-op',
+    'co-op work permit',
+    'work placement',
+    'internship',
+    'sin',
+    'work term',
+  ]),
+  articleEntry(residenceInternetGuide, 'internet', [
+    'residence',
+    'dorm',
+    'eduroam',
+    'campus wifi',
+    'router',
+    'rental',
+  ]),
+  articleEntry(callHomeGuide, 'phones', [
+    'calling home',
+    'whatsapp',
+    'international minutes',
+    'country code',
+    'time difference',
+  ]),
+  articleEntry(leavingCanadaGuide, 'credit', [
+    'cancel',
+    'leaving canada',
+    'final bill',
+    'modem return',
+    'contract',
+  ]),
+  articleEntry(getOnlineBeforeInstallGuide, 'internet', [
+    'hotspot',
+    'before install',
+    'move-in',
+    'library wifi',
+    'data use',
   ]),
   {
     id: 'student-sim',
