@@ -17,6 +17,7 @@ import {
   numberBeforeArrivalGuide,
   phoneCompatibilityGuide,
 } from './guides-newcomer';
+import { emergencyNumbersGuide, decemberGuides, phoneScamsStudentsGuide } from './guides-dec-2026';
 import {
   activateCanadianEsimGuide,
   airportSimVsOrderingAheadGuide,
@@ -727,6 +728,7 @@ export const guideArticles: readonly GuideArticle[] = [
   workFromHomeSpeedGuide,
   ...newcomerGuides,
   ...seoPackGuides,
+  ...decemberGuides,
 ];
 export const guideAssets = {
   ...componentAssets,
@@ -753,6 +755,14 @@ export interface GuideListEntry {
   readonly description?: string;
   readonly keywords?: readonly string[];
 }
+/** "December 2026" from an ISO date such as 2026-12-02. */
+function updatedMonth(isoDate: string): string {
+  return new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-CA', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 /** Index card for a full guide article; reading time and copy come from the article itself. */
 function articleEntry(
   article: GuideArticle,
@@ -765,7 +775,7 @@ function articleEntry(
     topic,
     category: article.category,
     title: article.title,
-    detail: `${article.readingLabel.split(' · ')[0]} · Updated December 2026`,
+    detail: `${article.readingLabel.split(' · ')[0]} · Updated ${updatedMonth(article.updated)}`,
     caption: article.imageCaption,
     href: `/guides/${article.slug}`,
     description: article.description,
@@ -996,6 +1006,23 @@ export const guideList: readonly GuideListEntry[] = [
       'whatsapp',
     ],
   },
+  articleEntry(phoneScamsStudentsGuide, 'moving', [
+    'scam',
+    'fraud',
+    'fake ircc call',
+    'cra',
+    'phishing',
+    'international students',
+  ]),
+  articleEntry(emergencyNumbersGuide, 'moving', [
+    '911',
+    '811',
+    '211',
+    '988',
+    'emergency',
+    'health line',
+    'alert ready',
+  ]),
   {
     id: 'student-sim',
     previewOnly: true,
