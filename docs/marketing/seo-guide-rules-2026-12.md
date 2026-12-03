@@ -59,3 +59,23 @@ a clear, sourced order of steps. For "port a number to Canada from abroad" the r
 business-porting guides and one settlement blog saying foreign numbers cannot be ported to
 Canadian carriers. The gaps we fill: eligibility by immigration status, honest limits (what
 cannot be done), the order of first-week steps, and facts tied to a named official source.
+
+## Review notes, 3 December 2026
+
+- **Site name in titles.** `documentTitle` (`apps/site-1/src/lib/page-metadata.ts`) adds
+  " | Canadian Plans" only when the result stays within 60 characters, so guide titles of 50
+  to 60 characters show without the site name. That is acceptable under Google's title-link
+  guidance (the site name is recommended, not required), and the brief asked for 50 to 60
+  characters. Changing the title code is outside guide content and was not done.
+- **India results not observed.** The search tool used here returns US results only, so what
+  ranks for these queries in India was not observed. Check it with Search Console or a
+  browser set to India once the guides are indexed.
+- **Forums and real questions.** Reddit threads did not come up in the search tool. Carrier
+  community forums (Koodo, Public Mobile, Bell, Fido) and university international-office
+  warnings did, and they added: scam callers also pose as the CBSA, RCMP, tax agency or the
+  student's university; number transfers fail on name or account-number mismatches and
+  unanswered confirmation texts; customers who left Canada report final bills, refunds and
+  collections they could not handle from abroad. These were added to the new guides as
+  reported experience, not as rules.
+- **Pages that blocked automated reading** (crtc.gc.ca, some rogers.com support pages): facts
+  from them are worded with a pointer to check the current page.
