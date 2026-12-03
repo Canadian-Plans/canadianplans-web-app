@@ -18,9 +18,9 @@ export const phoneScamsStudentsGuide: GuideArticle = {
     'Fake IRCC and tax-office calls, phishing texts and “guaranteed” immigration offers: how the scams work, what real agencies never do and how to report one.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '9 min read · Checked 3 December 2026',
   related: [
     'documents-for-phone-plan-canada',
     'first-week-in-canada-checklist',
@@ -52,7 +52,7 @@ export const phoneScamsStudentsGuide: GuideArticle = {
       kind: 'section',
       id: 'why-students',
       title: 'Why scammers pick international students',
-      text: 'You are new to the system, you may not know which agency contacts you and how, and a threat about your study permit is frightening. Scammers use all three. They want money or the details that let them take it: your passport, your IRCC file number, your bank login or a code sent to your phone. Knowing what real agencies do and do not do is the best protection, because the scripts change but the rules do not.',
+      text: 'You are new to the system, you may not know which agency contacts you and how, and a threat about your study permit is frightening. Scammers use all three. They want money or the details that let them take it: your passport, your IRCC file number, your bank login or a code sent to your phone. University international offices, including Waterloo, Alberta and Carleton, have warned that callers also pose as the border agency (CBSA), the RCMP, the tax agency or the student’s own university, and that caller ID may show a local number. Knowing what real agencies do and do not do is the best protection, because the scripts change but the rules do not.',
     },
     {
       kind: 'section',
@@ -187,7 +187,7 @@ export const phoneScamsStudentsGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: IRCC, Online and telephone immigration scams (page date 1 September 2026); IRCC, Fraud targeting newcomers (14 January 2025); IRCC, How to report scams, fraud or abuse (11 May 2026); IRCC, Protect yourself from fraud (23 February 2026); Canadian Anti-Fraud Centre. All read on 2 December 2026. The guidance applies to calls and messages of any kind, including those claiming to be from other agencies.',
+    'Sources: IRCC, Online and telephone immigration scams (page date 1 September 2026); IRCC, Fraud targeting newcomers (14 January 2025); IRCC, How to report scams, fraud or abuse (11 May 2026); IRCC, Protect yourself from fraud (23 February 2026); Canadian Anti-Fraud Centre; scam alerts from the University of Waterloo, University of Alberta and Carleton University international offices (read 3 December 2026). IRCC pages read on 2 December 2026. The guidance applies to calls and messages of any kind, including those claiming to be from other agencies.',
 };
 
 export const emergencyNumbersGuide: GuideArticle = {
@@ -200,9 +200,9 @@ export const emergencyNumbersGuide: GuideArticle = {
     'What 911, 811, 211 and 988 are for, when to call each, what happens if you do not speak English, and how to set up your phone before you need it.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '7 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '8 min read · Checked 3 December 2026',
   related: [
     'first-week-in-canada-checklist',
     'phone-scams-international-students-canada',
@@ -315,7 +315,7 @@ export const emergencyNumbersGuide: GuideArticle = {
         'Fill in your emergency contact and medical details. On an iPhone, open Health and set up Medical ID. On Android, open Settings and add Emergency information and contacts.',
         'Know your own address in English, and your postal code. In an emergency you may be too stressed to remember.',
         'If you use WiFi calling, keep your emergency address up to date in the phone settings, so the call-taker can find you.',
-        'Keep emergency alerts switched on. Canada’s Alert Ready system sends alerts to compatible phones on LTE or 5G networks, and you cannot opt out of the most serious ones. A phone bought abroad may not receive them.',
+        'Know what an emergency alert looks like. Canada’s Alert Ready system sends alerts to compatible phones connected to an LTE or 5G network, and the alerts cannot be switched off. A phone bought abroad may not meet the Canadian standard and may not receive them.',
       ],
     },
     {
@@ -372,12 +372,12 @@ export const keepNumberSwitchingGuide: GuideArticle = {
   breadcrumbTitle: 'Keep your number when switching carriers',
   category: 'Phones & SIMs',
   description:
-    'How number porting works in Canada: what to do before you switch, why you must not cancel first, and what you can and cannot move, including numbers from abroad.',
+    'How number porting works in Canada: the steps, why you must not cancel first, why transfers fail and what cannot move, such as a number from abroad.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '7 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '9 min read · Checked 3 December 2026',
   related: [
     'prepaid-vs-postpaid-plans-canada',
     'credit-check-phone-plan-canada',
@@ -418,7 +418,7 @@ export const keepNumberSwitchingGuide: GuideArticle = {
       items: [
         'Choose the new plan first. Find out what it needs from you, including any identity or credit check, before you touch the old one.',
         'Keep your current service active and paid. Do not cancel it, do not let it lapse and do not swap the SIM or delete the eSIM yet.',
-        'Ask the new provider to transfer your number. You can do it by phone, email or online. If you use an advisor, tell them it is a transfer, not a new number, at the start.',
+        'Ask the new provider to transfer your number. The CRTC says you can ask by phone, email or regular mail; many providers also take it online. If you use an advisor, tell them it is a transfer, not a new number, at the start.',
         'Give your account details: your name as it appears on the old account, the account number, and the verification the old carrier uses. Some carriers text a code to the old SIM, so keep it switched on and in coverage.',
         'Wait for the transfer to finish. On a mobile number it is often completed the same day. The new provider then ends the old service, and you do not have to.',
         'Check the new line works for calls and texts. Nothing else needs updating: the number is the same, so your bank, school and employer can still reach you.',
@@ -482,9 +482,21 @@ export const keepNumberSwitchingGuide: GuideArticle = {
       text: 'Cancelling the old plan before the transfer finishes is the big one. The others are smaller. Giving a name that does not match the account, because the old account is in a roommate’s or an employer’s name. Letting the old SIM run out of coverage when the carrier needs a text verification. And taking out a new plan with a new number “just for now”, which means you must change the number on every account later.',
     },
     {
+      kind: 'steps',
+      id: 'failed',
+      title: 'If a transfer is stuck or rejected',
+      items: [
+        'Check the details against your last bill from the old provider: the account holder’s name and the account number must match it exactly. A mismatch is a common reason a transfer is rejected.',
+        'Watch the old line for a confirmation text. Some providers text the old number to confirm the transfer and expect a quick reply, so keep that SIM or eSIM switched on and in coverage.',
+        'Expect longer waits for a landline or an internet calling (VoIP) number than for a mobile number. Customers on carrier forums report several days for those.',
+        'Ask the new provider what the rejection reason was. It can see it, and it is usually something you can correct and resubmit.',
+        'If neither provider will help and the number is stuck, keep both accounts as they are and file a free complaint with the CCTS.',
+      ],
+    },
+    {
       kind: 'plan-cta',
       eyebrow: 'Already in Canada with ID',
-      text: 'Bring-your-own-phone plans from $55/mo + tax',
+      text: 'Bring-your-own-phone plans from $55/mo + tax, with the $10 pre-authorized payment discount',
       mobileLines: ['Bring-your-own-phone plans', 'from $55/mo + tax'],
       label: 'See mobile plans →',
       href: '/mobile-plans',
@@ -533,7 +545,7 @@ export const keepNumberSwitchingGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: CRTC, Switch providers and keep your number (keep service active; ask the new provider; read 2 December 2026); People’s Law School, switching phone providers; Canadian Plans mobile plans page (transfer process, checked 2 December 2026); Telecom Regulatory Policy CRTC 2026-43 on fees; CNA (North American Numbering Plan). Carrier procedures differ; confirm yours.',
+    'Sources: CRTC, Switch providers and keep your number (keep service active; ask the new provider by phone, email or regular mail; read 2 December 2026); People’s Law School, switching phone providers; Bell support on text confirmation of transfers; Koodo and Public Mobile community forums on rejected and slow transfers (read 3 December 2026); Canadian Plans mobile plans page (transfer process, checked 2 December 2026); Telecom Regulatory Policy CRTC 2026-43 on fees; CNA (North American Numbering Plan). Carrier procedures differ; confirm yours.',
 };
 
 export const wirelessCodeGuide: GuideArticle = {
@@ -543,12 +555,12 @@ export const wirelessCodeGuide: GuideArticle = {
   breadcrumbTitle: 'Wireless Code and your rights',
   category: 'Money & credit',
   description:
-    'What the CRTC’s Wireless Code guarantees: the 15-day trial, caps on overage and roaming, free unlocking, contract limits, the 2026 fee rules and how to complain.',
+    'What the CRTC’s Wireless Code gives you: a 15-day trial, overage and roaming caps, free unlocking, contract limits, the 2026 fee rules and how to complain.',
   author: teamAuthor,
   reviewer: teamReviewer,
   updated: '2026-12-02',
   updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Checked 2 December 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
   related: [
     'first-canadian-phone-bill-explained',
     'prepaid-vs-postpaid-plans-canada',
@@ -660,6 +672,12 @@ export const wirelessCodeGuide: GuideArticle = {
       title: 'Frequently asked questions',
       items: [
         {
+          id: 'internet',
+          question: 'Does the Wireless Code cover home internet?',
+          answer:
+            'No. Home internet has its own CRTC code, the Internet Code. It applies to the large providers, and the CRTC expects all internet providers to act in line with it. The CCTS handles complaints under both codes.',
+        },
+        {
           id: 'apply',
           question: 'Does the Wireless Code protect me if I am on a student or work permit?',
           answer:
@@ -699,16 +717,16 @@ export const wirelessCodeGuide: GuideArticle = {
 export const areaCodesGuide: GuideArticle = {
   previewOnly: true,
   slug: 'canada-area-codes-explained-newcomers',
-  title: 'Canadian area codes explained for newcomers',
+  title: 'Canadian area codes explained: what they mean for newcomers',
   breadcrumbTitle: 'Canadian area codes explained',
   category: 'Moving to Canada',
   description:
-    'What an area code tells people, the codes for BC, Alberta, Manitoba and Saskatchewan and big cities, why you dial 10 digits and why caller ID can lie.',
+    'What an area code tells people, the codes for BC, Alberta, Manitoba, Saskatchewan and big cities, toll-free numbers, 10-digit dialling and caller ID.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '6 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '7 min read · Checked 3 December 2026',
   related: [
     'how-to-get-canadian-phone-number-before-arriving',
     'phone-scams-international-students-canada',
@@ -769,10 +787,10 @@ export const areaCodesGuide: GuideArticle = {
           label: 'Toronto',
           values: [
             '416, 437, 647',
-            'Ontario: 905, 289 and 365 surround Toronto; Ottawa uses 613 and 343.',
+            'Around Toronto: 905, 289, 365 and 742. Ottawa: 613, 343 and 753.',
           ],
         },
-        { label: 'Montréal', values: ['438, 514', 'Quebec has many more regional codes.'] },
+        { label: 'Montréal', values: ['263, 438, 514', 'Quebec has many more regional codes.'] },
       ],
       note: 'Area codes from the Canadian Numbering Administrator and CRTC area code pages, read on 2 December 2026. New overlays can be added; check cnac.ca for the current list.',
     },
@@ -793,6 +811,12 @@ export const areaCodesGuide: GuideArticle = {
       id: 'dialling',
       title: 'Ten-digit dialling, and the US look-alike',
       text: 'Where an area has overlay codes, you must dial all ten digits even for a local call, because the same seven digits can exist in two area codes. Most of Canada already works this way, so a good habit is to save every number with the area code. The look-alike problem runs the other way: a number with area code 206 (Seattle) or 212 (New York) also starts with +1 but is in the United States. A plan with “Canada-wide” calling does not automatically include calls to the US, so check the plan page for the exact wording. Of the plans Canadian Plans sells before arrival, the Rogers 120 GB plan lists USA and Canada calling; the Fido 75 GB and Rogers 100 GB plans list Canada-wide calling.',
+    },
+    {
+      kind: 'section',
+      id: 'toll-free',
+      title: 'Toll-free numbers: 800, 888 and the rest',
+      text: 'Banks, airlines, government offices and carriers publish toll-free numbers that start with 800, 833, 844, 855, 866, 877 or 888. They are not tied to a region and are meant to be free for the caller inside North America. Two things trip newcomers up. Before you arrive, many toll-free numbers cannot be dialled from another country, so look on the organization’s contact page for a separate number for callers outside Canada. After you arrive, a call to a toll-free number from your mobile is covered by a plan with unlimited Canada-wide calling; on any other plan, check how your carrier counts it.',
     },
     {
       kind: 'tip',
@@ -848,12 +872,12 @@ export const coopWorkTermGuide: GuideArticle = {
   breadcrumbTitle: 'Co-op work term for international students',
   category: 'Moving to Canada',
   description:
-    'No separate co-op work permit for most post-secondary students since 1 April 2026. What still applies, plus the phone, SIN, internet and moving steps for a work term.',
+    'Most post-secondary students need no co-op work permit since 1 April 2026. What still applies, and the phone, SIN, internet and moving steps for a co-op.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '9 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '9 min read · Checked 3 December 2026',
   related: [
     'first-week-in-canada-checklist',
     'keep-your-number-switching-carriers-canada',
@@ -882,7 +906,7 @@ export const coopWorkTermGuide: GuideArticle = {
       kind: 'section',
       id: 'what-changed',
       title: 'What changed on 1 April 2026',
-      text: 'Until this spring, most international students needed a co-op work permit before starting a co-op term, internship or practicum, even if the placement was part of the program. IRCC’s page on student work placements now says: “As of April 1, 2026, as a post-secondary international student, you don’t need a co-op work permit.” Secondary students still need a co-op work permit. Several universities, including Simon Fraser University, have published the same change for their students. Rules like this can change again, so check IRCC’s page and your school’s international student office before your term starts.',
+      text: 'Until this spring, most international students needed a co-op work permit before starting a co-op term, internship or practicum, even if the placement was part of the program. IRCC’s page on student work placements now says: “As of April 1, 2026, as a post-secondary international student, you don’t need a co-op work permit.” Secondary students still need a co-op work permit. IRCC announced it in a notice on 9 April 2026, which adds that students may work for employers approved by their school as part of their program requirements. Several universities, including Simon Fraser University, have published the same change for their students. Rules like this can change again, so check IRCC’s page and your school’s international student office before your term starts.',
     },
     {
       kind: 'table',
@@ -987,8 +1011,8 @@ export const coopWorkTermGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'Moving for a work term in BC, AB, MB or SK',
-      text: 'Home internet from $50/mo + tax',
-      mobileLines: ['Home internet', 'from $50/mo + tax'],
+      text: 'Home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta',
+      mobileLines: ['Home internet', 'from $50/mo + tax (SK)'],
       label: 'See home internet plans →',
       href: '/home-internet',
     },
@@ -1032,11 +1056,24 @@ export const coopWorkTermGuide: GuideArticle = {
           answer:
             'No. IRCC says secondary students still need a co-op work permit for student work placements.',
         },
+        {
+          id: 'pending',
+          question: 'I already applied for a co-op work permit. What happens now?',
+          answer:
+            'IRCC’s notice of 9 April 2026 says students with a pending co-op work permit application do not need to take any action, and that IRCC will withdraw all eligible and active applications. Ask your school if your case is unusual.',
+        },
+        {
+          id: 'missing-condition',
+          question:
+            'My study permit does not have the on-campus work condition. Can I still do co-op?',
+          answer:
+            'Not until it is fixed. IRCC lists the on-campus work condition on your initial study permit as one of the requirements. Universities such as SFU and the University of Alberta tell students to request a change to the permit before the placement; your international student advisor can tell you which route applies to you.',
+        },
       ],
     },
   ],
   sources:
-    'Sources: IRCC, Work as a co-op student or intern (page date 1 May 2026); IRCC, Work off campus as an international student (page date 15 April 2026); Simon Fraser University International Student Advising, what changed when the co-op work permit requirement was removed; Service Canada, apply for a SIN; CCTS explainer on fees (2 September 2026); Canadian Plans home internet page (checked 2 December 2026). Read 2 December 2026. This is general information, not immigration advice: confirm with your school and IRCC.',
+    'Sources: IRCC, Work as a co-op student or intern (page date 1 May 2026); IRCC notice, Simplifying the co-op work permit requirement for post-secondary international students (9 April 2026); University of Alberta co-op work guidance; IRCC, Work off campus as an international student (page date 15 April 2026); Simon Fraser University International Student Advising, what changed when the co-op work permit requirement was removed; Service Canada, apply for a SIN; CCTS explainer on fees (2 September 2026); Canadian Plans home internet page (checked 2 December 2026). Read 2 December 2026. This is general information, not immigration advice: confirm with your school and IRCC.',
 };
 
 export const residenceInternetGuide: GuideArticle = {
@@ -1046,12 +1083,12 @@ export const residenceInternetGuide: GuideArticle = {
   breadcrumbTitle: 'Student residence internet',
   category: 'Home internet',
   description:
-    'Is internet included in Canadian university residence fees, what rules apply to routers and consoles, and when you need your own plan in an off-campus rental.',
+    'Is internet included in Canadian university residence fees, what rules apply to routers and consoles, and when you need your own plan in a rental?',
   author: teamAuthor,
   reviewer: teamReviewer,
   updated: '2026-12-02',
   updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Checked 2 December 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
   related: [
     'internet-speed-for-working-from-home-canada',
     'home-internet-cost-canada-by-province',
@@ -1129,7 +1166,7 @@ export const residenceInternetGuide: GuideArticle = {
       kind: 'section',
       id: 'wifi-setup',
       title: 'Set up campus WiFi before you arrive',
-      text: 'Many universities use eduroam, a WiFi network shared by research and education institutions in many countries, and several recommend setting up your device before you arrive on campus, while you still have help from your own institution. For a new student that usually means installing your school’s WiFi setup tool or following its instructions while you still have a home connection, then switching it on when you arrive. Details are on your school’s IT page and differ by university. Residence WiFi is often separate from academic WiFi, so check which login each one needs.',
+      text: 'Many universities use eduroam, a WiFi network shared by research and education institutions in many countries, and several recommend setting up your device before you arrive on campus, while you still have help from your own institution. For a new student that usually means installing your school’s WiFi setup tool or following its instructions while you still have a home connection, then switching it on when you arrive. Details are on your school’s IT page and differ by university. Residence WiFi is often separate from academic WiFi, so check which login each one needs. Once eduroam works, it usually connects you with your own school’s login at other participating campuses too, which helps on library visits, exchanges and conferences.',
     },
     {
       kind: 'section',
@@ -1156,8 +1193,8 @@ export const residenceInternetGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'Renting off campus in BC, AB, MB or SK',
-      text: 'Unlimited home internet from $50/mo + tax',
-      mobileLines: ['Unlimited home internet', 'from $50/mo + tax'],
+      text: 'Unlimited home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta',
+      mobileLines: ['Unlimited home internet', 'from $50/mo + tax (SK)'],
       label: 'See home internet plans →',
       href: '/home-internet',
     },
@@ -1210,12 +1247,12 @@ export const callHomeGuide: GuideArticle = {
   breadcrumbTitle: 'Call home from Canada cheaply',
   category: 'Phones & SIMs',
   description:
-    'The cheapest ways to call family abroad from Canada: WhatsApp over WiFi, plan minutes by country, how to dial country codes and how to manage time differences.',
+    'The cheapest ways to call family abroad from Canada: WhatsApp over WiFi, plan minutes by country, how to dial country codes and landlines, and time zones.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '7 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '7 min read · Prices checked 3 December 2026',
   related: [
     'keep-your-home-number-in-canada',
     'virtual-canadian-phone-number-vs-sim',
@@ -1305,6 +1342,7 @@ export const callHomeGuide: GuideArticle = {
         'On a mobile phone, press and hold 0 to type +. On a landline in Canada, dial 011 instead of +.',
         'Type the country code: India +91, Philippines +63, Nigeria +234, China +86, Bangladesh +880, Pakistan +92, Mexico +52, United Kingdom +44.',
         'Type the rest of the number without its leading 0. A Philippine mobile number written 0917 123 4567 becomes +63 917 123 4567, and a Nigerian number written 0803 123 4567 becomes +234 803 123 4567.',
+        'For a landline, drop the 0 at the start of the area code too: a Delhi landline written 011 2345 6789 becomes +91 11 2345 6789.',
         'Save the number in your contacts in this full format. It then works from Canada and anywhere else you travel.',
         'Check the country is on your plan before you call a regular phone number. WhatsApp calls to a WhatsApp contact do not use plan minutes.',
       ],
@@ -1319,7 +1357,7 @@ export const callHomeGuide: GuideArticle = {
       kind: 'section',
       id: 'time',
       title: 'Time differences, and why they change twice a year',
-      text: 'India, the Philippines, Nigeria and China do not use daylight saving time, but Canada does, so the gap with your family shifts by an hour in March and again in November. Pick a regular call slot in your calendar app using your family’s time zone, and let the phone do the sums. Weekend mornings in Canada are usually evening or late night abroad, so ask your family which hours suit them.',
+      text: 'India, the Philippines, Nigeria and China do not use daylight saving time, while most of Canada does (Saskatchewan is the main exception), so in most provinces the gap with your family shifts by an hour in March and again in November. Pick a regular call slot in your calendar app using your family’s time zone, and let the phone do the sums. Weekend mornings in Canada are usually evening or late night abroad, so ask your family which hours suit them.',
     },
     {
       kind: 'plan-cta',
@@ -1377,12 +1415,12 @@ export const leavingCanadaGuide: GuideArticle = {
   breadcrumbTitle: 'Leaving Canada: phone and internet',
   category: 'Money & credit',
   description:
-    'A step-by-step plan to cancel your phone and internet when you finish studies or leave Canada: notice, final bill, equipment return, fees and the number question.',
+    'A step-by-step plan to cancel your phone and internet when you leave Canada: notice, final bill, equipment return, fees, collections risk and your number.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '9 min read · Checked 3 December 2026',
   related: [
     'wireless-code-rights-phone-customer-canada',
     'first-canadian-phone-bill-explained',
@@ -1475,6 +1513,12 @@ export const leavingCanadaGuide: GuideArticle = {
     },
     {
       kind: 'section',
+      id: 'after-you-leave',
+      title: 'Why bills after you leave cause trouble',
+      text: 'Customers who left Canada describe the same problems on carrier forums: a final bill that arrived on the next billing date after they had gone, a credit or refund they could not collect without a Canadian bank account, a pay button that stopped working, and support lines that were hard to reach from abroad. In a few cases an unpaid balance went to a collection agency. You avoid nearly all of it by cancelling while you are still in Canada, asking for a cancellation or reference number, paying the final bill and confirming a zero balance, and keeping the billing email address you gave the provider working after you leave. If you have a credit balance, ask how the provider pays refunds before you close your bank account.',
+    },
+    {
+      kind: 'section',
       id: 'number',
       title: 'What happens to your number',
       text: 'Cancelling the plan normally gives up the number, and a cancelled number cannot be moved to a new provider. If you may return within months, ask your provider whether a cheaper plan or a suspension is possible, and weigh its price against a new number. If you need a Canadian number to reach a Canadian bank or an employer after you leave, set up an alternative, such as an email and an authenticator app, before you cancel. If you are moving to another country, keep your home SIM active as the line banks know.',
@@ -1525,6 +1569,12 @@ export const leavingCanadaGuide: GuideArticle = {
             'Only if it was supplied by the provider or you are still paying it off. A phone you brought yourself is yours to keep.',
         },
         {
+          id: 'collections',
+          question: 'Can an unpaid phone bill follow me after I leave Canada?',
+          answer:
+            'It can. An unpaid balance can be passed to a collection agency, and that can matter if you come back to Canada later and need credit. Pay the final bill and keep the confirmation of a zero balance.',
+        },
+        {
           id: 'complaint',
           question: 'What if I am billed after I leave?',
           answer:
@@ -1534,7 +1584,7 @@ export const leavingCanadaGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: CCTS, New rules: what fees can internet and wireless providers charge (posted 2 September 2026); Telecom Regulatory Policy CRTC 2026-43 (fees, from 12 June 2026); CRTC, Switch providers and keep your number; Canadian Plans order and cancellation terms (owner-confirmed 22 October 2026). Read 2 December 2026. Terms differ by provider; check your own agreement.',
+    'Sources: CCTS, New rules: what fees can internet and wireless providers charge (posted 2 September 2026); Telecom Regulatory Policy CRTC 2026-43 (fees, from 12 June 2026); CRTC, Switch providers and keep your number; Canadian Plans order and cancellation terms (owner-confirmed 22 October 2026); Bell, Fido and Koodo community forums on final bills and cancelling from abroad, and a college international-student exit checklist (read 3 December 2026). Read 2 December 2026. Terms differ by provider; check your own agreement.',
 };
 
 export const getOnlineBeforeInstallGuide: GuideArticle = {
@@ -1544,12 +1594,12 @@ export const getOnlineBeforeInstallGuide: GuideArticle = {
   breadcrumbTitle: 'Online before home internet is installed',
   category: 'Home internet',
   description:
-    'Your internet install is days away and you need to study or work now. Hotspot, library and campus options, how much data each task uses, and how to book the install.',
+    'Your internet install is days away and you need to study or work now. Hotspot, library and campus options, data use per task, and how to book the install.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '7 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '7 min read · Prices checked 3 December 2026',
   related: [
     'home-internet-cost-canada-by-province',
     'internet-speed-for-working-from-home-canada',
@@ -1629,7 +1679,19 @@ export const getOnlineBeforeInstallGuide: GuideArticle = {
       kind: 'section',
       id: 'hotspot-plans',
       title: 'Which of our plans include a hotspot',
-      text: 'On the pre-arrival monthly plans, the Rogers 100 GB plan ($40 a month) and the Rogers 120 GB plan ($50) include a hotspot, as the plan page says, and the Fido 75 GB plan ($35) does not. On the bring-your-own-phone mobile plans for people already in Canada, the 5G+ Complete Unlimited plan ($90) lists a 50 GB mobile hotspot, and for the 100 GB ($55) and 175 GB ($60) plans the page says to ask an advisor. All prices are CAD, plus tax. If you will rely on a hotspot, check your exact plan before you choose it.',
+      text: 'On the pre-arrival monthly plans, the Rogers 100 GB plan ($40 a month) and the Rogers 120 GB plan ($50) include a hotspot, as the plan page says, and the Fido 75 GB plan ($35) does not. On the bring-your-own-phone mobile plans for people already in Canada, the 5G+ Complete Unlimited plan ($90) lists a 50 GB mobile hotspot, and for the 100 GB ($55) and 175 GB ($60) plans the page says to ask an advisor. All prices are CAD, plus tax, and the mobile plan prices include a $10 pre-authorized payment discount. If you will rely on a hotspot, check your exact plan before you choose it.',
+    },
+    {
+      kind: 'steps',
+      id: 'hotspot-setup',
+      title: 'How to turn on your phone’s hotspot',
+      items: [
+        'iPhone: open Settings, then Personal Hotspot, and switch on Allow Others to Join. The WiFi password is shown on the same screen.',
+        'Android: open Settings, then Network & internet (or Connections on Samsung), then Hotspot & tethering, and turn on the WiFi hotspot. Set a password you will remember.',
+        'Connect the laptop to the hotspot like any WiFi network, and keep the phone plugged in: a hotspot drains the battery fast.',
+        'Turn the hotspot off when you finish, so background updates on the laptop do not use your data.',
+        'If the Personal Hotspot or Hotspot option is missing or greyed out, your plan may not include one. Ask your provider or advisor.',
+      ],
     },
     {
       kind: 'table',
@@ -1659,14 +1721,14 @@ export const getOnlineBeforeInstallGuide: GuideArticle = {
         'Put your first deadlines in your calendar for the days around the install. Do the heavy downloads and uploads at a library or campus.',
         'Turn on the hotspot only when you need it, and lower the video quality on calls. Check your data use in your phone settings each day.',
         'Download what you need in advance: maps, lecture files and documents for the first days.',
-        'On install day, be at the address with your ID. The technician sets up the modem and WiFi and tests it before leaving.',
+        'On install day, be at home for the appointment. The technician sets up the modem and WiFi and tests it before leaving.',
       ],
     },
     {
       kind: 'plan-cta',
       eyebrow: 'BC, Alberta, Manitoba, Saskatchewan',
-      text: 'Home internet from $50/mo + tax, free install',
-      mobileLines: ['Home internet', 'from $50/mo + tax'],
+      text: 'Home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta, free install',
+      mobileLines: ['Home internet', 'from $50/mo + tax (SK)'],
       label: 'See plans for my province →',
       href: '/home-internet',
     },

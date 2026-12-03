@@ -114,9 +114,9 @@ export const studentIndiaGuide: GuideArticle = {
   readingLabel: '8 min read · Prices checked 2 December 2026',
   related: [
     'student-sim',
-    'how-to-get-canadian-phone-number-before-arriving',
+    'call-home-from-canada-cheap',
     'keep-your-home-number-in-canada',
-    'foreign-phone-compatibility-canada',
+    'how-to-get-canadian-phone-number-before-arriving',
   ],
   imageCaption: 'Student from India at airport arrivals, phone in hand',
   quickAnswer:
@@ -514,7 +514,7 @@ export const creditCheckGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'Already in Canada with ID',
-      text: 'Bring-your-own-phone plans from $55/mo + tax',
+      text: 'Bring-your-own-phone plans from $55/mo + tax, with the $10 pre-authorized payment discount',
       mobileLines: ['Bring-your-own-phone plans', 'from $55/mo + tax'],
       label: 'See mobile plans →',
       href: '/mobile-plans',
@@ -576,13 +576,13 @@ export const internetCostGuide: GuideArticle = {
     'Monthly home internet prices in BC, Alberta, Manitoba and Saskatchewan, what is included, how free installation works and what newcomers need to sign up.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '6 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '6 min read · Prices checked 3 December 2026',
   related: [
     'internet-speed-for-working-from-home-canada',
-    'vancouver-internet',
-    'first-week-in-canada-checklist',
+    'get-online-before-home-internet-installed',
+    'student-residence-internet-canada',
   ],
   imageCaption: 'Technician connecting a WiFi modem in a newly rented apartment',
   quickAnswer:
@@ -644,8 +644,8 @@ export const internetCostGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'BC, Alberta, Manitoba, Saskatchewan',
-      text: 'Unlimited home internet from $50/mo + tax',
-      mobileLines: ['Unlimited home internet', 'from $50/mo + tax'],
+      text: 'Unlimited home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta',
+      mobileLines: ['Unlimited home internet', 'from $50/mo + tax (SK)'],
       label: 'See plans for my province →',
       href: '/home-internet',
     },
@@ -694,6 +694,12 @@ export const internetCostGuide: GuideArticle = {
       id: 'guide-faq',
       title: 'FAQ',
       items: [
+        {
+          id: 'move-out',
+          question: 'What if I move out before the 2-year price lock ends?',
+          answer:
+            'Tell your advisor before you move. If your new address is in a province we serve, they check whether the service can move with you. Ask about the agreement’s cancellation terms before you book: the CCTS says early cancellation fees on fixed-term internet contracts can still apply under the 2026 fee rules.',
+        },
         {
           id: 'cheapest',
           question: 'What is the cheapest home internet in Canada through Canadian Plans?',
@@ -1245,7 +1251,7 @@ export const guidesIndexCopy = {
     {
       id: 'number',
       text: 'Can I keep my number if I change carriers?',
-      href: '/mobile-plans#faq',
+      href: `/guides/${keepNumberSwitchingGuide.slug}`,
     },
     {
       id: 'phone-work',

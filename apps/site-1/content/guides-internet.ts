@@ -20,8 +20,8 @@ export const workFromHomeSpeedGuide: GuideArticle = {
   readingLabel: '8 min read · Prices checked 2 December 2026',
   related: [
     'home-internet-cost-canada-by-province',
-    'vancouver-internet',
-    'first-week-in-canada-checklist',
+    'get-online-before-home-internet-installed',
+    'student-residence-internet-canada',
   ],
   imageCaption: 'Person on a video call at a home desk next to a WiFi router',
   quickAnswer:
@@ -206,8 +206,11 @@ export const workFromHomeSpeedGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'Working from home?',
-      text: 'Unlimited home internet from $50/mo, free install, nothing paid online',
-      mobileLines: ['Unlimited internet from $50/mo', 'Free install, nothing paid online'],
+      text: 'Unlimited home internet from $50/mo + tax in Saskatchewan, free install, nothing paid online',
+      mobileLines: [
+        'Unlimited internet from $50/mo + tax (SK)',
+        'Free install, nothing paid online',
+      ],
       label: 'See home internet plans →',
       href: '/home-internet',
     },
