@@ -203,7 +203,7 @@ export const virtualNumberVsSimGuide: GuideArticle = {
   related: [
     'how-to-get-canadian-phone-number-before-arriving',
     'keep-your-home-number-in-canada',
-    'how-to-activate-canadian-esim',
+    'phone-scams-international-students-canada',
   ],
 };
 
@@ -386,8 +386,8 @@ export const prepaidVsPostpaidCanadaGuide: GuideArticle = {
     'Sources: CRTC announcement on eliminating activation, plan change and cancellation fees (12 March 2026) and Telecom Regulatory Policy CRTC 2026-43, in force 12 June 2026; Canadian Plans pre-arrival plan page (checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20 to 22 October 2026). CRTC policy checked 2 December 2026.',
   related: [
     'rogers-vs-fido-vs-chatr-for-newcomers',
-    'credit-check-phone-plan-canada',
-    'first-canadian-phone-bill-explained',
+    'keep-your-number-switching-carriers-canada',
+    'wireless-code-rights-phone-customer-canada',
   ],
 };
 
@@ -401,9 +401,9 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
     'How Canadian mobile brands fit together, how much data students and work permit holders need, what you can order before you fly and what to keep handy.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '8 min read · Prices checked 3 December 2026',
   imageCaption: 'An international student and a work permit holder comparing Canadian plans',
   quickAnswer:
     'Most international students and workers bring their own unlocked phone and take a monthly plan with 75 to 120 GB. Order before you fly and your number is ready for college, employer and bank forms.',
@@ -553,6 +553,12 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
       title: 'FAQ',
       items: [
         {
+          id: 'co-op-permit',
+          question: 'Do I still need a co-op work permit?',
+          answer:
+            'Usually not, if you are a post-secondary student. IRCC says that since 1 April 2026 post-secondary international students do not need a co-op work permit for a work placement their program requires, as long as the conditions on its page are met. Secondary students still need one. Our co-op guide covers the details.',
+        },
+        {
           id: 'poe-letter',
           question: 'Can I order with a port of entry letter before I have my permit?',
           answer:
@@ -580,7 +586,7 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
           id: 'switch',
           question: 'Can I change plans after I arrive?',
           answer:
-            'Yes. The plans are month to month with no contract, so you can move up or down after the first month if your data use turns out different.',
+            'Ask your advisor. The plans are month to month with no contract, so you can move to a bigger or smaller plan if your data use turns out different. Your advisor explains how and when the change starts.',
         },
         {
           id: 'first-bill',
@@ -593,7 +599,11 @@ export const studentWorkerPhonePlansGuide: GuideArticle = {
   ],
   sources:
     'Sources: Canadian Plans pre-arrival plan page (prices and inclusions, checked 2 December 2026); Canadian Plans plan catalogue (owner-confirmed 20 October 2026); IRCC guidance on permits issued at the port of entry (read 24 October 2026).',
-  related: ['best-sim-for-students-from-india', 'student-sim', 'workers-sim'],
+  related: [
+    'best-sim-for-students-from-india',
+    'co-op-work-term-canada-international-students',
+    'call-home-from-canada-cheap',
+  ],
 };
 
 export const airportSimVsOrderingAheadGuide: GuideArticle = {
@@ -1780,9 +1790,9 @@ export const firstPhoneBillExplainedGuide: GuideArticle = {
   sources:
     'Sources: CRTC announcement and Telecom Regulatory Policy CRTC 2026-43 (fees banned from 12 June 2026) and the CCTS explainer on which fees providers can still charge (posted 2 September 2026), checked 2 December 2026; Alberta 911 levy (alberta.ca, $0.95 a month per device, checked 2 December 2026); Canada Revenue Agency GST/HST rates and provincial sales tax rates (checked 24 October 2026); CCTS.',
   related: [
+    'wireless-code-rights-phone-customer-canada',
     'prepaid-vs-postpaid-plans-canada',
-    'credit-check-phone-plan-canada',
-    'rogers-vs-fido-vs-chatr-for-newcomers',
+    'leaving-canada-cancel-phone-internet',
   ],
 };
 

@@ -17,9 +17,9 @@ export const numberBeforeArrivalGuide: GuideArticle = {
     'A three-week timeline for ordering a Canadian eSIM from abroad, what to do with the number before you fly, and what happens when you land.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '7 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '7 min read · Prices checked 3 December 2026',
   related: [
     'esim-vs-physical-sim-canada',
     'how-to-activate-canadian-esim',
@@ -109,6 +109,12 @@ export const numberBeforeArrivalGuide: GuideArticle = {
       title: 'FAQ',
       items: [
         {
+          id: 'area-code',
+          question: 'Can I choose my area code?',
+          answer:
+            'Do not count on it. Numbers are assigned from the provider’s stock, and a number you get before you arrive may have the area code of a different region. With unlimited Canada-wide calling the area code does not change what you pay, and the number works in every province. If a particular code matters to you, ask your advisor when you order.',
+        },
+        {
           id: 'how-early',
           question: 'How early can I order a Canadian number?',
           answer:
@@ -161,13 +167,13 @@ export const carrierPickerGuide: GuideArticle = {
     'All three use the Rogers network. Your immigration status, length of stay and data use decide which fits. Prices and a decision table inside.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '6 min read · Prices checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '6 min read · Prices checked 3 December 2026',
   related: [
     'prepaid-vs-postpaid-plans-canada',
+    'keep-your-number-switching-carriers-canada',
     'phone-plans-international-students-canada',
-    'credit-check-phone-plan-canada',
   ],
   imageCaption: 'Three phones side by side showing Rogers, Fido and Chatr plan screens',
   quickAnswer:
@@ -289,13 +295,19 @@ export const carrierPickerGuide: GuideArticle = {
       kind: 'section',
       id: 'switch',
       title: 'You can change your mind later',
-      text: 'The monthly plans have no contract. If 75 GB turns out to be too little or 120 GB too much, ask your advisor to move you; they explain how and when the change starts. Once you have Canadian ID and a few months of history, the bring-your-own-phone mobile plans for people already in Canada (100 GB for $55, 175 GB for $60 as a limited-time offer, unlimited 5G+ for $90) are another option; those do include a credit check.',
+      text: 'The monthly plans have no contract. If 75 GB turns out to be too little or 120 GB too much, ask your advisor to move you; they explain how and when the change starts. Once you have Canadian ID and a few months of history, the bring-your-own-phone mobile plans for people already in Canada (100 GB for $55, 175 GB for $60 as a limited-time offer, unlimited 5G+ for $90, CAD plus tax, with the $10 pre-authorized payment discount included) are another option; those do include a credit check.',
     },
     {
       kind: 'faq',
       id: 'guide-faq',
       title: 'FAQ',
       items: [
+        {
+          id: 'us',
+          question: 'Which of these plans can I use in the US?',
+          answer:
+            'Of the plans ordered before you arrive, Rogers 120 GB ($50 a month, CAD plus tax) lists USA and Canada roaming and unlimited USA and Canada-wide calling. Fido 75 GB and Rogers 100 GB list Canada-wide calling. If you will cross the border often, choose the 120 GB plan, or check the roaming rates before you travel.',
+        },
         {
           id: 'coverage',
           question: 'Is Fido or Chatr coverage worse than Rogers?',
@@ -343,13 +355,13 @@ export const firstWeekGuide: GuideArticle = {
     'A day-by-day order for newcomer admin: Canadian number, SIN, bank account, health card and internet, with what each step needs from the one before.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '9 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '9 min read · Checked 3 December 2026',
   related: [
     'how-to-get-canadian-phone-number-before-arriving',
+    'emergency-numbers-canada-newcomers',
     'home-internet-cost-canada-by-province',
-    'first-canadian-phone-bill-explained',
   ],
   imageCaption: 'Newcomer at a kitchen table with passport, permit and a checklist',
   quickAnswer:
@@ -421,8 +433,8 @@ export const firstWeekGuide: GuideArticle = {
     {
       kind: 'plan-cta',
       eyebrow: 'Once you have an address',
-      text: 'Unlimited home internet from $50/mo + tax',
-      mobileLines: ['Unlimited home internet', 'from $50/mo + tax'],
+      text: 'Unlimited home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta',
+      mobileLines: ['Unlimited home internet', 'from $50/mo + tax (SK)'],
       label: 'See home internet →',
       href: '/home-internet',
     },
@@ -447,6 +459,12 @@ export const firstWeekGuide: GuideArticle = {
       id: 'guide-faq',
       title: 'FAQ',
       items: [
+        {
+          id: 'emergency-numbers',
+          question: 'Which phone numbers should I save in my first week?',
+          answer:
+            'Save 911 for emergencies, your province’s nurse advice line (811 in BC, Alberta, Saskatchewan and Ontario; in Manitoba, Health Links – Info Santé at 1-888-315-9257), 211 for community and settlement services, and 988 for a mental health crisis. Our guide to help numbers explains when to use each.',
+        },
         {
           id: 'sin-phone',
           question: 'Do I need a phone number to apply for a SIN?',
@@ -693,13 +711,13 @@ export const homeNumberGuide: GuideArticle = {
     'Banks, UPI and GCash keep texting codes to your old number. How to keep it alive on a dual-SIM phone, what to switch off and what to set up before you fly.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-12-02',
-  updatedLabel: 'Updated 2 Dec 2026',
-  readingLabel: '8 min read · Checked 2 December 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '8 min read · Checked 3 December 2026',
   related: [
+    'call-home-from-canada-cheap',
     'virtual-canadian-phone-number-vs-sim',
     'best-sim-for-students-from-india',
-    'from-india',
   ],
   imageCaption: 'Dual-SIM phone showing two lines: a home number and a Canadian number',
   quickAnswer:
@@ -780,6 +798,12 @@ export const homeNumberGuide: GuideArticle = {
       id: 'guide-faq',
       title: 'FAQ',
       items: [
+        {
+          id: 'port-home',
+          question: 'Can I move my home number to a Canadian carrier?',
+          answer:
+            'No. Canadian carriers take over numbers that start with +1, the code Canada shares with the United States. A number from India, the Philippines or Nigeria uses another country code, so keep it on its home SIM and use a Canadian number as your main line.',
+        },
         {
           id: 'cost',
           question: 'Does keeping my home SIM cost money in Canada?',
