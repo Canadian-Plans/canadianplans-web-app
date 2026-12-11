@@ -66,7 +66,6 @@ export function GuidesIndexList({
             />
             <CpButton onClick={search}>{guidesIndexCopy.searchButton}</CpButton>
           </div>
-
         </div>
       </section>
       <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>

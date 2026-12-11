@@ -318,9 +318,6 @@ export const homeRedesign = {
         fieldLabel: 'Arrival date',
         fieldHint: 'e.g. Jan 15, 2027',
         cta: 'See plans for newcomers →',
-        badgeTop: 'eSIM plans from',
-        badgePrice: '$35',
-        photo: 'PHOTO · newcomer at arrivals, phone in hand (real customer, with consent)',
       },
       resident: {
         tab: 'I already live in Canada',
@@ -334,23 +331,11 @@ export const homeRedesign = {
         fieldLabel: 'Postal code',
         fieldHint: 'e.g. V3T 1Z2',
         cta: 'Show my plans →',
-        badgeTop: 'Mobile from',
-        badgePrice: '$55',
-        photo: 'PHOTO · customer at home, phone in hand, router behind (with consent)',
       },
     },
     needLabel: 'I need',
     assurances: ['No credit check on eSIM plans', 'Nothing paid until we confirm'],
     carousel: { previous: 'Previous slide', next: 'Next slide', slide: 'Show slide' },
-    badgeSuffix: '/mo · CAD',
-    sticker: 'No contract',
-    plan: {
-      label: 'Your plan',
-      status: '● Active',
-      title: 'Rogers 100 GB',
-      renewal: '$40/mo · renews Nov 12',
-      usage: '12.4 of 100 GB used',
-    },
   },
   picker: {
     eyebrow: 'No contract on mobile plans',
@@ -363,13 +348,13 @@ export const homeRedesign = {
         price: 'From $35/mo',
         icon: 'picker-pre-arrival',
       },
+      { key: 'mobile', title: 'Mobile Plans', price: 'From $55/mo', icon: 'picker-mobile' },
       {
         key: 'home-internet',
         title: 'Home Internet',
         price: 'From $50/mo',
         icon: 'picker-home-internet',
       },
-      { key: 'mobile', title: 'Mobile Plans', price: 'From $55/mo', icon: 'picker-mobile' },
       {
         key: 'business',
         title: 'Business Internet',
@@ -380,6 +365,27 @@ export const homeRedesign = {
     more: 'See plans →',
     bundleLead: 'Need more than one?',
     bundleLink: 'Set up a phone plan and home internet together with an advisor ›',
+  },
+  benefits: {
+    eyebrow: 'Why Canadian Plans',
+    title: 'Getting connected is easy with us',
+    items: [
+      {
+        title: 'No upfront payment',
+        body: 'Nothing payable to Canadian Plans when you order. The provider bills you after activation.',
+        art: 'column-mobile',
+      },
+      {
+        title: 'A Canadian number before you fly',
+        body: 'Your advisor confirms your pre-arrival plan and sends the eSIM by email.',
+        art: 'column-pre-arrival',
+      },
+      {
+        title: 'WiFi equipment included',
+        body: 'Home internet plans include a WiFi router and modem.',
+        art: 'column-home-internet',
+      },
+    ],
   },
   columns: {
     label: 'Plan categories',
@@ -818,7 +824,7 @@ export const homeRedesign = {
       },
     ],
     unsure: 'Not sure yet?',
-    advisor: { label: "Talk to an advisor, it's free ›", href: '/contact' },
+    advisor: { label: 'Talk to an advisor ›', href: '/contact' },
   },
 } as const;
 

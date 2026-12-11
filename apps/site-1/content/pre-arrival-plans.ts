@@ -12,6 +12,7 @@ export const preArrivalPlansPage = {
     'Nothing payable to Canadian Plans when you order. The provider bills you after activation.',
   compareLink: 'Compare pre-arrival plans side by side',
   groupsTitle: 'Which plan do you need?',
+  fitTitle: 'Is a monthly plan right for you?',
   groupsLabel: 'Pick a plan for your stay',
   overviewLink: { label: 'How pre-arrival eSIM works', href: '/pre-arrival-sim' },
   relatedTitle: 'Planning your arrival?',

@@ -1,3 +1,4 @@
+import { guideCovers } from '../guide-covers';
 import {
   advisorHours,
   landingBreadcrumb,
@@ -41,10 +42,7 @@ export const studentsLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · student checking a new Canadian number at Toronto Pearson arrivals',
-    image: {
-      src: '/images/guides/student-sim-cover-v2.png',
-      alt: 'Illustration for students preparing to use a phone in Canada',
-    },
+    image: guideCovers['student-sim'],
     highlights: ['Order from any country', 'No credit check', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',

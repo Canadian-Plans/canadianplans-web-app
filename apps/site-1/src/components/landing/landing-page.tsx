@@ -64,7 +64,12 @@ export function LandingPage({
           priceSuffix={content.hero.priceSuffix}
           media={
             content.hero.image ? (
-              <Image {...content.hero.image} fill sizes="(min-width: 1024px) 38vw, 100vw" />
+              <Image
+                src={content.hero.image.src}
+                alt={content.hero.image.alt}
+                fill
+                sizes="(min-width: 1024px) 38vw, 100vw"
+              />
             ) : (
               <span className="cp-rd-banner-photo">{content.hero.photo}</span>
             )

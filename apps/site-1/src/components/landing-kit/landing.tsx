@@ -445,7 +445,13 @@ function About({ shared }: { shared: LandingKitShared }) {
   );
 }
 
-export function LandingFaqSection({ shared, page }: { shared: LandingKitShared; page: LandingKitPage }) {
+export function LandingFaqSection({
+  shared,
+  page,
+}: {
+  shared: LandingKitShared;
+  page: LandingKitPage;
+}) {
   const f = shared.faqIntro;
   return (
     <section id={f.id} className="cp-lp-section cp-lp-faq" aria-labelledby={`${f.id}-title`}>

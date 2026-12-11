@@ -9,7 +9,7 @@ import { siteChrome, siteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
 import { HomeHero } from '@/components/home/design/hero';
-import { HomePicker } from '@/components/home/design/picker';
+import { HomeBenefits, HomePicker } from '@/components/home/design/picker';
 import { HomeServiceColumns } from '@/components/home/design/service-columns';
 import { HomeExplorer } from '@/components/home/design/explorer';
 import { HomeHowItWorks } from '@/components/home/design/how-it-works';
@@ -41,8 +41,8 @@ export default function HomePage() {
       </a>
       <SiteHeader content={siteChrome} planHref="/pre-arrival-sim#plans" promo={false} />
       <main id="main-content" tabIndex={-1} className="cp-hd-main">
-        <HomeHero />
-        <HomePicker />
+        <HomeHero servicePicker={<HomePicker />} />
+        <HomeBenefits />
         <HomeServiceColumns />
         <HomeExplorer />
         <HomeHowItWorks />

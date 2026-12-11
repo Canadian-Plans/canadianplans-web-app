@@ -129,6 +129,11 @@ export const internetProvinceCards: readonly LandingPlanCard[] = internetProvinc
   },
 );
 
+export const internetProvinceSelector = {
+  title: 'Service areas',
+  description: 'Select a province to see plans. Availability depends on your service address.',
+} as const;
+
 const bestForOf = (plan: InternetPlan, tv: boolean): string => {
   if (tv) {
     return plan.id.includes('streamsaver')

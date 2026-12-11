@@ -3,6 +3,7 @@ import {
   internetLandingShared,
   internetProvinceCards,
   internetProvincePlanCards,
+  internetProvinceSelector,
 } from '@content/home-internet-landing';
 import type { LandingKitPage } from '@content/landing-kit';
 import { LandingKitPageShell } from '@/components/landing-kit/page';
@@ -28,7 +29,22 @@ export function InternetLanding({
         province ? (
           <PlanCards cards={internetProvincePlanCards(province)} label={page.plans.cardsLabel} />
         ) : (
-          <PlanCards cards={internetProvinceCards} label={page.plans.cardsLabel} asLink />
+          <>
+            <nav className="cp-lp-province-selector" aria-labelledby="internet-service-areas">
+              <div>
+                <h3 id="internet-service-areas">{internetProvinceSelector.title}</h3>
+                <p>{internetProvinceSelector.description}</p>
+              </div>
+              <ul>
+                {internetProvinceCards.map((card) => (
+                  <li key={card.id}>
+                    <a href={card.href}>{card.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <PlanCards cards={internetProvinceCards} label={page.plans.cardsLabel} asLink />
+          </>
         )
       }
     />

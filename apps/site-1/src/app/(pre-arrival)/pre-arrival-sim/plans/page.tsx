@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { guideCovers } from '@content/guide-covers';
 import {
   preArrivalLandingPage,
   preArrivalLandingShared,
@@ -9,6 +11,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 import { SiteHeader } from '@/components/shared/site-header';
 import { Footer } from '@/components/shared/chrome';
+import { Tick } from '@/components/landing-kit/plan-cards';
 import { PlanTabs } from '@/components/landing-kit/plan-tabs';
 import { LandingFaqSection, PlanComparison, SectionHead } from '@/components/landing-kit/landing';
 
@@ -20,6 +23,7 @@ export const metadata = pageMetadata(page.path, {
 
 export default function PreArrivalPlansPage() {
   const shared = preArrivalLandingShared;
+  const cover = guideCovers['student-sim'];
   return (
     <>
       <a href="#arrival-plans-main" className="cp-lp-skip">
@@ -71,6 +75,36 @@ export default function PreArrivalPlansPage() {
             <a className="cp-lp-link" href={page.overviewLink.href}>
               {page.overviewLink.label}
             </a>
+          </div>
+        </section>
+        <section className="cp-lp-section cp-lp-plan-fit" aria-labelledby="monthly-fit-title">
+          <div className="cp-lp-inner cp-lp-plan-fit-inner">
+            {cover ? (
+              <div className="cp-lp-plan-fit-image">
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                />
+              </div>
+            ) : null}
+            <div>
+              <SectionHead id="monthly-fit" eyebrow={page.eyebrow} title={page.fitTitle} />
+              <ul>
+                {shared.who.items
+                  .filter((item) => item.id !== 'visitor')
+                  .map((item) => (
+                    <li key={item.id}>
+                      <Tick />
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           </div>
         </section>
         <LandingFaqSection shared={shared} page={preArrivalLandingPage} />
