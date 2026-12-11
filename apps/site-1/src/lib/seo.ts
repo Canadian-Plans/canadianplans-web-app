@@ -31,6 +31,7 @@ export const INDEXABLE_PATHS: readonly string[] = [
   '/home-internet/ontario',
   '/mobile-plans',
   '/pre-arrival-sim',
+  '/pre-arrival-sim/plans',
   '/pre-arrival-sim/students',
   '/pre-arrival-sim/workers',
   '/pre-arrival-sim/new-immigrants',

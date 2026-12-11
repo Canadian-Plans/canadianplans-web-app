@@ -58,12 +58,12 @@ export function CategoryLanding({
       <Plans page={page}>{plans}</Plans>
       <Included shared={shared} />
       <Showcase shared={shared} />
-      {shared.table ? <Table table={shared.table} /> : null}
+      {shared.table ? <PlanComparison table={shared.table} /> : null}
       <How shared={shared} />
       {shared.spotlight ? <Spotlight spotlight={shared.spotlight} /> : null}
       <Who shared={shared} />
       <About shared={shared} />
-      <Faq shared={shared} page={page} />
+      <LandingFaqSection shared={shared} page={page} />
       <Final shared={shared} page={page} />
     </main>
   );
@@ -279,7 +279,7 @@ function Showcase({ shared }: { shared: LandingKitShared }) {
   );
 }
 
-function Table({ table: t }: { table: NonNullable<LandingKitShared['table']> }) {
+export function PlanComparison({ table: t }: { table: NonNullable<LandingKitShared['table']> }) {
   return (
     <section
       id={t.id}
@@ -445,7 +445,7 @@ function About({ shared }: { shared: LandingKitShared }) {
   );
 }
 
-function Faq({ shared, page }: { shared: LandingKitShared; page: LandingKitPage }) {
+export function LandingFaqSection({ shared, page }: { shared: LandingKitShared; page: LandingKitPage }) {
   const f = shared.faqIntro;
   return (
     <section id={f.id} className="cp-lp-section cp-lp-faq" aria-labelledby={`${f.id}-title`}>

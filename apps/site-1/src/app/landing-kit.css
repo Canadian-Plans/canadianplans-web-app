@@ -1217,3 +1217,101 @@ a.cp-lp-card:hover .cp-lp-card-action[data-featured='true'] {
     transition: none;
   }
 }
+
+/* Pre-arrival SIM and its standalone plan comparison. */
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero {
+  padding-block: var(--cp-space-80) var(--cp-space-96);
+  background: linear-gradient(var(--cp-figma-hero-surface), var(--cp-color-white));
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-card {
+  max-width: var(--cp-figma-content);
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  gap: var(--cp-space-64);
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-eyebrow {
+  align-self: start;
+  padding: var(--cp-space-6) var(--cp-space-14);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+  font-weight: 500;
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-title {
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-art {
+  background: linear-gradient(130deg, var(--cp-figma-hero-art-start), var(--cp-figma-hero-art-end));
+  border-radius: var(--cp-figma-radius-36);
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-actions .cp-button {
+  background: var(--cp-color-blue);
+  min-height: var(--cp-space-56);
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-hero-actions .cp-lp-link {
+  background: var(--cp-color-white);
+  border: var(--cp-border-thin) solid var(--cp-color-line);
+  border-radius: var(--cp-radius-999);
+  padding-inline: var(--cp-space-24);
+  min-height: var(--cp-space-56);
+  color: var(--cp-color-ink);
+}
+
+.cp-lp[data-landing='pre-arrival'] .cp-lp-title {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-lp-plan-detail .cp-lp-plans {
+  background: var(--cp-color-white);
+}
+
+.cp-lp-plan-detail .cp-lp-table-section {
+  align-self: stretch;
+  padding: var(--cp-space-32) 0 0;
+  background: var(--cp-color-white);
+}
+
+.cp-lp-plan-detail :is(.cp-lp-plan-options, .cp-lp-plan-related) {
+  padding-block: var(--cp-space-64);
+  background: var(--cp-color-grey);
+}
+
+.cp-lp-plan-detail .cp-lp-plan-options .cp-lp-included-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cp-lp-plan-detail .cp-lp-plan-options .cp-lp-link {
+  margin-block-start: var(--cp-space-16);
+}
+
+.cp-lp-plan-detail .cp-lp-plan-related {
+  padding-block: var(--cp-space-32);
+  background: var(--cp-color-sky);
+}
+
+@variant cp-hd-sm {
+  .cp-lp[data-landing='pre-arrival'] .cp-lp-hero {
+    padding-block: var(--cp-space-48);
+  }
+
+  .cp-lp[data-landing='pre-arrival'] .cp-lp-hero-card {
+    gap: var(--cp-space-32);
+  }
+
+  .cp-lp-plan-detail .cp-lp-plan-options .cp-lp-included-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

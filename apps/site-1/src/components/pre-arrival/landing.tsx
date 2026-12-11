@@ -3,6 +3,7 @@ import {
   preArrivalLandingShared,
   preArrivalPlanGroups,
 } from '@content/pre-arrival-landing';
+import { preArrivalPlansPage } from '@content/pre-arrival-plans';
 import { LandingKitPageShell } from '@/components/landing-kit/page';
 import { PlanTabs } from '@/components/landing-kit/plan-tabs';
 
@@ -17,7 +18,12 @@ export function PreArrivalLanding() {
       shared={preArrivalLandingShared}
       page={preArrivalLandingPage}
       plans={
-        <PlanTabs groups={preArrivalPlanGroups} label={preArrivalLandingPage.plans.cardsLabel} />
+        <>
+          <PlanTabs groups={preArrivalPlanGroups} label={preArrivalLandingPage.plans.cardsLabel} />
+          <a className="cp-lp-link" href={preArrivalPlansPage.path}>
+            {preArrivalPlansPage.compareLink}
+          </a>
+        </>
       }
     />
   );
