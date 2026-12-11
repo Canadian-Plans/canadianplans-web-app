@@ -7,8 +7,7 @@ import { Navigation } from './component-lab-client';
 import { PromoStrip, UtilityBar } from './chrome';
 
 /**
- * Site-wide header for redesigned pages (15 October 2026): utility bar, navigation and
- * promo strip from one content source. The chat button goes to the contact page.
+ * Shared storefront navigation, with each page’s existing support and promo links.
  */
 export function SiteHeader({
   content,
@@ -25,8 +24,7 @@ export function SiteHeader({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <>
-      <UtilityBar content={content} assets={componentAssets} planHref={planHref} />
+    <div className="cp-site-header">
       <Navigation
         content={content}
         assets={componentAssets}
@@ -39,7 +37,8 @@ export function SiteHeader({
         }}
         onContact={() => window.location.assign(chatHref)}
       />
+      <UtilityBar content={content} assets={componentAssets} planHref={planHref} />
       {promo ? <PromoStrip content={content} /> : null}
-    </>
+    </div>
   );
 }

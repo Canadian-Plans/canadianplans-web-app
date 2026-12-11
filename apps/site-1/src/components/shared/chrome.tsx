@@ -57,8 +57,7 @@ export function PromoStrip({ content }: { content: ChromeContent }) {
 }
 
 /**
- * Site footer laid out as in the final homepage design (16 October 2026): brand column,
- * link columns and the email sign-up, then the legal bar.
+ * Shared footer with the storefront links, existing email sign-up and legal links.
  */
 export function Footer({
   brand,
@@ -114,8 +113,12 @@ export function Footer({
               </ul>
             </div>
           ))}
-          {content.newsletter ? <FooterNewsletter content={content.newsletter} /> : null}
         </div>
+        {content.newsletter ? (
+          <div className="cp-footer-subscribe">
+            <FooterNewsletter content={content.newsletter} />
+          </div>
+        ) : null}
         <div className="cp-footer-bottom">
           <p>{content.copyright}</p>
           <nav aria-label={content.legalLabel}>
