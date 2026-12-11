@@ -130,6 +130,7 @@ export function guideToSanity(
     _type: 'guide',
     title: article.title,
     slug: { _type: 'slug', current: article.slug },
+    heading: article.heading,
     breadcrumbTitle: article.breadcrumbTitle,
     category: article.category,
     description: article.description,
