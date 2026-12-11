@@ -81,7 +81,12 @@ export function GuideShare() {
     setShareUrl(`https://wa.me/?text=${encodeURIComponent(url)}`);
   }, []);
   return (
-    <a className="cp-guide-share" href={shareUrl || undefined} target="_blank" rel="noopener noreferrer">
+    <a
+      className="cp-guide-share"
+      href={shareUrl || undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {guideCopy.share}
     </a>
   );
