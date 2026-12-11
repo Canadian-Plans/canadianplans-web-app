@@ -9,8 +9,8 @@ import {
 import { categoryPages, redesignCategory } from '@content/category-redesign';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { siteFooter } from '@content/site-chrome';
-import { CategoryTemplate } from '@/components/category-redesign/template';
+import { finalSiteFooter } from '@content/site-chrome';
+import { BusinessInternetSections } from '@/components/business-internet/sections';
 import { BusinessQuoteForm } from '@/components/business-internet/quote-form';
 
 export const metadata: Metadata = pageMetadata('/business-internet', {
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata('/business-internet', {
 });
 
 /**
- * Business Internet design preview (Electric Blue category template, 14 October 2026).
+ * Business Internet design preview.
  * No business plans are sold yet, so the plan slot is a UI-only quote form and no price is shown.
  */
 export default function BusinessInternetPage() {
@@ -30,7 +30,7 @@ export default function BusinessInternetPage() {
         {businessCopy.skip}
       </a>
       <SiteHeader planHref={page.planHref} content={businessChrome} />
-      <CategoryTemplate
+      <BusinessInternetSections
         category={redesignCategory('business')}
         page={page}
         faqItems={businessFaq}
@@ -38,7 +38,7 @@ export default function BusinessInternetPage() {
       />
       <Footer
         brand={businessChrome.brand}
-        content={siteFooter}
+        content={finalSiteFooter}
         assets={businessAssets}
         brandHref="/"
       />

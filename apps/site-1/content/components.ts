@@ -145,11 +145,13 @@ export interface FooterLink extends PreviewLink {
 }
 
 export interface FooterContent {
+  readonly layout?: 'final';
   readonly description: string;
   readonly address: string;
   readonly contactLine: string;
   /** Final homepage design: phone, email and address on separate lines. */
   readonly contactLines?: readonly string[];
+  readonly contactLinks?: readonly PreviewLink[];
   /** Small round social links; only real destinations are listed. */
   readonly social?: readonly {
     readonly label: string;

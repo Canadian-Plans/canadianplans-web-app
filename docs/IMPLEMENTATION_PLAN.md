@@ -217,13 +217,13 @@ Structured JSON logs with request ID, workspace ID, actor ID, and route; never l
 
 # 11 Design system and UI approach
 
-Admin and storefront UI are built on shadcn/ui through the shadcn MCP and its template catalogue. On 12 October 2026 the owner selected Canadian Plans as site-1's brand and supplied its Figma visual reference, replacing the previous no-Figma choice for that storefront. Follow the [design-to-code plan](../apps/site-1/docs/DESIGN_TO_CODE_PLAN.md) before visual implementation:
+The [storefront design system](../apps/site-1/docs/DESIGN_SYSTEM.md) defines the visual reference and component conventions for Canadian Plans.
 
 - The admin starts from a shadcn dashboard template with sidebar navigation per workspace, and uses design tokens (colour, radius, spacing) set once and pulled from `@canadian-plans/ui`.
 - Shared primitives live in `@canadian-plans/ui` as shadcn-based components without brand or content; each website applies its own tokens, fonts, and hero imagery from Sanity.
 - The order form is a multi-step component: plan → details → documents → review/terms → confirmation; partial-lead save happens at the end of the details step (a backend `/leads` call).
 - Accessibility (WCAG 2.1 AA) is enforced with shadcn's accessible primitives plus lint and Playwright checks for labels, focus order, and contrast.
-- Any new component added by an agent goes into `@canadian-plans/ui`, documented with props, and reused rather than duplicated.
+- Keep reusable UI primitives in `@canadian-plans/ui` and route compositions in the storefront.
 
 # 12 Environments, deployment, and safe changes
 

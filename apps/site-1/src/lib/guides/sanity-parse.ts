@@ -18,6 +18,7 @@ export const GUIDES_QUERY = /* groq */ `*[_type in ["guide", "guideLink"] && def
   "slug": slug.current,
   orderRank,
   title,
+  heading,
   href,
   breadcrumbTitle,
   category,
@@ -181,6 +182,7 @@ const cardBase = {
 const guideSchema = z.object({
   _type: z.literal('guide'),
   ...cardBase,
+  heading: text.optional(),
   breadcrumbTitle: text,
   description: text,
   updated: z.iso.date(),
@@ -253,6 +255,7 @@ export function parseGuideDocument(raw: unknown): GuideParseResult {
     previewOnly: true,
     slug: doc.slug,
     title: doc.title,
+    heading: doc.heading,
     breadcrumbTitle: doc.breadcrumbTitle,
     category: doc.category,
     description: doc.description,

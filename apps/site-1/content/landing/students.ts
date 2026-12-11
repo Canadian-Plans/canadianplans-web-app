@@ -1,8 +1,10 @@
+import { guideCovers } from '../guide-covers';
 import {
   advisorHours,
   landingBreadcrumb,
   landingFaqIntro,
   landingSkip,
+  preArrivalCompatibility,
   preArrivalDocuments,
   preArrivalSteps,
   pricesNote,
@@ -41,6 +43,7 @@ export const studentsLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · student checking a new Canadian number at Toronto Pearson arrivals',
+    image: guideCovers['student-sim'],
     highlights: ['Order from any country', 'No credit check', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',
@@ -70,8 +73,8 @@ export const studentsLanding: LandingPageContent = {
     ],
   },
   blocks: [
-    preArrivalSteps('Get your student SIM in 3 steps'),
     { kind: 'slot', id: 'plans' },
+    preArrivalSteps('Get connected in three steps'),
     preArrivalDocuments('documents', 'What you need to order a student SIM', {
       title: 'Study permit or letter of introduction',
       body: 'You can order before the permit itself is issued; the letter of introduction is enough.',
@@ -122,6 +125,7 @@ export const studentsLanding: LandingPageContent = {
         note: 'Updated 23 October 2026',
       },
     },
+    preArrivalCompatibility,
   ],
   faq: {
     intro: landingFaqIntro({
@@ -192,11 +196,4 @@ export const studentsLanding: LandingPageContent = {
     secondary: { label: 'Talk to an advisor ›', href: '/contact' },
     icon: 'cta-pre-arrival',
   },
-};
-
-/** Plan block heading on the students page; the plan list itself is shared. */
-export const studentsPlanHeading = {
-  title: ['Pick your student plan'],
-  description:
-    'Every plan is an eSIM with nothing paid online, and it works the minute you land. “Student” is selected so you see the monthly plans students are eligible for.',
 };

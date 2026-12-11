@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
-import { arrivalChrome } from '@content/pre-arrival';
-import { siteChromeWithPromo, siteFooter } from '@content/site-chrome';
-import { fromIndiaLanding, fromIndiaPlanHeading } from '@content/landing/from-india';
+import { finalSiteFooter, siteChrome } from '@content/site-chrome';
+import { fromIndiaLanding } from '@content/landing/from-india';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { PlanPicker } from '@/components/pre-arrival/interactive';
 import { componentAssets } from '@content/components';
-import { LandingPage } from '@/components/landing/landing-page';
+import { FromIndiaFinal } from '@/components/landing/from-india-final';
 import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
+import '../../../landing-kit.css';
+import '../../../(pre-arrival)/pre-arrival-sim/final-frame.css';
+import './final-frame.css';
 
 const siteFooterBrand = 'Canadian Plans';
 const page = fromIndiaLanding;
@@ -25,18 +26,14 @@ export default function FromIndiaPage() {
       <a className="cp-arrival-skip" href={`#${page.mainId}`}>
         {page.skip}
       </a>
-      <SiteHeader
-        planHref="#plans"
-        content={siteChromeWithPromo(arrivalChrome.promo, {
-          label: 'See home internet →',
-          href: '/home-internet',
-        })}
+      <SiteHeader planHref="#plans" content={siteChrome} />
+      <FromIndiaFinal />
+      <Footer
+        brand={siteFooterBrand}
+        content={finalSiteFooter}
+        assets={componentAssets}
+        brandHref="/"
       />
-      <LandingPage
-        content={page}
-        slots={{ plans: <PlanPicker defaultAudience="student" heading={fromIndiaPlanHeading} /> }}
-      />
-      <Footer brand={siteFooterBrand} content={siteFooter} assets={componentAssets} brandHref="/" />
     </>
   );
 }

@@ -13,5 +13,5 @@ export const metadata: Metadata = pageMetadata(page.path, {
 });
 
 export default function OntarioInternetPage() {
-  return <InternetLanding page={page} region="Ontario" />;
+  return <InternetLanding page={page} />;
 }

@@ -10,10 +10,6 @@ export const metadata: Metadata = pageMetadata(page.path, {
   robots: publicRobots(page.path),
 });
 
-/**
- * Mobile plans landing page (24 October 2026): bring your own phone, keep your number.
- * Copy: content/mobile-plans-landing.ts; kit: components/landing-kit.
- */
 export default function MobilePlansPage() {
   return <MobileLanding />;
 }

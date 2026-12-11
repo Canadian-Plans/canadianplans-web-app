@@ -8,3 +8,492 @@
 .cp-legacy-controls {
   --input: var(--cp-color-control-border);
 }
+
+/* Public support and transactional templates follow the storefront type and surfaces. */
+.cp-design:is(
+    .cp-about,
+    .cp-contact,
+    .cp-faq-page,
+    .cp-legal,
+    .cp-system,
+    .cp-tracking,
+    .cp-storefront,
+    .cp-internet-order
+  )
+  main
+  h1 {
+  color: var(--cp-color-ink);
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+  text-wrap: balance;
+}
+
+.cp-design:is(.cp-about, .cp-contact, .cp-faq-page, .cp-legal, .cp-system) main h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-design
+  :is(
+    .cp-contact-hero,
+    .cp-faq-page-hero,
+    .cp-system-accessibility-hero,
+    .cp-tracking-lookup-hero
+  ) {
+  background: var(--cp-color-grey);
+}
+
+.cp-design:is(.cp-contact, .cp-tracking, .cp-storefront, .cp-internet-order)
+  main
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='native-select']) {
+  min-height: var(--cp-figma-control);
+  border-radius: var(--cp-figma-radius-input);
+}
+
+.cp-design:is(.cp-contact, .cp-tracking, .cp-storefront, .cp-internet-order)
+  main
+  :is([data-slot='button'], .cp-button) {
+  min-height: var(--cp-figma-control);
+}
+
+.cp-design:is(.cp-system, .cp-tracking, .cp-storefront) main [data-slot='card'] {
+  border-radius: var(--cp-radius-28);
+  border-color: var(--cp-hd-card-line);
+}
+
+.cp-footer[data-layout='final'] {
+  padding-block: var(--cp-space-48) var(--cp-space-32);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-about {
+  gap: var(--cp-space-32);
+  grid-column: 1 / -1;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-brand {
+  align-self: start;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-about > p {
+  max-width: var(--cp-final-footer-description-width);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact {
+  gap: var(--cp-space-12);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a {
+  width: fit-content;
+  padding-inline-start: var(--cp-space-24);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-group {
+  gap: var(--cp-space-16);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-group ul {
+  gap: var(--cp-space-12);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-heading {
+  line-height: var(--text-cp-figma-label-large--line-height);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+}
+
+.cp-footer[data-layout='final']
+  :is(
+    .cp-footer-about > p,
+    .cp-footer-contact,
+    .cp-footer-group a,
+    .cp-footer-bottom p,
+    .cp-footer-bottom nav a
+  ) {
+  color: var(--cp-inverse-body);
+  font-size: var(--text-cp-figma-body-medium);
+  line-height: var(--text-cp-figma-body-medium--line-height);
+  letter-spacing: var(--text-cp-figma-body-medium--letter-spacing);
+}
+
+.cp-footer[data-layout='final'] :is(.cp-footer-contact a, .cp-footer-bottom nav a) {
+  text-decoration: none;
+}
+
+.cp-footer[data-layout='final'] :is(.cp-footer-contact a, .cp-footer-bottom nav a):hover {
+  text-decoration: underline;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-bottom {
+  margin-block-start: var(--cp-space-24);
+  border-color: var(--cp-hd-body);
+}
+
+.cp-footer[data-layout='final'] .cp-footer-bottom nav ul {
+  gap: var(--cp-space-8) var(--cp-space-24);
+}
+
+@variant cp-chrome {
+  :is(.cp-site-header[data-final-frame], .cp-footer[data-layout='final']) .cp-brand {
+    inline-size: var(--cp-final-brand-width);
+  }
+
+  :is(.cp-site-header[data-final-frame], .cp-footer[data-layout='final']) .cp-brand-word {
+    font-size: var(--text-cp-figma-title-large);
+    line-height: calc(var(--cp-final-brand-height) / 2);
+    letter-spacing: normal;
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-links {
+    display: grid;
+    grid-template-columns: var(--cp-final-nav-columns);
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-links a {
+    letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-finder.cp-button {
+    width: var(--cp-final-nav-finder-width);
+    font-size: var(--cp-final-nav-finder-size);
+  }
+
+  .cp-footer[data-layout='final'] .cp-footer-about {
+    padding-block-end: calc(var(--cp-final-footer-social-gap) + var(--cp-space-20));
+  }
+
+  .cp-footer[data-layout='final'] .cp-footer-brand {
+    min-block-size: var(--cp-final-brand-height);
+    margin-block-end: var(--cp-space-2);
+  }
+
+  .cp-footer[data-layout='final'] :is(.cp-footer-group a, .cp-footer-bottom nav a) {
+    min-height: var(--cp-space-20);
+  }
+}
+
+@media (width >= 48rem) {
+  .cp-footer[data-layout='final'] .cp-footer-top {
+    grid-template-columns:
+      minmax(
+        0,
+        min(
+          40.6%,
+          calc(
+            var(--cp-final-footer-about-width) + var(--cp-final-footer-column-gap) -
+              var(--cp-space-24)
+          )
+        )
+      )
+      repeat(3, minmax(0, 1fr));
+    column-gap: var(--cp-space-24);
+  }
+
+  .cp-footer[data-layout='final'] .cp-footer-about {
+    grid-column: auto;
+  }
+}
+
+.cp-landing[data-final-frame] > .cp-cat-page-breadcrumb {
+  display: flex;
+  align-items: center;
+  min-height: var(--cp-final-breadcrumb-height);
+  margin-block: 0;
+  padding-block: 0;
+}
+
+.cp-landing[data-final-frame] > .cp-cat-page-breadcrumb .cp-breadcrumb {
+  padding: 0;
+}
+
+/* Two-column hero geometry shared by the Final Degsin service and audience frames. */
+.cp-final-frame-hero {
+  padding-block: var(--cp-space-80) var(--cp-space-96);
+  background: linear-gradient(var(--cp-figma-hero-surface), var(--cp-color-white));
+}
+
+.cp-final-frame-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, var(--cp-final-hero-copy-width)) minmax(
+      0,
+      var(--cp-final-hero-media-width)
+    );
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(var(--cp-space-32), 8.61vw, var(--cp-final-hero-gap));
+}
+
+.cp-final-frame-hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--cp-space-24);
+  min-width: 0;
+}
+
+.cp-final-frame-hero h1 {
+  color: var(--cp-color-ink);
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.085;
+  font-weight: 500;
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+}
+
+.cp-final-frame-hero-description {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  letter-spacing: var(--text-cp-figma-body-large--letter-spacing);
+}
+
+.cp-final-frame-hero-eyebrow {
+  padding: var(--cp-space-6) var(--cp-space-14);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+  font-weight: 500;
+}
+
+.cp-final-frame-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-12);
+}
+
+.cp-final-frame-hero-actions .cp-button {
+  min-height: var(--cp-space-56);
+  padding-inline: var(--cp-space-28);
+  font-size: var(--text-cp-figma-title-medium);
+  line-height: var(--text-cp-figma-title-medium--line-height);
+  letter-spacing: var(--text-cp-figma-title-medium--letter-spacing);
+  font-weight: 500;
+}
+
+.cp-final-frame-hero-actions .cp-button[data-tone='white'] {
+  border: var(--cp-border-thin) solid var(--cp-color-line);
+}
+
+.cp-final-frame-hero-points {
+  display: grid;
+  gap: var(--cp-space-10);
+}
+
+.cp-final-frame-hero-points li {
+  display: flex;
+  align-items: start;
+  gap: var(--cp-space-10);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  letter-spacing: var(--text-cp-figma-body-large--letter-spacing);
+}
+
+.cp-final-frame-hero-points span {
+  display: inline-grid;
+  flex: 0 0 var(--cp-space-24);
+  height: var(--cp-space-24);
+  place-items: center;
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+}
+
+.cp-final-frame-hero-media {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 479.333 / 520;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--cp-radius-32);
+  background: var(--cp-final-hero-media-background);
+}
+
+.cp-final-frame-hero-media img {
+  object-fit: cover;
+}
+
+/* Final-frame artwork: the slot owns size and shape; the image fills it. */
+.cp-final-art-slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-final-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Figma's 320px phone-check art centred in its 580 x 440 slot. */
+.cp-final-art-inset .cp-final-art {
+  inset: 13.64% 22.41%;
+  width: 55.17%;
+  height: 72.73%;
+}
+
+.cp-final-art[data-fit='contain'] {
+  object-fit: contain;
+}
+
+/* Hero 3D art sits 400px wide, 30px from the top of the 479 x 520 slot. */
+.cp-final-frame-hero-media[data-media='art'] .cp-final-art {
+  inset: 5.77% auto auto 50%;
+  width: 83.45%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.cp-final-frame-hero-media .cp-asset {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cp-final-frame-hero-badge {
+  position: absolute;
+  inset: auto auto var(--cp-space-28) var(--cp-space-28);
+  display: grid;
+  gap: var(--cp-space-4);
+  padding: var(--cp-space-16) var(--cp-space-20);
+  border-radius: var(--cp-radius-20);
+  background: var(--cp-color-white);
+  color: var(--cp-color-muted);
+  box-shadow: var(--cp-hd-shadow-card);
+}
+
+.cp-final-frame-hero-badge strong {
+  color: var(--cp-color-ink);
+  font-size: var(--text-cp-figma-headline-large);
+  font-weight: 400;
+}
+
+@media (width < 48rem) {
+  .cp-final-frame-hero {
+    padding-block: var(--cp-space-48);
+  }
+
+  .cp-final-frame-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-final-frame-hero-media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.cp-final-frame-callout {
+  display: grid;
+  justify-items: center;
+  gap: var(--cp-space-16);
+  padding: var(--cp-space-64) var(--cp-space-24);
+  border-radius: var(--cp-radius-32);
+  background: linear-gradient(120deg, var(--cp-figma-primary-800), var(--cp-color-navy));
+  color: var(--cp-color-white);
+  text-align: center;
+}
+
+.cp-final-frame-callout h2 {
+  max-width: var(--cp-final-home-intro-width);
+  font-size: var(--cp-figma-heading-fluid);
+  font-weight: 500;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+
+.cp-final-frame-callout p {
+  color: var(--cp-inverse-body);
+}
+
+.cp-final-frame-callout > div {
+  display: flex;
+  justify-content: center;
+  gap: var(--cp-space-12);
+  flex-wrap: wrap;
+}
+
+.cp-final-frame-callout .cp-button {
+  min-height: var(--cp-figma-control);
+}
+
+.cp-final-frame-hero-title-accent {
+  display: block;
+  font-size: clamp(var(--cp-text-48), 5vw, var(--text-cp-figma-display-large));
+  line-height: 1.055;
+}
+
+.cp-final-icon {
+  display: block;
+}
+
+/* An image slot that now holds final artwork: no dashed placeholder chrome. */
+.cp-image-slot[data-art] {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--cp-color-line);
+  background: var(--cp-figma-tint-blue);
+}
+
+/* Footer contact icons (Figma 251:944, 251:951, 251:959), 16px slots, 8px gap. */
+.cp-footer[data-layout='final'] .cp-footer-contact a {
+  position: relative;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a::before {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0;
+  width: 1rem;
+  height: 1rem;
+  background: no-repeat center / auto;
+  content: '';
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href^='tel:']::before {
+  background-image: url('/design/final/icon-footer-phone.svg');
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href^='mailto:']::before {
+  background-image: url('/design/final/icon-footer-email.svg');
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href='/contact']::before {
+  background-image: url('/design/final/icon-footer-location.svg');
+}
+
+/*
+ * Section eyebrows follow Figma Label Large: blue, Medium, sentence case. Card-level
+ * kickers (plan and audience card labels) keep their own small uppercase style.
+ */
+.cp-design
+  :is(
+    .cp-rd-eyebrow,
+    .cp-section-eyebrow,
+    .cp-contact-eyebrow,
+    .cp-faq-page-eyebrow,
+    .cp-tracking-eyebrow,
+    .cp-system-eyebrow
+  ) {
+  color: var(--cp-color-blue);
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: var(--text-cp-figma-label-large--font-weight);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+  text-transform: none;
+}
+
+.cp-design .cp-rd-eyebrow-mint {
+  color: var(--cp-color-mint-ink);
+}

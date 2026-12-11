@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { FormField, Input } from '@canadian-plans/ui';
-import { CpAsset, CpButton, CpImageSlot } from '@canadian-plans/ui/canadian-plans';
+import { CpAsset, CpButton } from '@canadian-plans/ui/canadian-plans';
 import {
   trackingCopy as copy,
   trackingFixtures,
@@ -17,6 +17,8 @@ import {
 } from '@/app/(track-order)/track-order/actions';
 import { TrackingResults } from './result';
 import { TrackingChangeDialog } from './change-dialog';
+import { FinalArt } from '@/components/shared/final-art';
+import { finalArtwork } from '@content/final-artwork';
 export function TrackingPageClient({ fixture }: { fixture: TrackingFixture }) {
   const [state, setState] = useState<TrackingState>(fixture.key);
   const [fields, setFields] = useState<TrackingLookupValues>({
@@ -289,12 +291,12 @@ export function TrackingPageClient({ fixture }: { fixture: TrackingFixture }) {
             </section>
             <section className="cp-container cp-tracking-help-wrap">
               <div className="cp-tracking-help">
-                <CpImageSlot
-                  tone="on-blue"
-                  icon={assets.imageInverse}
-                  label={copy.imageLabel}
-                  caption={copy.help.caption}
-                />
+                <div className="cp-image-slot cp-final-art-slot" data-tone="on-blue" data-art>
+                  <FinalArt
+                    asset={finalArtwork.phoneTalk}
+                    sizes="(max-width: 768px) 100vw, 400px"
+                  />
+                </div>
                 <div>
                   <h2>{copy.help.title}</h2>
                   <p>{copy.help.description}</p>

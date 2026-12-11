@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpAsset, CpBreadcrumb, CpImageSlot } from '@canadian-plans/ui/canadian-plans';
+import { CpAsset, CpBreadcrumb } from '@canadian-plans/ui/canadian-plans';
 import { contactAssets, contactCopy } from '@content/contact';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
@@ -13,6 +13,8 @@ import {
   ContactOptionAction,
   ContactTrackingForm,
 } from '@/components/contact/interactive';
+import { FinalArt } from '@/components/shared/final-art';
+import { finalArtwork } from '@content/final-artwork';
 
 export const metadata: Metadata = pageMetadata('/contact', {
   title: contactCopy.title,
@@ -74,12 +76,9 @@ export default function ContactPage() {
             className="cp-contact-office cp-contact-panel"
             aria-labelledby="contact-office-title"
           >
-            <CpImageSlot
-              icon={contactAssets.imageLight}
-              label={contactCopy.office.image}
-              caption={contactCopy.office.caption}
-              className="cp-contact-office-image"
-            />
+            <div className="cp-image-slot cp-final-art-slot cp-contact-office-image" data-art>
+              <FinalArt asset={finalArtwork.advisorDesk} sizes="(max-width: 768px) 100vw, 400px" />
+            </div>
             <h2 id="contact-office-title">{contactCopy.office.title}</h2>
             <address>
               {contactCopy.office.address.map((line) => (

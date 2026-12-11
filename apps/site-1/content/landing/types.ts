@@ -7,6 +7,7 @@ import type {
   FaqItemContent,
 } from '@canadian-plans/ui/canadian-plans';
 import type { RedesignFaqIntro } from '../category-redesign';
+import type { FinalArtworkAsset } from '../final-artwork';
 import type { RedesignAssetKey } from '../home-redesign';
 
 /**
@@ -31,6 +32,8 @@ export interface LandingHero {
   readonly priceSuffix?: string;
   /** Caption for the photo slot until real photography exists. */
   readonly photo: string;
+  /** Final artwork fills the hero media slot; a plain image is used as a photo. */
+  readonly image?: FinalArtworkAsset | { readonly src: string; readonly alt: string } | undefined;
   /** Short proof points under the banner. */
   readonly highlights: readonly string[];
 }

@@ -24,15 +24,10 @@ export function GuidePromotion({ className = '' }: { className?: string }) {
   return (
     <Card className={`cp-guide-promotion ${className}`}>
       <h2>{guideCopy.promotion.title}</h2>
-      <p className="cp-guide-promotion-price">
-        <span>{guideCopy.promotion.from}</span>
-        <strong>{guideCopy.promotion.price}</strong>
-        <span>{guideCopy.promotion.unit}</span>
-      </p>
-      <CpButton asChild>
-        <a href={guideCopy.destinations.plans}>{guideCopy.promotion.button}</a>
-      </CpButton>
       <p>{guideCopy.promotion.detail}</p>
+      <CpButton asChild>
+        <a href={guideCopy.destinations.catalog}>{guideCopy.promotion.button}</a>
+      </CpButton>
     </Card>
   );
 }
@@ -189,7 +184,7 @@ export function ArticleBodyBlock({ block }: { block: ArticleBlock }) {
               )}
             </h3>
           </div>
-          <CpButton asChild tone="sun">
+          <CpButton asChild tone="white">
             <a href={block.href ?? guideCopy.destinations.plans}>{block.label}</a>
           </CpButton>
         </div>

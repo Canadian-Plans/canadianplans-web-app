@@ -383,6 +383,15 @@ const guide = defineType({
       group: 'article',
     },
     {
+      ...defineField({
+        name: 'heading',
+        title: 'Page heading',
+        type: 'string',
+        description: 'Optional. Empty uses the title as the page heading.',
+      }),
+      group: 'article',
+    },
+    {
       ...requiredString('breadcrumbTitle', 'Short title', 'Shown in the breadcrumb.'),
       group: 'article',
     },

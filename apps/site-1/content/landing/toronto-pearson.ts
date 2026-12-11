@@ -1,3 +1,4 @@
+import { finalArtwork } from '../final-artwork';
 import {
   landingBreadcrumb,
   landingFaqIntro,
@@ -40,6 +41,7 @@ export const torontoPearsonLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · traveller at Pearson arrivals turning off airplane mode',
+    image: finalArtwork.travellerFeature,
     highlights: ['No airport kiosk', 'Order from any country', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',

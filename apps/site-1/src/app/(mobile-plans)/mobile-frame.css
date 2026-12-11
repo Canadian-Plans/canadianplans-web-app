@@ -1,0 +1,611 @@
+.cp-mobile-frame {
+  color: var(--cp-color-ink);
+  background: var(--cp-color-white);
+}
+
+.cp-mobile-frame .cp-final-frame-hero h1 {
+  white-space: pre-line;
+}
+
+.cp-mobile-frame .cp-final-frame-hero-media {
+  border-radius: var(--cp-radius-32);
+  background: linear-gradient(
+    133deg,
+    var(--cp-mobile-frame-art-start) 14%,
+    var(--cp-mobile-frame-art-end) 86%
+  );
+}
+
+.cp-mobile-frame
+  :is(
+    [id='plans'],
+    [id='compare'],
+    [id='esim'],
+    [id='how-it-works'],
+    [id='faq'],
+    [id='showcase-compatibility']
+  ) {
+  scroll-margin-top: var(--cp-space-24);
+}
+
+.cp-mobile-frame-section {
+  padding-block: var(--cp-space-96);
+}
+
+.cp-mobile-frame-stack,
+.cp-mobile-frame-heading {
+  display: grid;
+  gap: var(--cp-space-40);
+}
+
+.cp-mobile-frame-heading {
+  justify-items: center;
+  gap: var(--cp-space-12);
+  text-align: center;
+}
+
+.cp-mobile-frame-eyebrow,
+.cp-mobile-frame-label {
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: var(--text-cp-figma-label-large--font-weight);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+}
+
+.cp-mobile-frame-heading .cp-mobile-frame-eyebrow {
+  color: var(--cp-color-blue);
+}
+
+.cp-mobile-frame-heading h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: var(--text-cp-figma-headline-large--font-weight);
+}
+
+.cp-mobile-frame-heading > p:last-child,
+.cp-mobile-frame-how header > p,
+.cp-mobile-frame-faq-intro > p:last-of-type {
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  letter-spacing: var(--text-cp-figma-body-large--letter-spacing);
+  color: var(--cp-color-muted);
+}
+
+.cp-mobile-frame-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--cp-space-24) + var(--cp-border-thin));
+}
+
+.cp-mobile-frame-card {
+  display: flex;
+  min-width: 0;
+  min-height: var(--cp-mobile-frame-card-height);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--cp-space-16);
+  padding: var(--cp-space-32) var(--cp-space-32) var(--cp-space-28);
+  border: var(--cp-border-thin) solid var(--cp-figma-tint-blue-line);
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-figma-tint-blue);
+  box-shadow: var(--cp-hd-shadow-card);
+}
+
+.cp-mobile-frame-card[data-featured='true'] {
+  border-color: var(--cp-color-ink);
+  background: var(--cp-color-ink);
+  color: var(--cp-color-white);
+}
+
+.cp-mobile-frame-card h3 {
+  font-size: clamp(var(--cp-text-28), 2.78vw, var(--cp-text-40));
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.cp-mobile-frame-price {
+  font-size: var(--cp-text-34);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.cp-mobile-frame-fine {
+  font-size: var(--cp-text-13);
+  line-height: 1.3;
+  color: var(--cp-color-muted);
+}
+
+.cp-mobile-frame-benefits {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--cp-space-16);
+  padding-block-start: var(--cp-space-16);
+  border-top: var(--cp-border-thin) solid var(--cp-figma-tint-blue-line);
+}
+
+.cp-mobile-frame-benefits p {
+  font-size: var(--text-cp-figma-label-medium);
+  line-height: var(--text-cp-figma-label-medium--line-height);
+  font-weight: var(--text-cp-figma-label-medium--font-weight);
+}
+
+.cp-mobile-frame-benefits ul {
+  display: grid;
+  gap: var(--cp-space-10);
+  font-size: var(--text-cp-figma-body-medium);
+  line-height: var(--text-cp-figma-body-medium--line-height);
+}
+
+.cp-mobile-frame-benefits li {
+  display: flex;
+  gap: var(--cp-space-8);
+  align-items: baseline;
+}
+
+.cp-mobile-frame-benefits li > span {
+  flex: 0 0 var(--cp-space-16);
+  color: var(--cp-color-mint-ink);
+}
+
+.cp-mobile-frame-disclosure,
+.cp-mobile-frame-note {
+  color: var(--cp-color-muted);
+  font-size: var(--cp-text-12);
+  line-height: var(--cp-space-16);
+}
+
+.cp-mobile-frame-card[data-featured='true']
+  :is(.cp-mobile-frame-fine, .cp-mobile-frame-disclosure) {
+  color: var(--cp-color-inverse-muted);
+}
+
+.cp-mobile-frame-card[data-featured='true'] .cp-mobile-frame-benefits {
+  border-color: var(--cp-color-inverse-line);
+}
+
+.cp-mobile-frame-card[data-featured='true'] .cp-mobile-frame-benefits li > span {
+  color: var(--cp-color-mint-strong);
+}
+
+.cp-mobile-frame-card .cp-button {
+  min-height: var(--cp-space-56);
+}
+
+.cp-mobile-frame-card .cp-button[data-tone='white'] {
+  border: var(--cp-border-thin) solid var(--cp-figma-tint-blue-line);
+}
+
+.cp-mobile-frame-card-foot {
+  font-size: var(--cp-text-14);
+  line-height: var(--cp-space-20);
+  font-weight: 500;
+  text-align: center;
+}
+
+.cp-mobile-frame-note {
+  text-align: center;
+}
+
+.cp-mobile-frame-multiline {
+  display: grid;
+  gap: var(--cp-space-12);
+  padding: var(--cp-space-24);
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-color-grey);
+}
+
+.cp-mobile-frame-multiline h3,
+.cp-mobile-frame-faq-help h3 {
+  font-size: var(--text-cp-figma-title-medium);
+  line-height: var(--text-cp-figma-title-medium--line-height);
+  font-weight: var(--text-cp-figma-title-medium--font-weight);
+}
+
+.cp-mobile-frame-multiline p,
+.cp-mobile-frame-faq-help p {
+  font-size: var(--text-cp-figma-body-medium);
+  line-height: var(--text-cp-figma-body-medium--line-height);
+  color: var(--cp-color-muted);
+}
+
+.cp-mobile-frame-table-wrap {
+  overflow-x: auto;
+  border: var(--cp-border-thin) solid var(--cp-hd-card-line);
+  border-radius: var(--cp-radius-24);
+}
+
+.cp-mobile-frame-table {
+  width: 100%;
+  min-width: var(--cp-mobile-frame-table-min-width);
+  table-layout: fixed;
+  font-size: var(--text-cp-figma-body-medium);
+  line-height: var(--text-cp-figma-body-medium--line-height);
+}
+
+.cp-mobile-frame-table :is(th, td) {
+  padding: var(--cp-space-18) var(--cp-space-24);
+  text-align: center;
+  font-weight: 400;
+}
+
+.cp-mobile-frame-table :is(th, td):first-child {
+  width: 29.56%;
+  text-align: start;
+}
+
+.cp-mobile-frame-table thead th {
+  background: var(--cp-color-grey);
+  font-weight: 500;
+}
+
+.cp-mobile-frame-table :is(th, td):nth-child(3) {
+  background: var(--cp-figma-tint-blue);
+}
+
+.cp-mobile-frame-table thead th:nth-child(3) {
+  background: var(--cp-color-blue);
+  color: var(--cp-color-white);
+}
+
+.cp-mobile-frame-table tbody :is(th, td) {
+  border-top: var(--cp-border-thin) solid var(--cp-hd-card-line);
+}
+
+.cp-mobile-frame-sim-options,
+.cp-mobile-frame-switching {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cp-space-24);
+}
+
+.cp-mobile-frame-sim-options article {
+  display: grid;
+  align-content: start;
+  gap: var(--cp-space-12);
+  min-height: var(--cp-mobile-frame-sim-height);
+  padding: var(--cp-space-32);
+  border-radius: var(--cp-radius-24);
+  background: var(--cp-color-grey);
+}
+
+.cp-mobile-frame-sim-options article + article {
+  border: var(--cp-border-thin) solid var(--cp-figma-tint-amber-line);
+  background: var(--cp-figma-tint-amber);
+}
+
+.cp-mobile-frame-sim-options h3 {
+  font-size: var(--text-cp-figma-title-large);
+  line-height: var(--text-cp-figma-title-large--line-height);
+}
+
+.cp-mobile-frame-sim-options p,
+.cp-mobile-frame-switching li p {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  letter-spacing: var(--text-cp-figma-body-large--letter-spacing);
+}
+
+.cp-mobile-frame-sim-options :is(a, strong) {
+  justify-self: start;
+  color: var(--cp-figma-primary-600);
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: 500;
+}
+
+.cp-mobile-frame-sim-options a:hover {
+  text-decoration: underline;
+}
+
+.cp-mobile-frame-how .cp-mobile-frame-stack {
+  gap: var(--cp-space-64);
+}
+
+.cp-mobile-frame-how header {
+  display: grid;
+  justify-items: center;
+  gap: var(--cp-space-16);
+  text-align: center;
+}
+
+.cp-mobile-frame :is(.cp-mobile-frame-how, .cp-mobile-frame-faq, .cp-mobile-frame-final-box) h2 {
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: var(--text-cp-figma-display-medium--line-height);
+  font-weight: var(--text-cp-figma-display-medium--font-weight);
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+}
+
+.cp-mobile-frame-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--cp-space-12);
+}
+
+.cp-mobile-frame-actions .cp-button {
+  min-height: var(--cp-figma-control);
+  gap: var(--cp-space-8);
+}
+
+.cp-mobile-frame-how .cp-mobile-frame-actions {
+  padding-top: var(--cp-space-12);
+}
+
+.cp-mobile-frame-how .cp-mobile-frame-actions .cp-button {
+  min-height: var(--cp-space-48);
+}
+
+.cp-mobile-frame-switching {
+  gap: var(--cp-space-72);
+}
+
+.cp-mobile-frame-switching ol {
+  display: grid;
+  gap: var(--cp-space-10);
+  padding-bottom: calc(var(--cp-space-72) + var(--cp-space-2));
+}
+
+.cp-mobile-frame-switching li {
+  display: grid;
+  grid-template-columns: var(--cp-figma-control) minmax(0, 1fr);
+  gap: var(--cp-space-22);
+  border-radius: var(--cp-radius-16);
+  padding: calc(var(--cp-space-24) + var(--cp-space-2)) var(--cp-space-22);
+}
+
+.cp-mobile-frame-switching li:first-child {
+  background: var(--cp-color-grey);
+}
+
+.cp-mobile-frame-switching li > div {
+  padding-top: var(--cp-space-6);
+}
+
+.cp-mobile-frame-switching h3 {
+  font-size: var(--text-cp-figma-headline-medium);
+  line-height: var(--text-cp-figma-headline-medium--line-height);
+  font-weight: var(--text-cp-figma-headline-medium--font-weight);
+}
+
+.cp-mobile-frame-step {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  color: var(--cp-color-muted);
+}
+
+.cp-mobile-frame-step > span {
+  font-size: var(--text-cp-figma-label-small);
+  line-height: var(--text-cp-figma-label-small--line-height);
+  letter-spacing: var(--text-cp-figma-label-small--letter-spacing);
+  text-transform: uppercase;
+}
+
+.cp-mobile-frame-step > strong {
+  font-size: var(--text-cp-figma-display-medium);
+  line-height: var(--text-cp-figma-display-medium--line-height);
+  font-weight: var(--text-cp-figma-display-medium--font-weight);
+}
+
+.cp-mobile-frame-switching li:first-child .cp-mobile-frame-step {
+  color: var(--cp-color-blue);
+}
+
+.cp-mobile-frame-switch-photo {
+  height: var(--cp-mobile-frame-photo-height);
+  border-radius: var(--cp-radius-24);
+  background: var(--cp-color-grey);
+}
+
+.cp-mobile-frame-faq {
+  display: grid;
+  grid-template-columns: minmax(0, var(--cp-mobile-frame-faq-intro-width)) minmax(
+      0,
+      var(--cp-mobile-frame-faq-list-width)
+    );
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--cp-space-40);
+}
+
+.cp-mobile-frame-faq-intro,
+.cp-mobile-frame-faq-help {
+  display: grid;
+  gap: var(--cp-space-16);
+}
+
+.cp-mobile-frame-faq-intro > p:last-of-type {
+  padding-bottom: var(--cp-space-16);
+}
+
+.cp-mobile-frame-faq .cp-mobile-frame-eyebrow {
+  color: var(--cp-color-mint-ink);
+}
+
+.cp-mobile-frame-faq-help {
+  justify-items: start;
+  gap: var(--cp-space-12);
+  padding: var(--cp-space-24);
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-color-grey);
+}
+
+.cp-mobile-frame-faq-help .cp-button {
+  min-height: var(--cp-space-48);
+}
+
+.cp-mobile-frame-faq .cp-faq-accordion {
+  border-top: var(--cp-border-thin) solid var(--cp-color-line);
+}
+
+.cp-mobile-frame-faq .cp-faq-item {
+  padding: 0;
+  border: 0;
+  border-bottom: var(--cp-border-thin) solid var(--cp-color-line);
+}
+
+.cp-mobile-frame-faq .cp-faq-item summary {
+  min-height: calc(var(--cp-space-72) + var(--cp-space-4));
+  font-size: var(--text-cp-figma-title-medium);
+  line-height: var(--text-cp-figma-title-medium--line-height);
+  font-weight: var(--text-cp-figma-title-medium--font-weight);
+  padding: var(--cp-space-24) 0;
+}
+
+.cp-mobile-frame-faq .cp-faq-toggle {
+  width: var(--cp-space-28);
+  height: var(--cp-space-28);
+  background: var(--cp-color-grey);
+  color: var(--cp-color-ink);
+}
+
+.cp-mobile-frame-faq .cp-faq-item[open] .cp-faq-toggle {
+  background: var(--cp-color-ink);
+  color: var(--cp-color-white);
+}
+
+.cp-mobile-frame-faq .cp-faq-answer {
+  margin: 0;
+  padding: var(--cp-space-8) var(--cp-space-16) var(--cp-space-24) 0;
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  color: var(--cp-color-muted);
+}
+
+.cp-mobile-frame-closing {
+  padding-bottom: var(--cp-space-96);
+}
+
+.cp-mobile-frame-final-box {
+  display: grid;
+  justify-items: center;
+  gap: var(--cp-space-32);
+  padding: var(--cp-space-64) var(--cp-space-24);
+  border-radius: var(--cp-radius-32);
+  background:
+    radial-gradient(
+      ellipse at 94% 0%,
+      color-mix(in srgb, var(--cp-color-white) 3.5%, transparent),
+      transparent 44%
+    ),
+    var(--cp-figma-primary-800);
+  color: var(--cp-color-white);
+  text-align: center;
+}
+
+.cp-mobile-frame-final-box header {
+  display: grid;
+  gap: var(--cp-space-12);
+  max-width: var(--cp-final-home-intro-width);
+}
+
+.cp-mobile-frame-final-box .cp-mobile-frame-eyebrow {
+  color: var(--cp-inverse-body);
+  text-transform: uppercase;
+}
+
+.cp-mobile-frame-final-box header > p:last-child {
+  color: var(--cp-inverse-body);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  letter-spacing: var(--text-cp-figma-body-large--letter-spacing);
+}
+
+.cp-mobile-frame-final-box .cp-button[data-tone='outline-inverse'] {
+  background: var(--cp-figma-tint-blue-line);
+  color: var(--cp-color-ink);
+  border-color: var(--cp-figma-tint-blue-line);
+  min-height: calc(var(--cp-figma-control) + var(--cp-space-2));
+  padding-block: var(--cp-space-11);
+}
+
+.cp-mobile-frame-final-box .cp-button {
+  padding-block: var(--cp-space-12);
+  font-size: var(--text-cp-figma-label-large);
+  font-weight: var(--text-cp-figma-label-large--font-weight);
+  line-height: var(--text-cp-figma-label-large--line-height);
+}
+
+@media (width < 64rem) {
+  .cp-mobile-frame-card {
+    padding-inline: var(--cp-space-24);
+  }
+
+  .cp-mobile-frame-switching {
+    gap: var(--cp-space-32);
+  }
+}
+
+@media (width < 48rem) {
+  .cp-mobile-frame-section {
+    padding-block: var(--cp-space-48);
+  }
+
+  .cp-mobile-frame :is(.cp-mobile-frame-how, .cp-mobile-frame-faq, .cp-mobile-frame-final-box) h2 {
+    line-height: var(--text-cp-figma-headline-large--line-height);
+  }
+
+  .cp-mobile-frame-cards,
+  .cp-mobile-frame-sim-options,
+  .cp-mobile-frame-switching,
+  .cp-mobile-frame-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-mobile-frame-card,
+  .cp-mobile-frame-sim-options article {
+    min-height: 0;
+  }
+
+  .cp-mobile-frame-card .cp-mobile-frame-benefits {
+    flex: none;
+  }
+
+  .cp-mobile-frame-switching ol {
+    padding-bottom: 0;
+  }
+
+  .cp-mobile-frame-switch-photo {
+    height: auto;
+    aspect-ratio: 556 / 460;
+  }
+
+  .cp-mobile-frame-closing {
+    padding-bottom: var(--cp-space-48);
+  }
+}
+
+@media (width < 36rem) {
+  .cp-mobile-frame-table :is(th, td) {
+    padding: var(--cp-space-12);
+  }
+
+  .cp-mobile-frame-table th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    width: 22%;
+    border-inline-end: var(--cp-border-thin) solid var(--cp-hd-card-line);
+  }
+
+  .cp-mobile-frame-table tbody th {
+    background: var(--cp-color-white);
+  }
+
+  .cp-mobile-frame-sim-options a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cp-figma-control);
+  }
+
+  .cp-mobile-frame-final-box {
+    padding-block: var(--cp-space-32);
+  }
+
+  .cp-mobile-frame-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+}

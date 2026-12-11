@@ -3,18 +3,18 @@
 import { useState } from 'react';
 import { homeRedesign } from '@content/home-redesign';
 import { FinderLink } from '@/components/shared/finder-link';
+import { homeArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
-/** "Getting connected is easy" — three expandable steps beside a photo with an overlay. */
 export function HomeHowItWorks() {
   const how = homeRedesign.how;
   const [step, setStep] = useState(0);
-  const current = how.steps[step];
   return (
     <section className="cp-hd-section cp-hd-how" id="how-it-works" aria-labelledby="how-title">
       <div className="cp-hd-inner">
         <div className="cp-hd-how-head">
           <h2 id="how-title" className="cp-hd-how-title">
-            {how.title}
+            <span>{how.title[0]}</span> <span>{how.title[1]}</span>
           </h2>
           <p>{how.description}</p>
           <div className="cp-hd-how-actions">
@@ -33,7 +33,7 @@ export function HomeHowItWorks() {
                 <button
                   type="button"
                   className="cp-hd-how-step"
-                  aria-expanded={i === step}
+                  aria-pressed={i === step}
                   onClick={() => setStep(i)}
                 >
                   <span className="cp-hd-how-number">
@@ -42,15 +42,14 @@ export function HomeHowItWorks() {
                   </span>
                   <span className="cp-hd-how-text">
                     <span className="cp-hd-how-step-title">{item.title}</span>
-                    {i === step ? <span className="cp-hd-how-step-body">{item.body}</span> : null}
+                    <span className="cp-hd-how-step-body">{item.body}</span>
                   </span>
                 </button>
               </li>
             ))}
           </ol>
-          <div className="cp-hd-photo cp-hd-how-media" aria-hidden="true">
-            <span className="cp-hd-how-caption">{current?.photo}</span>
-            <span className="cp-hd-how-overlay">{current?.overlay}</span>
+          <div className="cp-hd-how-media cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={homeArtwork.howItWorks} />
           </div>
         </div>
       </div>

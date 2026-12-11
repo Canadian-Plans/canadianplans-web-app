@@ -36,42 +36,6 @@
   line-height: var(--cp-leading-body);
   color: var(--cp-color-muted);
 }
-.cp-rd-link {
-  color: var(--cp-color-blue);
-  font-weight: var(--cp-weight-bold);
-  text-decoration: none;
-}
-.cp-rd-link:hover {
-  text-decoration: underline;
-}
-.cp-rd-photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--cp-space-16);
-  font-size: var(--cp-text-13);
-  color: var(--cp-color-muted);
-  background: repeating-linear-gradient(
-    135deg,
-    var(--cp-rd-stripe-a) 0 var(--cp-stripe-step),
-    var(--cp-rd-stripe-b) var(--cp-stripe-step) var(--cp-stripe-repeat)
-  );
-}
-
-/* Category supporting blocks (steps / who / cards) */
-.cp-rd-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cp-space-20);
-  padding-inline: var(--cp-space-8);
-}
-.cp-rd-banner-photo {
-  padding: var(--cp-space-16);
-  text-align: center;
-  font-size: var(--cp-text-13);
-  opacity: var(--cp-rd-photo-label-opacity);
-}
 
 /* FAQ */
 .cp-rd-faq {
@@ -167,21 +131,8 @@
 .cp-cat-quick .cp-rd-eyebrow {
   color: var(--cp-color-blue);
 }
-.cp-cat-page-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cp-cat-intro-gap);
-  padding-block: var(--cp-cat-page-gap);
-}
 .cp-cat-page-cta {
   padding-bottom: var(--cp-cat-page-gap);
-}
-
-.cp-cat-page-intro {
-  @variant cp-redesign-stack {
-    gap: var(--cp-cat-intro-gap-stacked);
-    padding-block: var(--cp-cat-page-gap-stacked);
-  }
 }
 .cp-cat-page-cta {
   @variant cp-redesign-stack {
@@ -203,20 +154,6 @@
     padding: var(--cp-space-24) var(--cp-space-20);
     gap: var(--cp-space-14);
   }
-}
-
-/* "Who it's for" cards: small icon on a white tile (final homepage design, 16 October 2026) */
-.cp-rd-who .cp-feature-card-icon {
-  width: var(--cp-icon-target);
-  height: var(--cp-icon-target);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--cp-radius-12);
-  background: var(--cp-color-white);
-}
-.cp-rd-who .cp-feature-card-icon > :is(svg, img) {
-  width: var(--cp-space-22);
 }
 
 /* FAQ toggle: "+" on grey, turning into a dark "×" when open (final homepage design) */

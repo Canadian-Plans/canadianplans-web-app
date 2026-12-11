@@ -1,3 +1,4 @@
+import { finalArtwork } from '../final-artwork';
 import {
   advisorHours,
   landingBreadcrumb,
@@ -42,6 +43,7 @@ export const workersLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · new arrival on a work permit checking their phone outside the terminal',
+    image: finalArtwork.travellerTall,
     highlights: ['Order from any country', 'No credit check', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',

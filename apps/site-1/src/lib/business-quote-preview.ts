@@ -16,12 +16,12 @@ export type BusinessQuoteResult =
   | { readonly status: 'invalid'; readonly previewOnly: true };
 
 export const businessQuoteFields = [
+  'postalCode',
+  'need',
   'businessName',
   'name',
   'email',
   'phone',
-  'postalCode',
-  'need',
   'notes',
 ] as const satisfies readonly (keyof BusinessQuoteInput)[];
 
