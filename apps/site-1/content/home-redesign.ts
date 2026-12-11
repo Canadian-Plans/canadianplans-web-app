@@ -278,21 +278,6 @@ export type RedesignAssetKey = keyof typeof redesignAssets;
 
 export type CategoryKey = 'pre-arrival' | 'home-internet' | 'mobile' | 'business';
 
-export interface HomeTestimonial {
-  readonly id: string;
-  readonly photo: string;
-  readonly alt: string;
-  readonly photoHint: string;
-  readonly category: string;
-  readonly tone: 'amber' | 'mint' | 'navy';
-  readonly quote: string;
-  readonly name: string;
-  readonly meta: string;
-}
-
-/** Empty until the owner supplies real, consented customer reviews. */
-const homeTestimonials: readonly HomeTestimonial[] = [];
-
 export const categoryHrefs: Readonly<Record<CategoryKey, string>> = {
   'pre-arrival': '/pre-arrival-sim',
   'home-internet': '/home-internet',
@@ -402,61 +387,6 @@ export const homeRedesign = {
         body: 'Home internet plans include a WiFi router and modem, so there is no equipment to buy or rent.',
       },
     ],
-  },
-  columns: {
-    label: 'Plan categories',
-    hint: 'Swipe to see all →',
-    from: 'From',
-    currency: '$',
-    period: '/month',
-    action: 'See plans',
-    items: [
-      {
-        key: 'pre-arrival',
-        title: 'SIM before you arrive',
-        dollars: '35',
-        cents: '.00',
-        icon: 'column-pre-arrival',
-        features: [
-          'Canadian number before you land',
-          'eSIM by email, no credit check',
-          'Works the moment you arrive',
-        ],
-      },
-      {
-        key: 'home-internet',
-        title: 'Home Internet',
-        dollars: '50',
-        cents: '.00',
-        icon: 'column-home-internet',
-        features: ['Unlimited data', 'Free professional install', 'No upfront payment'],
-      },
-      {
-        key: 'mobile',
-        title: 'Mobile Plans',
-        dollars: '55',
-        cents: '.00',
-        icon: 'column-mobile',
-        features: ['Keep your current number', 'Bring your own phone', 'eSIM or SIM card'],
-      },
-      {
-        key: 'business',
-        title: 'Business Internet',
-        quote: 'Get a quote',
-        icon: 'column-business',
-        features: ['Business-grade support', 'One dedicated advisor', 'Flexible terms'],
-      },
-    ],
-  },
-  explorer: {
-    title: 'Everything a newcomer needs to get connected in Canada.',
-    help: {
-      lead: 'Not sure which plan fits?',
-      links: [
-        { label: 'Find my plan ›', href: '/pre-arrival-sim#plans', finder: true },
-        { label: 'Newcomer guides ›', href: '/guides' },
-      ],
-    },
   },
   categories: [
     {
@@ -784,13 +714,6 @@ export const homeRedesign = {
         body: 'Your eSIM arrives by email, your number transfers, or your internet install is booked. Your provider bills you after activation, and your advisor stays your contact afterwards.',
       },
     ],
-  },
-  testimonials: {
-    eyebrow: 'Customer stories',
-    title: "People we've helped get connected",
-    more: { label: 'Read more reviews', href: '#stories' },
-    /** Real reviews used with permission only; never invent quotes. Empty hides the section. */
-    items: homeTestimonials,
   },
   faq: {
     eyebrow: 'FAQ',

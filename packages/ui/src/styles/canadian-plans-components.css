@@ -1,28 +1,7 @@
 /* Figma geometry lives in canadian-plans.css. These compositions use tokens only. */
 /* Focus rings must contrast with the surrounding surface, including inverse cards. */
-:is(
-  .cp-home-hero-card,
-  .cp-home-journey,
-  .cp-home-final-card,
-  .cp-arrival-hero-card,
-  .cp-arrival-final-card,
-  .cp-internet-hero-card,
-  .cp-internet-final-card,
-  .cp-mobile-hero-card,
-  .cp-mobile-final-card,
-  .cp-about-final-card,
-  .cp-faq-page-final-card,
-  .cp-guide-final-card,
-  .cp-guides-final-card,
-  .cp-footer
-) {
+.cp-footer {
   --cp-focus-color: var(--cp-color-white);
-}
-.cp-home-final > .cp-container > div {
-  --cp-focus-color: var(--cp-color-white);
-}
-.cp-internet-address-card {
-  --cp-focus-color: var(--cp-color-blue);
 }
 .cp-asset {
   display: block;
@@ -582,21 +561,6 @@
     height: var(--cp-utility-desktop-height);
   }
 }
-.cp-utility-audiences {
-  display: none;
-  gap: var(--cp-space-20);
-  @variant cp-chrome {
-    display: flex;
-  }
-}
-.cp-utility-audiences a:first-child {
-  font-weight: var(--cp-weight-bold);
-  line-height: var(--cp-leading-label);
-}
-.cp-utility-audiences a:last-child {
-  color: var(--cp-color-muted);
-  line-height: var(--cp-leading-caption);
-}
 .cp-utility-links {
   width: 100%;
   display: flex;
@@ -616,11 +580,6 @@
   @variant cp-chrome {
     min-height: auto;
     font-weight: var(--cp-weight-regular);
-  }
-}
-.cp-mobile-phone {
-  @variant cp-chrome {
-    display: none;
   }
 }
 .cp-utility-secondary {
@@ -854,17 +813,6 @@
   font-size: var(--cp-text-16);
   line-height: var(--cp-leading-body);
 }
-.cp-footer-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--cp-space-16);
-  row-gap: var(--cp-space-32);
-  @variant cp-chrome {
-    flex: 1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--cp-space-64);
-  }
-}
 .cp-footer-group {
   min-width: 0;
   display: flex;
@@ -998,25 +946,21 @@
 :is(.cp-cat-banner, .cp-steps, .cp-feature-card, .cp-cta-band, .cp-feature-row)[data-tone='amber'] {
   --cp-tone: var(--cp-color-amber);
   --cp-tone-ink: var(--cp-color-ink);
-  --cp-tone-soft: var(--cp-color-amber-soft);
   --cp-tone-text: var(--cp-color-amber-ink);
 }
 :is(.cp-cat-banner, .cp-steps, .cp-feature-card, .cp-cta-band, .cp-feature-row)[data-tone='mint'] {
   --cp-tone: var(--cp-color-mint-strong);
   --cp-tone-ink: var(--cp-color-mint-deep);
-  --cp-tone-soft: var(--cp-color-mint);
   --cp-tone-text: var(--cp-color-mint-ink);
 }
 :is(.cp-cat-banner, .cp-steps, .cp-feature-card, .cp-cta-band, .cp-feature-row)[data-tone='blue'] {
   --cp-tone: var(--cp-color-blue);
   --cp-tone-ink: var(--cp-color-white);
-  --cp-tone-soft: var(--cp-color-sky);
   --cp-tone-text: var(--cp-color-blue);
 }
 :is(.cp-cat-banner, .cp-steps, .cp-feature-card, .cp-cta-band, .cp-feature-row)[data-tone='navy'] {
   --cp-tone: var(--cp-color-navy);
   --cp-tone-ink: var(--cp-color-white);
-  --cp-tone-soft: var(--cp-color-sky);
   --cp-tone-text: var(--cp-color-navy);
 }
 

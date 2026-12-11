@@ -1,7 +1,7 @@
 import type { FaqItemContent } from '@canadian-plans/ui/canadian-plans';
-import type { ChromeContent, FooterContent } from './components';
+import type { ChromeContent } from './components';
 import { legalAssets } from './legal';
-import { siteChrome, siteFooter } from './site-chrome';
+import { siteChrome } from './site-chrome';
 
 /**
  * Business Internet preview page (Electric Blue, 14 October 2026). Noindex design preview.
@@ -192,4 +192,3 @@ export const businessChrome: ChromeContent = {
   promoLink: { ...siteChrome.promoLink, href: '/pre-arrival-sim#plans' },
 };
 export const businessAssets = legalAssets;
-export const businessFooter: FooterContent = siteFooter;

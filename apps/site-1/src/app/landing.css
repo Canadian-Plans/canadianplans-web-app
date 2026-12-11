@@ -43,29 +43,6 @@
 }
 
 /* Hero highlights: a quiet row of proof points under the banner */
-.cp-landing-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cp-space-8) var(--cp-space-24);
-  margin: 0;
-  padding: 0 var(--cp-space-8);
-  list-style: none;
-  font-size: var(--cp-text-15);
-  font-weight: var(--cp-weight-bold);
-  color: var(--cp-color-ink);
-}
-.cp-landing-highlights li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cp-space-8);
-}
-.cp-landing-highlights li::before {
-  content: '';
-  width: var(--cp-space-8);
-  height: var(--cp-space-8);
-  border-radius: var(--cp-radius-999);
-  background: var(--cp-color-mint);
-}
 .cp-cat-quick .cp-landing-byline {
   font-size: var(--cp-text-13);
   font-weight: var(--cp-weight-bold);
@@ -512,17 +489,6 @@
   }
 }
 
-/* Region pages: address check keeps its own layout, landing spacing only */
-.cp-landing-address {
-  margin-top: var(--cp-landing-section-gap);
-  scroll-margin-top: var(--cp-space-24);
-}
-.cp-landing-address {
-  @variant cp-redesign-stack {
-    margin-top: var(--cp-landing-section-gap-stacked);
-  }
-}
-
 /* Audience and country templates from Final Degsin. */
 .cp-landing .cp-container {
   width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
@@ -604,7 +570,6 @@
   :is(.cp-steps, .cp-feature-card, .cp-feature-row, .cp-landing-checklist, .cp-landing-proscons) {
   --cp-tone: var(--cp-color-blue);
   --cp-tone-ink: var(--cp-color-white);
-  --cp-tone-soft: var(--cp-figma-tint-blue);
   --cp-tone-text: var(--cp-color-blue);
 }
 

@@ -87,30 +87,6 @@
   gap: var(--cp-space-12);
   width: 100%;
 }
-.cp-guide-person {
-  display: flex;
-  align-items: center;
-  gap: var(--cp-space-12);
-}
-.cp-guide-person > div,
-.cp-guide-date {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cp-space-2);
-  min-width: 0;
-}
-.cp-guide-person p:first-child,
-.cp-guide-date time {
-  font-size: var(--cp-text-16);
-  line-height: var(--cp-space-20);
-  font-weight: var(--cp-weight-bold);
-}
-.cp-guide-person p:last-child,
-.cp-guide-date p {
-  font-size: var(--cp-text-14);
-  line-height: var(--cp-space-20);
-  color: var(--cp-color-muted);
-}
 .cp-guide-header-image,
 .cp-guide-desktop-contents,
 .cp-guide-aside,
@@ -218,17 +194,6 @@
   font-size: var(--cp-text-14);
   line-height: var(--cp-space-20);
   color: var(--cp-color-inverse-muted);
-}
-.cp-guide-promotion-price {
-  display: flex;
-  align-items: baseline;
-  gap: var(--cp-space-4);
-}
-.cp-guide-promotion-price strong {
-  font-size: var(--cp-text-36);
-  line-height: var(--cp-space-40);
-  letter-spacing: var(--cp-tracking-2);
-  color: var(--cp-color-white);
 }
 .cp-guide-promotion .cp-button {
   width: 100%;
@@ -514,24 +479,6 @@
   line-height: var(--cp-space-26);
   max-width: none;
 }
-.cp-guide-helpful {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--cp-space-12);
-  padding: var(--cp-space-18) var(--cp-space-24);
-  border-radius: var(--cp-radius-20);
-  background: var(--cp-color-snow);
-}
-.cp-guide-article .cp-guide-helpful > p {
-  width: 100%;
-  font-size: var(--cp-text-16);
-  line-height: var(--cp-space-20);
-  font-weight: var(--cp-weight-bold);
-}
-.cp-guide-helpful .cp-button {
-  line-height: var(--cp-space-20);
-}
 .cp-guide-share {
   padding: var(--cp-space-20) var(--cp-space-24);
   background: var(--cp-color-snow);
@@ -662,10 +609,6 @@
     flex-direction: row;
     align-items: center;
     gap: var(--cp-space-32);
-  }
-  .cp-guide-date {
-    border-left: var(--cp-border-thin) solid var(--cp-color-line);
-    padding-left: var(--cp-space-32);
   }
   .cp-guide-header-image {
     display: flex;
@@ -824,12 +767,6 @@
   }
   .cp-guide-device-image {
     height: var(--cp-guide-device-desktop-height);
-  }
-  .cp-guide-helpful > p {
-    flex: 1;
-  }
-  .cp-guide-article .cp-guide-helpful > p {
-    width: auto;
   }
   .cp-guide-share {
     gap: var(--cp-space-10);

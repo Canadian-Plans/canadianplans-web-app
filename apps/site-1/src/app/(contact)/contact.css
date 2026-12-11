@@ -132,7 +132,6 @@
   font-size: var(--cp-text-17);
   line-height: var(--cp-contact-body-line);
 }
-.cp-contact-track-fields,
 .cp-contact-message-fields,
 .cp-contact-field-row {
   width: 100%;
@@ -359,7 +358,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--cp-contact-side-width));
     gap: var(--cp-space-20);
   }
-  .cp-contact-track-fields,
   .cp-contact-field-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--cp-space-16);

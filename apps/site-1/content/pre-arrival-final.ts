@@ -1,3 +1,4 @@
+import { arrivalCopy } from './pre-arrival';
 import { preArrivalLandingPage, preArrivalLandingShared } from './pre-arrival-landing';
 import type { FinalFrameHeroCopy } from './final-frame-heroes';
 
@@ -195,7 +196,7 @@ export const preArrivalFinal = {
     ],
     yes: 'Yes',
     no: 'No',
-    note: shared.table?.note,
+    note: arrivalCopy.comparison.note,
   },
   audience: {
     eyebrow: 'Who it is for',

@@ -96,33 +96,6 @@
   color: var(--cp-color-blue);
 }
 
-.cp-track-info {
-  padding: var(--cp-space-16);
-  border-radius: var(--cp-radius-16);
-  background: var(--cp-color-white);
-  display: flex;
-  flex-direction: column;
-  gap: var(--cp-space-12);
-}
-
-.cp-track-info h3 {
-  font-size: var(--cp-text-17);
-  font-weight: var(--cp-weight-bold);
-}
-
-.cp-track-info-form fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cp-space-12);
-}
-
-.cp-track-info-message {
-  padding: var(--cp-space-12);
-  border-radius: var(--cp-radius-12);
-  background: var(--cp-color-snow);
-  overflow-wrap: anywhere;
-}
-
 .cp-track-upload-note {
   font-size: var(--cp-text-14);
   color: var(--cp-color-muted);

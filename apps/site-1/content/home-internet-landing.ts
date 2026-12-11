@@ -1,15 +1,11 @@
-import { finalArtwork } from './final-artwork';
-import type { CpStepContent } from '@canadian-plans/ui/canadian-plans';
 import { provinceSlug } from '@canadian-plans/contracts';
 import {
-  landingAbout,
   landingChrome,
   landingFaqIntro,
   type LandingFaq,
   type LandingKitPage,
   type LandingKitShared,
   type LandingPlanCard,
-  type LandingShowcaseRow,
 } from './landing-kit';
 import {
   internetOrderHref,
@@ -165,67 +161,6 @@ export function internetProvincePlanCards(province: InternetProvince): LandingPl
   ];
 }
 
-const showcase: readonly LandingShowcaseRow[] = [
-  {
-    id: 'install',
-    eyebrow: 'Free professional install',
-    title: 'A technician sets it up. You do not touch a cable.',
-    body: 'Installation is included on every plan, with nothing to pay on install day. The technician connects the line, places the WiFi router where it covers your home best, and tests it before leaving.',
-    action: { label: 'See plans for my province', href: '#plans' },
-    image: {
-      caption: 'Technician installing a WiFi router',
-      src: finalArtwork.lineFreeWifiRouter.src,
-      alt: '',
-    },
-  },
-  {
-    id: 'equipment',
-    eyebrow: 'Equipment included',
-    title: 'WiFi router and modem included, no rental fee.',
-    body: 'The equipment comes with the plan. There is no monthly rental charge and nothing to buy, so the price you see is the price you pay, plus tax.',
-    action: { label: 'What every plan includes', href: '#included' },
-    image: { caption: 'WiFi router and modem', src: finalArtwork.homeInternet.src, alt: '' },
-    reverse: true,
-  },
-  {
-    id: 'move-in',
-    eyebrow: 'Moving in?',
-    title: 'Be online from move-in day.',
-    body: 'Add your move-in date to your order. An advisor books the first install slot after you get the keys, so the internet is working before the boxes are unpacked.',
-    action: { label: 'Book my install date', href: '#plans' },
-    image: {
-      caption: 'Family at home, online from move-in day',
-      src: finalArtwork.familySofa.src,
-      alt: '',
-    },
-  },
-];
-
-const steps = [
-  {
-    id: 'choose',
-    marker: '1',
-    meta: 'Online · 5 minutes',
-    title: 'Choose your plan',
-    body: 'Pick your province and plan, and send your name, email, phone and address. No payment, no card.',
-  },
-  {
-    id: 'call',
-    marker: '2',
-    meta: 'Within 24 hours',
-    title: 'An advisor calls you',
-    body: 'We confirm availability at your address, your exact price and offer, and book your install date.',
-  },
-  {
-    id: 'install',
-    marker: '✓',
-    meta: 'About 3 days',
-    title: 'A technician installs it',
-    body: 'Your WiFi router and modem are set up and tested. The provider bills you from then on, and we stay your contact.',
-    done: true,
-  },
-] satisfies readonly CpStepContent[];
-
 const sharedFaq = {
   install: {
     id: 'install',
@@ -288,122 +223,6 @@ export const internetLandingShared: LandingKitShared = {
   key: 'home-internet',
   ...landingChrome,
   mainId: 'internet-main',
-  promo: {
-    text: 'Moving in soon? Book your install date now and be online on move-in day.',
-    link: { label: 'See plans for my province', href: '#plans' },
-  },
-  proof: [
-    { title: 'Nothing paid online', body: 'The provider bills you after installation.' },
-    { title: 'Free pro install', body: 'A technician sets up your modem and WiFi.' },
-    { title: 'Unlimited data', body: 'No caps, no overage, on every plan.' },
-    { title: 'Cancel free before install', body: 'Change your mind before activation at no cost.' },
-  ],
-  included: {
-    id: 'included',
-    eyebrow: 'What you get',
-    title: 'Everything you need to get online, with no surprise fees.',
-    items: [
-      {
-        id: 'install',
-        icon: 'feature-hi-install',
-        title: 'Professional installation, $0',
-        body: 'A technician comes to your home, connects the line and sets up your WiFi. Nothing to pay on install day.',
-      },
-      {
-        id: 'router',
-        icon: 'feature-hi-wifi',
-        title: 'WiFi router and modem included',
-        body: 'Equipment comes with the plan. There is no monthly rental fee and nothing to buy.',
-      },
-      {
-        id: 'unlimited',
-        icon: 'feature-hi-unlimited',
-        title: 'Unlimited data, every plan',
-        body: 'Stream, game, study and work from home without watching a meter or paying overage.',
-      },
-      {
-        id: 'moving',
-        icon: 'feature-hi-moving',
-        title: 'We stay your contact',
-        body: 'Moving again? Tell your advisor and they check your new address.',
-      },
-    ],
-  },
-  showcase,
-  showcaseLabel: 'Why home internet with us',
-  table: {
-    id: 'speed',
-    eyebrow: 'Which speed?',
-    title: 'What each speed feels like at home.',
-    lead: 'Real examples instead of tech terms. Times are based on each plan’s top speed; WiFi inside your home can be a little slower.',
-    caption: 'How many people and devices each internet speed supports',
-    rowHeaderLabel: 'Everyday use',
-    columns: ['500 Mbps', '1 Gbps', '2 Gbps'],
-    recommended: 1,
-    recommendedLabel: 'Most popular',
-    rows: [
-      { label: '4K streams at the same time', values: ['3', '6', '8+'] },
-      { label: 'HD video calls at the same time', values: ['6', '10+', '15+'] },
-      { label: 'Download a 50 GB game', values: ['≈ 14 min', '≈ 7 min', '≈ 3 min'] },
-      { label: 'Devices online comfortably', values: ['15', '30', '40+'] },
-      { label: 'Best for', values: ['1–3 people', '3–5 people', 'Busy homes, creators'] },
-    ],
-    note: 'Download times are theoretical at full plan speed (50 GB = 400 gigabits). Device and stream counts are guidance, not guarantees. Available speeds vary by province and address.',
-    action: { label: 'See plans and prices', href: '#plans' },
-  },
-  how: {
-    id: 'how-it-works',
-    eyebrow: 'How it works',
-    title: 'Online in three steps, usually within days.',
-    lead: 'You choose online. A real person confirms everything. A technician installs it.',
-    label: 'How ordering works',
-    steps,
-    aside: {
-      title: 'Moving in on a set date?',
-      body: 'Add your move-in date to the order and we book the first install slot after you get the keys, so you are online from day one.',
-      action: { label: 'Book my install date', href: '#plans' },
-    },
-  },
-  spotlight: {
-    id: 'tv',
-    eyebrow: 'Add TV',
-    title: 'Add TV to any plan, on the same bill.',
-    body: 'An Internet + TV Bundle adds 120+ live channels and a PVR box to record and pause live TV. In British Columbia and Alberta you can also pick Internet + StreamSaver TV: 70+ channels on the app plus Netflix, Disney+ and Apple TV. Your advisor explains the packages in plain words when they call.',
-    facts: [
-      { label: 'TV Bundle', value: '120+ channels + 1 PVR box' },
-      { label: 'StreamSaver (BC, AB)', value: '70+ app channels + Netflix, Disney+, Apple TV' },
-      { label: 'Bundle prices', value: 'From $90/mo in Saskatchewan' },
-    ],
-    action: { label: 'See TV bundles', href: '#plans' },
-  },
-  who: {
-    id: 'who',
-    eyebrow: 'Made for your move',
-    title: 'Built for newcomers, renters and anyone moving.',
-    items: [
-      {
-        id: 'newcomer',
-        icon: 'why-pa-forms',
-        title: 'New to Canada',
-        body: 'No Canadian credit history? Many newcomers sign up with a passport and permit. If a deposit or a different plan is needed, your advisor tells you before anything is booked.',
-      },
-      {
-        id: 'renter',
-        icon: 'who-bz-home',
-        title: 'Renting an apartment, condo or suite',
-        body: 'Most buildings are pre-wired. We check your building on the call so the install is quick, and we tell you if the technician needs building access.',
-      },
-      {
-        id: 'mover',
-        icon: 'feature-hi-moving',
-        title: 'Moving within Canada',
-        body: 'Tell us your move-in date and new address. We check availability and book the first install slot after you get the keys.',
-      },
-    ],
-  },
-  about: landingAbout(
-    'Our advisor confirms the provider, your price and your install date before anything is booked.',
-  ),
   faqIntro: landingFaqIntro('Home internet questions, answered.'),
   final: {
     icon: 'cta-home-internet',
@@ -468,14 +287,9 @@ export const internetLandingPage: LandingKitPage = {
     bullets: [],
     primary: { label: 'See plans for my province', href: '#plans' },
     secondary: { label: 'How it works', href: '#how-it-works' },
-    priceLabel: 'From',
     price: `$${lowestPrice}`,
-    priceSuffix: '/mo + tax',
     chips: ['Free install', '$0 to order'],
-    art: 'art-home-internet',
-    artLabel: 'Illustration of a home WiFi router with a strong signal',
     badge: { top: 'Plans from', price: `$${lowestPrice}`, suffix: '/mo · CAD' },
-    sticker: 'WiFi router included',
   },
   plans: {
     eyebrow: 'Plans and offers',
@@ -539,14 +353,9 @@ export function internetProvincePage(province: InternetProvince): LandingKitPage
       bullets: offer.heroBullets,
       primary: { label: 'See plans and prices', href: '#plans' },
       secondary: { label: 'How it works', href: '#how-it-works' },
-      priceLabel: 'From',
       price: `$${from}`,
-      priceSuffix: '/mo + tax',
       chips: ['Free install', '$0 to order'],
-      art: 'art-home-internet',
-      artLabel: 'Illustration of a home WiFi router with a strong signal',
       badge: { top: `${name} from`, price: `$${from}`, suffix: '/mo · CAD' },
-      sticker: capitalize(offer.badge),
     },
     plans: {
       eyebrow: `Plans in ${name}`,

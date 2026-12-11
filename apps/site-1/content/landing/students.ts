@@ -197,10 +197,3 @@ export const studentsLanding: LandingPageContent = {
     icon: 'cta-pre-arrival',
   },
 };
-
-/** Plan block heading on the students page; the plan list itself is shared. */
-export const studentsPlanHeading = {
-  title: ['Pick your student plan'],
-  description:
-    'Every plan is an eSIM with nothing paid online, and it works the minute you land. “Student” is selected so you see the monthly plans students are eligible for.',
-};
