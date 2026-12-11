@@ -131,3 +131,72 @@
     padding: var(--cp-space-20);
   }
 }
+
+/* Business Internet frame: light hero, quote panel and compact supporting blocks. */
+.cp-business .cp-cat-page-top,
+.cp-business .cp-cat-page-intro,
+.cp-business .cp-business-quote,
+.cp-business .cp-cat-page-cta {
+  width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
+}
+
+.cp-business .cp-cat-banner {
+  background: linear-gradient(var(--cp-figma-hero-surface), var(--cp-color-white));
+  color: var(--cp-color-ink);
+  padding: var(--cp-space-40) var(--cp-space-32);
+  border-radius: var(--cp-figma-radius-36);
+}
+
+.cp-business .cp-cat-banner-title {
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.cp-business .cp-cat-banner-eyebrow {
+  align-self: start;
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+  border-radius: var(--cp-radius-999);
+  font-weight: 500;
+}
+
+.cp-business .cp-cat-banner-description {
+  color: var(--cp-color-muted);
+}
+
+.cp-business .cp-cat-banner-media {
+  min-width: 0;
+  background: linear-gradient(130deg, var(--cp-figma-hero-art-start), var(--cp-figma-hero-art-end));
+  border-radius: var(--cp-figma-radius-36);
+}
+
+.cp-business .cp-cat-banner-media .cp-asset {
+  height: auto;
+  max-width: 100%;
+}
+
+.cp-business :is(.cp-cat-banner-actions, .cp-business-quote-form) .cp-button {
+  min-height: var(--cp-figma-control);
+  background: var(--cp-color-blue);
+  color: var(--cp-color-white);
+}
+
+.cp-business .cp-business-input {
+  min-height: var(--cp-figma-control);
+  border-radius: var(--cp-figma-radius-input);
+}
+
+.cp-business .cp-business-quote-form {
+  border-radius: var(--cp-radius-28);
+}
+
+.cp-business .cp-business-quote-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cp-cat-form-min)), 1fr));
+}
+
+@variant cp-hd-sm {
+  .cp-business .cp-cat-banner {
+    padding: var(--cp-space-24);
+  }
+}

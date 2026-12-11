@@ -60,7 +60,7 @@ export function CategoryTemplate({
           price={category.banner.price}
           pricePrefix={category.banner.pricePrefix}
           priceSuffix={category.banner.priceSuffix}
-          media={<span className="cp-rd-banner-photo">{category.banner.photo}</span>}
+          media={categoryAsset(category.art)}
         />
         {page.quick ? (
           <section className="cp-cat-quick" aria-labelledby="category-quick-title">
@@ -72,6 +72,7 @@ export function CategoryTemplate({
           </section>
         ) : null}
       </div>
+      {plans}
       <div className="cp-container cp-cat-page-intro">
         <CpFeatureRow
           art={categoryAsset(category.art)}
@@ -81,7 +82,6 @@ export function CategoryTemplate({
         />
         <CategorySupport category={category} headingLevel="h2" />
       </div>
-      {plans}
       {afterPlans}
       <RedesignFaqSection
         intro={page.faq}
