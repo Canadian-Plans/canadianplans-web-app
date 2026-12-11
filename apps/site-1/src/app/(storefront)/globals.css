@@ -8,3 +8,59 @@
 .cp-legacy-controls {
   --input: var(--cp-color-control-border);
 }
+
+/* Public support and transactional templates follow the storefront type and surfaces. */
+.cp-design:is(
+    .cp-about,
+    .cp-contact,
+    .cp-faq-page,
+    .cp-legal,
+    .cp-system,
+    .cp-tracking,
+    .cp-storefront,
+    .cp-internet-order
+  )
+  main
+  h1 {
+  color: var(--cp-color-ink);
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+  text-wrap: balance;
+}
+
+.cp-design:is(.cp-about, .cp-contact, .cp-faq-page, .cp-legal, .cp-system) main h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-design
+  :is(
+    .cp-contact-hero,
+    .cp-faq-page-hero,
+    .cp-system-accessibility-hero,
+    .cp-tracking-lookup-hero
+  ) {
+  background: var(--cp-color-grey);
+}
+
+.cp-design:is(.cp-contact, .cp-tracking, .cp-storefront, .cp-internet-order)
+  main
+  :is([data-slot='input'], [data-slot='textarea'], [data-slot='native-select']) {
+  min-height: var(--cp-figma-control);
+  border-radius: var(--cp-figma-radius-input);
+}
+
+.cp-design:is(.cp-contact, .cp-tracking, .cp-storefront, .cp-internet-order)
+  main
+  :is([data-slot='button'], .cp-button) {
+  min-height: var(--cp-figma-control);
+}
+
+.cp-design:is(.cp-system, .cp-tracking, .cp-storefront) main [data-slot='card'] {
+  border-radius: var(--cp-radius-28);
+  border-color: var(--cp-hd-card-line);
+}
