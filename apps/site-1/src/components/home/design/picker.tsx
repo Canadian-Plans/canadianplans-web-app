@@ -16,10 +16,10 @@ export function HomePicker() {
           {p.cards.map((card) => (
             <li key={card.key}>
               <a className="cp-hd-catcard" href={categoryHrefs[card.key]} data-category={card.key}>
+                <strong className="cp-hd-h">{card.title}</strong>
                 <span className="cp-hd-catcard-art">
                   <HomeArt name={card.icon} />
                 </span>
-                <strong className="cp-hd-h">{card.title}</strong>
                 <span className="cp-hd-catcard-price">{card.price}</span>
                 <span className="cp-hd-catcard-go">{p.more}</span>
               </a>

@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { usePlanFinder } from '@/components/shared/plan-finder-provider';
+import { FinderLink } from '@/components/shared/finder-link';
 import { homeRedesign } from '@content/home-redesign';
 
 type Audience = keyof typeof homeRedesign.hero.audiences;
@@ -12,7 +13,7 @@ type Audience = keyof typeof homeRedesign.hero.audiences;
  */
 const slides = ['newcomer', 'resident'] as const satisfies readonly Audience[];
 
-/** Final homepage hero: audience tabs, plan finder, photo card and a two-slide carousel. */
+/** Home headline and finder, with the existing audience controls and offers. */
 export function HomeHero() {
   const h = homeRedesign.hero;
   const [index, setIndex] = useState(0);
@@ -26,6 +27,19 @@ export function HomeHero() {
     <section className="cp-hd-section cp-hd-hero" aria-labelledby="home-title">
       <div className="cp-hd-hero-card" data-audience={audience}>
         <div className="cp-hd-hero-copy">
+          <p className="cp-hd-hero-dealer">{a.eyebrow}</p>
+          <h1 id="home-title" className="cp-hd-h cp-hd-hero-title">
+            {a.title}
+          </h1>
+          <p className="cp-hd-hero-lead">{a.description}</p>
+          <div className="cp-hd-home-actions">
+            <FinderLink className="cp-hd-pill-btn cp-hd-pill-brand" href={h.primary.href}>
+              {h.primary.label}
+            </FinderLink>
+            <a className="cp-hd-pill-btn cp-hd-pill-outline" href={h.secondary.href}>
+              {h.secondary.label}
+            </a>
+          </div>
           <div className="cp-hd-tabs" role="group" aria-label={h.toggleLabel}>
             {slides.map((key, i) => (
               <button
@@ -39,11 +53,6 @@ export function HomeHero() {
               </button>
             ))}
           </div>
-          <p className="cp-hd-hero-dealer">{a.eyebrow}</p>
-          <h1 id="home-title" className="cp-hd-h cp-hd-hero-title">
-            {a.title}
-          </h1>
-          <p className="cp-hd-hero-lead">{a.description}</p>
           <div className="cp-hd-hero-price">
             <strong>{a.price}</strong>
             {a.chips.map((chip) => (
@@ -84,27 +93,6 @@ export function HomeHero() {
                 {item}
               </span>
             ))}
-          </div>
-        </div>
-        <div className="cp-hd-hero-visual" aria-hidden="true">
-          <div className="cp-hd-photo cp-hd-hero-photo">{a.photo}</div>
-          <div className="cp-hd-hero-badge">
-            <span>{a.badgeTop}</span>
-            <strong className="cp-hd-num">{a.badgePrice}</strong>
-            <span>{h.badgeSuffix}</span>
-          </div>
-          <span className="cp-hd-hero-sticker">{h.sticker}</span>
-          <div className="cp-hd-plan">
-            <div className="cp-hd-plan-head">
-              <span>{h.plan.label}</span>
-              <span className="cp-hd-plan-status">{h.plan.status}</span>
-            </div>
-            <strong className="cp-hd-h">{h.plan.title}</strong>
-            <span>{h.plan.renewal}</span>
-            <span className="cp-hd-usage">
-              <span />
-            </span>
-            <span className="cp-hd-plan-usage">{h.plan.usage}</span>
           </div>
         </div>
       </div>

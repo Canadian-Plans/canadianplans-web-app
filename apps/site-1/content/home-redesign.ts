@@ -302,6 +302,8 @@ export const categoryHrefs: Readonly<Record<CategoryKey, string>> = {
 
 export const homeRedesign = {
   hero: {
+    primary: { label: 'Find my plan', href: '/pre-arrival-sim#plans' },
+    secondary: { label: 'Talk to an advisor', href: '/contact' },
     toggleLabel: 'Who is this for',
     audiences: {
       newcomer: {
