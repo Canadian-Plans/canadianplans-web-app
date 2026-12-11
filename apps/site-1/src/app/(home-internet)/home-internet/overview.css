@@ -841,3 +841,101 @@
     width: 100%;
   }
 }
+
+/* Province pages: the overview sections plus the province's plans and related links. */
+.cp-hi-crumb {
+  padding-block: var(--cp-space-24) 0;
+}
+
+.cp-hi-province .cp-lp-plans {
+  padding-block: var(--cp-space-96);
+  background: var(--cp-color-grey);
+}
+
+.cp-hi-province .cp-lp-plans .cp-lp-head {
+  align-items: center;
+  text-align: center;
+}
+
+.cp-hi-province .cp-lp-plans .cp-lp-head .cp-lp-lead {
+  max-width: var(--cp-final-home-intro-width);
+}
+
+.cp-hi-province .cp-lp-card {
+  border-color: var(--cp-figma-tint-blue-line);
+  background: var(--cp-color-white);
+}
+
+.cp-hi-province .cp-lp-card[data-featured='true'] {
+  border-color: var(--cp-color-blue);
+}
+
+.cp-hi-province :is(.cp-lp-card-name, .cp-lp-num) {
+  font-weight: 500;
+}
+
+.cp-hi-province .cp-lp-promo,
+.cp-hi-province .cp-lp-includes,
+.cp-hi-province .cp-lp-aside-card {
+  border-radius: var(--cp-radius-24);
+}
+
+.cp-hi-province .cp-lp-promo {
+  border-color: var(--cp-figma-tint-amber-line);
+  background: var(--cp-figma-tint-amber);
+}
+
+.cp-hi-province .cp-lp-includes {
+  background: var(--cp-color-white);
+}
+
+.cp-hi-province .cp-lp-aside-card {
+  border: var(--cp-border-thin) solid var(--cp-color-line);
+  background: var(--cp-color-white);
+}
+
+.cp-hi-province .cp-hi-speed,
+.cp-hi-province .cp-hi-installation,
+.cp-hi-province .cp-hi-related {
+  background: var(--cp-color-white);
+}
+
+.cp-hi-related {
+  padding-block: var(--cp-space-64);
+  border-top: var(--cp-border-thin) solid var(--cp-color-line);
+}
+
+.cp-hi-related-groups {
+  display: grid;
+  gap: var(--cp-space-32);
+}
+
+.cp-hi-related-groups h2 {
+  margin-bottom: var(--cp-space-12);
+  font-size: var(--text-cp-figma-title-medium);
+  line-height: var(--text-cp-figma-title-medium--line-height);
+  font-weight: 500;
+}
+
+.cp-hi-related-groups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-8);
+}
+
+.cp-hi-related-groups a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cp-space-44);
+  padding-inline: var(--cp-space-16);
+  border: var(--cp-border-thin) solid var(--cp-figma-tint-blue-line);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-figma-tint-blue);
+  color: var(--cp-color-blue);
+  font-size: var(--text-cp-figma-label-large);
+  font-weight: 500;
+}
+
+.cp-hi-related-groups a:hover {
+  text-decoration: underline;
+}

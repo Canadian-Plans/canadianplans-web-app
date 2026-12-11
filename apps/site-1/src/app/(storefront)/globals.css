@@ -472,3 +472,28 @@
 .cp-footer[data-layout='final'] .cp-footer-contact a[href='/contact']::before {
   background-image: url('/design/final/icon-footer-location.svg');
 }
+
+/*
+ * Section eyebrows follow Figma Label Large: blue, Medium, sentence case. Card-level
+ * kickers (plan and audience card labels) keep their own small uppercase style.
+ */
+.cp-design
+  :is(
+    .cp-rd-eyebrow,
+    .cp-section-eyebrow,
+    .cp-contact-eyebrow,
+    .cp-faq-page-eyebrow,
+    .cp-tracking-eyebrow,
+    .cp-system-eyebrow
+  ) {
+  color: var(--cp-color-blue);
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: var(--text-cp-figma-label-large--font-weight);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+  text-transform: none;
+}
+
+.cp-design .cp-rd-eyebrow-mint {
+  color: var(--cp-color-mint-ink);
+}

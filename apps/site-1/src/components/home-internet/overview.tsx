@@ -12,6 +12,7 @@ import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema
 import { siteBaseUrl } from '@/lib/seo';
 import { finalArtwork, finalIcons } from '@content/final-artwork';
 import type { FinalArtworkAsset } from '@content/final-artwork';
+import type { LandingFaq } from '@content/landing-kit';
 import { FinalArt, FinalIcon } from '@/components/shared/final-art';
 
 const hero = finalFrameHeroes[internetLandingPage.path];
@@ -106,7 +107,7 @@ function ProvinceDirectory() {
   );
 }
 
-function SpeedGuide() {
+export function SpeedGuide() {
   const speeds = content.speeds;
   return (
     <section id="speed" className="cp-hi-section cp-hi-speed" aria-labelledby="speed-title">
@@ -164,7 +165,7 @@ function SpeedGuide() {
   );
 }
 
-function Included() {
+export function Included() {
   const included = content.included;
   return (
     <section
@@ -190,8 +191,14 @@ function Included() {
   );
 }
 
-function Installation() {
-  const installation = content.installation;
+/** `primary` replaces "Choose a province" where the page already is one province. */
+export function Installation({
+  primary,
+}: { primary?: { readonly label: string; readonly href: string } } = {}) {
+  const installation = {
+    ...content.installation,
+    primary: primary ?? content.installation.primary,
+  };
   return (
     <section
       id="how-it-works"
@@ -237,8 +244,10 @@ function Installation() {
   );
 }
 
-function MovingDay() {
-  const moveIn = content.moveIn;
+export function MovingDay({
+  action,
+}: { action?: { readonly label: string; readonly href: string } } = {}) {
+  const moveIn = { ...content.moveIn, action: action ?? content.moveIn.action };
   return (
     <section
       id="showcase-move-in"
@@ -264,7 +273,7 @@ function MovingDay() {
   );
 }
 
-function MovingChecklist() {
+export function MovingChecklist() {
   const checklist = content.checklist;
   return (
     <section id="who" className="cp-hi-section cp-hi-checklist" aria-labelledby="who-title">
@@ -284,7 +293,7 @@ function MovingChecklist() {
   );
 }
 
-function InternetAndTv() {
+export function InternetAndTv() {
   const tv = content.tv;
   return (
     <section id="tv" className="cp-hi-section" aria-labelledby="tv-title">
@@ -318,7 +327,15 @@ function InternetAndTv() {
   );
 }
 
-function HomeInternetFaq() {
+export function HomeInternetFaq({
+  items = content.faq.items,
+  defaultOpenId = 'availability',
+  name = 'home-internet-faq',
+}: {
+  items?: readonly LandingFaq[];
+  defaultOpenId?: string;
+  name?: string;
+} = {}) {
   const faq = content.faq;
   return (
     <section id="faq" className="cp-hi-section" aria-labelledby="home-internet-faq-title">
@@ -338,9 +355,9 @@ function HomeInternetFaq() {
           </div>
         </div>
         <CpFaqAccordion
-          items={faq.items}
-          name="home-internet-faq"
-          defaultOpenId="availability"
+          items={items}
+          name={name}
+          defaultOpenId={defaultOpenId}
           symbols={{ expand: '+', collapse: '×' }}
         />
       </div>
@@ -348,8 +365,17 @@ function HomeInternetFaq() {
   );
 }
 
-function FinalCallout() {
-  const final = content.final;
+export function FinalCallout({
+  final = content.final,
+}: {
+  final?: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly subtitle: string;
+    readonly primary: { readonly label: string; readonly href: string };
+    readonly secondary: { readonly label: string; readonly href: string };
+  };
+} = {}) {
   return (
     <section className="cp-hi-final" aria-labelledby="home-internet-final-title">
       <div className="cp-figma-container cp-final-frame-callout">

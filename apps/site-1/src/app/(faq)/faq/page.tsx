@@ -2,14 +2,14 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpBreadcrumb, CpButton, CpCtaBand } from '@canadian-plans/ui/canadian-plans';
+import { CpBreadcrumb, CpButton } from '@canadian-plans/ui/canadian-plans';
+import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
 import { faqAssets, faqCopy, faqGroups } from '@content/faq';
 import { homeRedesign } from '@content/home-redesign';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { buildFaqPageSchema, serializeFaqPageSchema } from '@/lib/faq-content';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { categoryAsset } from '@/components/category-redesign/support';
 import {
   FaqEmptyState,
   FaqFilteredGroup,
@@ -78,7 +78,7 @@ export default function FaqPage() {
           <FaqEmptyState />
         </div>
         <div className="cp-container cp-faq-page-cta">
-          <CpCtaBand tone="blue" content={faqCopy.final} icon={categoryAsset('cta-mobile')} />
+          <FinalFrameCallout content={faqCopy.final} />
         </div>
       </main>
       <Footer brand="Canadian Plans" content={siteFooter} assets={faqAssets} brandHref="/" />

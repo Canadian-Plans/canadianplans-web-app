@@ -311,7 +311,7 @@
   --cp-mobile-line-28: 1.75rem;
   --cp-mobile-line-25: 1.5625rem;
   --cp-mobile-line-21: 1.3125rem;
-  --cp-mobile-weight-semibold: 600;
+  --cp-mobile-weight-semibold: 500;
   --cp-tracking-tag: 0.06em;
   --cp-mobile-featured-border: 0.15625rem;
   --cp-mobile-switch-inset: 0.1875rem;
@@ -352,7 +352,7 @@
   --cp-internet-length-600px: 37.5rem;
   --cp-internet-length-480px: 30rem;
   --cp-internet-length-12px: 0.75rem;
-  --cp-internet-weight-semibold: 600;
+  --cp-internet-weight-semibold: 500;
   --cp-internet-input-line: #bfc4d4;
   --cp-internet-error-line: #db2626;
   --cp-internet-error-ink: #b21a1f;
@@ -368,7 +368,7 @@
   --cp-arrival-line-46: 2.875rem;
   --cp-arrival-line-21: 1.3125rem;
   --cp-arrival-leading-table: 1.3;
-  --cp-arrival-weight-semibold: 600;
+  --cp-arrival-weight-semibold: 500;
   --cp-arrival-mobile-table-line: #e3e5f0;
   --cp-arrival-mobile-table-highlight: #e8edff;
   --cp-leading-card: 1.15;
@@ -577,9 +577,10 @@
 
   --cp-weight-regular: 400;
   --cp-weight-medium: 500;
-  --cp-weight-semibold: 600;
-  --cp-weight-bold: 700;
-  --cp-weight-extra-bold: 800;
+  /* Figma type uses Regular and Medium only; heavier weights resolve to Medium. */
+  --cp-weight-semibold: 500;
+  --cp-weight-bold: 500;
+  --cp-weight-extra-bold: 500;
   --cp-leading-display: 0.95;
   --cp-leading-title: 1;
   --cp-leading-heading: 1.1;
@@ -830,10 +831,10 @@
   --cp-hd-tint-navy: #eceff7;
   --cp-hd-tint-navy-line: #d3d9ea;
   /* Type: heading and number styles */
-  --cp-hd-heading-weight: 800;
+  --cp-hd-heading-weight: 500;
   --cp-hd-heading-tracking: -0.03em;
   --cp-hd-heading-leading: 1.04;
-  --cp-hd-num-weight: 900;
+  --cp-hd-num-weight: 500;
   --cp-hd-num-tracking: -0.05em;
   --cp-hd-num-leading: 0.88;
   --cp-hd-eyebrow-tracking: 0.08em;
@@ -855,9 +856,9 @@
   --cp-hd-leading-overlay: 1.1;
   --cp-hd-weight-light: 300;
   --cp-hd-weight-regular: 400;
-  --cp-hd-weight-semibold: 600;
-  --cp-hd-weight-bold: 700;
-  --cp-hd-weight-heavy: 800;
+  --cp-hd-weight-semibold: 500;
+  --cp-hd-weight-bold: 500;
+  --cp-hd-weight-heavy: 500;
   /* Type scale (roles) */
   --cp-hd-display: 3.625rem;
   --cp-hd-price-large: 3.5rem;
@@ -1263,11 +1264,11 @@
   --text-cp-hero-fluid: var(--cp-text-hero-fluid);
   --text-cp-hero-fluid--line-height: 0.95;
   --text-cp-hero-fluid--letter-spacing: -0.03em;
-  --text-cp-hero-fluid--font-weight: 700;
+  --text-cp-hero-fluid--font-weight: 500;
   --text-cp-label-s: var(--cp-text-13);
   --text-cp-label-s--line-height: 1.25;
   --text-cp-label-s--letter-spacing: 0em;
-  --text-cp-label-s--font-weight: 700;
+  --text-cp-label-s--font-weight: 500;
   --text-cp-caption: var(--cp-text-13);
   --text-cp-caption--line-height: 1.4;
   --text-cp-caption--letter-spacing: 0em;
@@ -1275,11 +1276,11 @@
   --text-cp-logo: var(--cp-text-22);
   --text-cp-logo--line-height: 1;
   --text-cp-logo--letter-spacing: -0.02em;
-  --text-cp-logo--font-weight: 800;
+  --text-cp-logo--font-weight: 500;
   --text-cp-label-l: var(--cp-text-16);
   --text-cp-label-l--line-height: 1.25;
   --text-cp-label-l--letter-spacing: 0em;
-  --text-cp-label-l--font-weight: 700;
+  --text-cp-label-l--font-weight: 500;
   --text-cp-body-s: var(--cp-text-14);
   --text-cp-body-s--line-height: 1.45;
   --text-cp-body-s--letter-spacing: 0em;
@@ -1287,19 +1288,19 @@
   --text-cp-label-m: var(--cp-text-14);
   --text-cp-label-m--line-height: 1.25;
   --text-cp-label-m--letter-spacing: 0em;
-  --text-cp-label-m--font-weight: 700;
+  --text-cp-label-m--font-weight: 500;
   --text-cp-eyebrow: var(--cp-text-13);
   --text-cp-eyebrow--line-height: 1.25;
   --text-cp-eyebrow--letter-spacing: 0.08em;
-  --text-cp-eyebrow--font-weight: 700;
+  --text-cp-eyebrow--font-weight: 500;
   --text-cp-display-xl: var(--cp-text-96);
   --text-cp-display-xl--line-height: 0.95;
   --text-cp-display-xl--letter-spacing: -0.03em;
-  --text-cp-display-xl--font-weight: 700;
+  --text-cp-display-xl--font-weight: 500;
   --text-cp-h1: var(--cp-text-56);
   --text-cp-h1--line-height: 1;
   --text-cp-h1--letter-spacing: -0.03em;
-  --text-cp-h1--font-weight: 700;
+  --text-cp-h1--font-weight: 500;
   --text-cp-body-xl: var(--cp-text-20);
   --text-cp-body-xl--line-height: 1.45;
   --text-cp-body-xl--letter-spacing: 0em;
@@ -1307,31 +1308,31 @@
   --text-cp-button-l: var(--cp-text-18);
   --text-cp-button-l--line-height: 1.2;
   --text-cp-button-l--letter-spacing: 0em;
-  --text-cp-button-l--font-weight: 700;
+  --text-cp-button-l--font-weight: 500;
   --text-cp-tag: var(--cp-text-12);
   --text-cp-tag--line-height: 1.25;
   --text-cp-tag--letter-spacing: 0.06em;
-  --text-cp-tag--font-weight: 700;
+  --text-cp-tag--font-weight: 500;
   --text-cp-h4: var(--cp-text-24);
   --text-cp-h4--line-height: 1.15;
   --text-cp-h4--letter-spacing: -0.02em;
-  --text-cp-h4--font-weight: 700;
+  --text-cp-h4--font-weight: 500;
   --text-cp-price-xl: var(--cp-text-64);
   --text-cp-price-xl--line-height: 0.95;
   --text-cp-price-xl--letter-spacing: -0.04em;
-  --text-cp-price-xl--font-weight: 700;
+  --text-cp-price-xl--font-weight: 500;
   --text-cp-display-l: var(--cp-text-80);
   --text-cp-display-l--line-height: 0.95;
   --text-cp-display-l--letter-spacing: -0.03em;
-  --text-cp-display-l--font-weight: 700;
+  --text-cp-display-l--font-weight: 500;
   --text-cp-display-m: var(--cp-text-72);
   --text-cp-display-m--line-height: 1;
   --text-cp-display-m--letter-spacing: -0.04em;
-  --text-cp-display-m--font-weight: 700;
+  --text-cp-display-m--font-weight: 500;
   --text-cp-h5: var(--cp-text-20);
   --text-cp-h5--line-height: 1.25;
   --text-cp-h5--letter-spacing: -0.01em;
-  --text-cp-h5--font-weight: 700;
+  --text-cp-h5--font-weight: 500;
   --text-cp-body-m: var(--cp-text-16);
   --text-cp-body-m--line-height: 1.5;
   --text-cp-body-m--letter-spacing: 0em;
@@ -1339,11 +1340,11 @@
   --text-cp-h3: var(--cp-text-30);
   --text-cp-h3--line-height: 1.1;
   --text-cp-h3--letter-spacing: -0.02em;
-  --text-cp-h3--font-weight: 700;
+  --text-cp-h3--font-weight: 500;
   --text-cp-h2: var(--cp-text-36);
   --text-cp-h2--line-height: 1.1;
   --text-cp-h2--letter-spacing: -0.02em;
-  --text-cp-h2--font-weight: 700;
+  --text-cp-h2--font-weight: 500;
   --text-cp-body-l: var(--cp-text-17);
   --text-cp-body-l--line-height: 1.5;
   --text-cp-body-l--letter-spacing: 0em;
@@ -1355,10 +1356,13 @@
   --text-cp-display-mobile: var(--cp-text-48);
   --text-cp-display-mobile--line-height: 0.95;
   --text-cp-display-mobile--letter-spacing: -0.03em;
-  --text-cp-display-mobile--font-weight: 700;
+  --text-cp-display-mobile--font-weight: 500;
 }
 
 :where(.cp-design) {
+  /* Tailwind bold utilities follow the Figma type scale (Regular and Medium only). */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
   --background: var(--cp-color-white);
   --foreground: var(--cp-color-ink);
   --card: var(--cp-color-white);
