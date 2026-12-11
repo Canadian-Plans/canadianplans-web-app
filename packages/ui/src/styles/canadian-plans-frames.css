@@ -84,7 +84,7 @@
 
 /* Business Internet. */
 :root {
-  --cp-business-audience-tint: #e8eeff;
+  --cp-business-audience-tint: #eef2ff; /* Tint/Blue */
   --cp-business-audience-media-height: 13.75rem;
   --cp-business-audience-card-height: 25rem;
   --cp-business-feature-card-height: 16.25rem;

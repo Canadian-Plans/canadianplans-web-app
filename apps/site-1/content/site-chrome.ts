@@ -22,23 +22,21 @@ export const siteChrome: ChromeContent = {
   ],
 };
 
-/** Header with a page-specific promo strip. */
-export const siteChromeWithPromo = (
-  promo: string,
-  link: { readonly label: string; readonly href: string },
-): ChromeContent => ({
-  ...siteChrome,
-  promo,
-  promoLink: link,
-  promoMobileLabel: link.label,
-});
-
-/** Footer for storefront routes outside the Final Degsin frames. */
+/**
+ * The Final Degsin site footer, used on every page. Routes outside the Final Degsin
+ * frames keep the support links Figma's footer leaves out (track, search, about and
+ * cookie settings), so those pages stay reachable.
+ */
 export const siteFooter: FooterContent = {
   ...footerContent,
+  layout: 'final',
   description:
-    'Canadian SIM cards, phone plans and home internet for newcomers. Authorized Rogers, Fido and Chatr reseller for eSIM plans you order before you arrive, and authorized sales agent for home internet and mobile. Nothing is paid online.',
-  contactLines: ['+1 778-682-3771', 'info@canadianplans.com', '9981 Whalley Blvd, Surrey, BC'],
+    'SIM cards, phone plans and home internet for newcomers to Canada. Get connected before you arrive, with no online payment.',
+  contactLinks: [
+    { label: '+1 778-682-3771', href: 'tel:+17786823771' },
+    { label: 'info@canadianplans.com', href: 'mailto:info@canadianplans.com' },
+    { label: '9981 Whalley Blvd, Surrey, BC', href: '/contact' },
+  ],
   social: [],
   groups: [
     {
@@ -74,16 +72,6 @@ export const siteFooter: FooterContent = {
       ],
     },
   ],
-  newsletter: {
-    title: 'Get plan deals by email',
-    body: 'Occasional offers, no spam. Unsubscribe anytime.',
-    label: 'Your email',
-    placeholder: 'you@email.com',
-    action: 'Sign up',
-    invalid: 'Enter a valid email address.',
-    preview: 'Thanks! Email sign-ups open soon. Nothing was sent or saved.',
-    failed: "We couldn't complete that request. Please try again.",
-  },
   copyright:
     '© 2026 Canadian Plans. Rogers, Fido and Chatr are trademarks of their respective owners.',
   legalLabel: 'Legal links',
@@ -96,22 +84,13 @@ export const siteFooter: FooterContent = {
   ],
 };
 
-/** Footer shown on the Final Degsin frames. Privacy includes the cookie settings control. */
+/** Footer links exactly as on the Final Degsin frames. Privacy includes the cookie settings control. */
 export const finalSiteFooter: FooterContent = {
   ...siteFooter,
-  layout: 'final',
-  description:
-    'SIM cards, phone plans and home internet for newcomers to Canada. Get connected before you arrive, with no online payment.',
-  contactLinks: [
-    { label: '+1 778-682-3771', href: 'tel:+17786823771' },
-    { label: 'info@canadianplans.com', href: 'mailto:info@canadianplans.com' },
-    { label: '9981 Whalley Blvd, Surrey, BC', href: '/contact' },
-  ],
   groups: siteFooter.groups.map((group) => ({
     ...group,
     links: group.links.filter(({ href }) => !['/track', '/search', '/about'].includes(href)),
   })),
-  newsletter: undefined,
   legal: siteFooter.legal.filter(({ href }) => href !== '#cookie-settings'),
 };
 

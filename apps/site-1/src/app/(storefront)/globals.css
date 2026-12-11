@@ -437,3 +437,38 @@
 .cp-final-icon {
   display: block;
 }
+
+/* An image slot that now holds final artwork: no dashed placeholder chrome. */
+.cp-image-slot[data-art] {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--cp-color-line);
+  background: var(--cp-figma-tint-blue);
+}
+
+/* Footer contact icons (Figma 251:944, 251:951, 251:959), 16px slots, 8px gap. */
+.cp-footer[data-layout='final'] .cp-footer-contact a {
+  position: relative;
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a::before {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0;
+  width: 1rem;
+  height: 1rem;
+  background: no-repeat center / auto;
+  content: '';
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href^='tel:']::before {
+  background-image: url('/design/final/icon-footer-phone.svg');
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href^='mailto:']::before {
+  background-image: url('/design/final/icon-footer-email.svg');
+}
+
+.cp-footer[data-layout='final'] .cp-footer-contact a[href='/contact']::before {
+  background-image: url('/design/final/icon-footer-location.svg');
+}

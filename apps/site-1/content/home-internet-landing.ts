@@ -1,3 +1,4 @@
+import { finalArtwork } from './final-artwork';
 import type { CpStepContent } from '@canadian-plans/ui/canadian-plans';
 import { provinceSlug } from '@canadian-plans/contracts';
 import {
@@ -171,7 +172,11 @@ const showcase: readonly LandingShowcaseRow[] = [
     title: 'A technician sets it up. You do not touch a cable.',
     body: 'Installation is included on every plan, with nothing to pay on install day. The technician connects the line, places the WiFi router where it covers your home best, and tests it before leaving.',
     action: { label: 'See plans for my province', href: '#plans' },
-    image: { caption: 'PHOTO · technician installing a WiFi router in a living room' },
+    image: {
+      caption: 'Technician installing a WiFi router',
+      src: finalArtwork.lineFreeWifiRouter.src,
+      alt: '',
+    },
   },
   {
     id: 'equipment',
@@ -179,7 +184,7 @@ const showcase: readonly LandingShowcaseRow[] = [
     title: 'WiFi router and modem included, no rental fee.',
     body: 'The equipment comes with the plan. There is no monthly rental charge and nothing to buy, so the price you see is the price you pay, plus tax.',
     action: { label: 'What every plan includes', href: '#included' },
-    image: { caption: 'PHOTO · WiFi router on a shelf in a bright apartment' },
+    image: { caption: 'WiFi router and modem', src: finalArtwork.homeInternet.src, alt: '' },
     reverse: true,
   },
   {
@@ -188,7 +193,11 @@ const showcase: readonly LandingShowcaseRow[] = [
     title: 'Be online from move-in day.',
     body: 'Add your move-in date to your order. An advisor books the first install slot after you get the keys, so the internet is working before the boxes are unpacked.',
     action: { label: 'Book my install date', href: '#plans' },
-    image: { caption: 'PHOTO · family unpacking boxes, laptop open on the kitchen counter' },
+    image: {
+      caption: 'Family at home, online from move-in day',
+      src: finalArtwork.familySofa.src,
+      alt: '',
+    },
   },
 ];
 

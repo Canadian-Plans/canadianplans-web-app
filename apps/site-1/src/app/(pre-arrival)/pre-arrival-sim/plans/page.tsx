@@ -21,7 +21,7 @@ export default function PreArrivalPlansPage() {
       <a href="#arrival-plans-main" className="cp-lp-skip">
         {shared.skip}
       </a>
-      <SiteHeader content={siteChrome} planHref="#plans" promo={false} />
+      <SiteHeader content={siteChrome} planHref="#plans" />
       <main id="arrival-plans-main" tabIndex={-1} className="cp-catalog">
         <PlanSelection />
         <section className="cp-catalog-faq" aria-labelledby="catalog-faq">

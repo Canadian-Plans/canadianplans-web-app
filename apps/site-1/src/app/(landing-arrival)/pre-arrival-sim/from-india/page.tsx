@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { arrivalChrome } from '@content/pre-arrival';
-import { siteChromeWithPromo, finalSiteFooter } from '@content/site-chrome';
+import { finalSiteFooter, siteChrome } from '@content/site-chrome';
 import { fromIndiaLanding } from '@content/landing/from-india';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
@@ -27,13 +26,7 @@ export default function FromIndiaPage() {
       <a className="cp-arrival-skip" href={`#${page.mainId}`}>
         {page.skip}
       </a>
-      <SiteHeader
-        planHref="#plans"
-        content={siteChromeWithPromo(arrivalChrome.promo, {
-          label: 'See home internet →',
-          href: '/home-internet',
-        })}
-      />
+      <SiteHeader planHref="#plans" content={siteChrome} />
       <FromIndiaFinal />
       <Footer
         brand={siteFooterBrand}

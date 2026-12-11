@@ -3,7 +3,7 @@ import { componentAssets } from '@content/components';
 import { internetCopy, type InternetProvince } from '@content/home-internet';
 import { internetLandingPlans as copy } from '@content/landing/internet';
 import type { LandingPageContent } from '@content/landing/types';
-import { siteChromeWithPromo, siteFooter } from '@content/site-chrome';
+import { siteFooter, siteChrome } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
 import { InternetPlanCards } from '@/components/home-internet/interactive';
@@ -21,11 +21,9 @@ export interface InternetLandingPlans {
  */
 export function InternetLanding({
   page,
-  region,
   plans,
 }: {
   page: LandingPageContent;
-  region: string;
   plans?: InternetLandingPlans;
 }) {
   return (
@@ -33,17 +31,7 @@ export function InternetLanding({
       <a href={`#${page.mainId}`} className="cp-internet-skip">
         {page.skip}
       </a>
-      <SiteHeader
-        planHref="#plans"
-        content={siteChromeWithPromo(
-          plans
-            ? `Moving in ${region}? Book your install before you get the keys.`
-            : `Home internet in ${region} is coming soon.`,
-          plans
-            ? { label: 'See plans →', href: '#plans' }
-            : { label: copy.ontario.action, href: copy.ontario.href },
-        )}
-      />
+      <SiteHeader planHref="#plans" content={siteChrome} />
       <LandingPage
         content={page}
         slots={{

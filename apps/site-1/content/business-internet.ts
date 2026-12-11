@@ -63,19 +63,19 @@ export const businessAudiences = {
     {
       label: 'Shops & restaurants',
       title: 'Payments and guest WiFi',
-      imageLabel: 'Photo or 3D image: payments and online orders',
+      art: 'business' as const,
       body: 'Tell us about your payment terminals, online orders and guest WiFi so we can discuss suitable options.',
     },
     {
       label: 'Offices & clinics',
       title: 'Calls and shared tools',
-      imageLabel: 'Photo or 3D image: team calls and shared tools',
+      art: 'phoneTalk' as const,
       body: 'Compare options for video calls, cloud tools and shared systems across your workplace.',
     },
     {
       label: 'Home-based business',
       title: 'Service at your home address',
-      imageLabel: 'Photo or 3D image: working from home',
+      art: 'advisorDesk' as const,
       body: 'Share what you need to run your business from home. An advisor can check your address.',
     },
   ],
@@ -92,18 +92,22 @@ export const businessFeatures = {
   description: 'An advisor can confirm which options are available and what they cost.',
   items: [
     {
+      icon: 'chat' as const,
       title: 'Business support',
       body: 'Ask about the provider’s business support channels, hours and response commitments.',
     },
     {
+      icon: 'globe' as const,
       title: 'Static IP options',
       body: 'Tell us if you need a static IP for remote access, cameras or business systems.',
     },
     {
+      icon: 'calendar' as const,
       title: 'Installation scheduling',
       body: 'Share your opening hours and preferred dates. We check available installation appointments.',
     },
     {
+      icon: 'phone' as const,
       title: 'Internet and team phones',
       body: 'Ask about arranging mobile plans alongside internet. Billing depends on the selected services.',
     },

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { siteChrome, siteChromeWithPromo, siteFooter } from '@content/site-chrome';
+import { siteChrome, siteFooter } from '@content/site-chrome';
 import type { LandingKitPage, LandingKitShared } from '@content/landing-kit';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
@@ -21,10 +21,7 @@ export function LandingKitPageShell({
       <a href={`#${shared.mainId}`} className="cp-lp-skip">
         {shared.skip}
       </a>
-      <SiteHeader
-        planHref={page.hero.primary.href}
-        content={siteChromeWithPromo(shared.promo.text, shared.promo.link)}
-      />
+      <SiteHeader planHref={page.hero.primary.href} content={siteChrome} />
       <CategoryLanding shared={shared} page={page} plans={plans} />
       <LandingStickyCta
         title={page.sticky.title}

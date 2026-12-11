@@ -409,7 +409,7 @@ export function PreArrivalLanding() {
       <a className="cp-lp-skip" href={`#${shared.mainId}`}>
         {shared.skip}
       </a>
-      <SiteHeader content={siteChrome} planHref="#plans" promo={false} />
+      <SiteHeader content={siteChrome} planHref="#plans" />
       <main id={shared.mainId} className="cp-lp-main cp-arrival-final-frame" tabIndex={-1}>
         <script
           id={`${shared.key}-schema`}

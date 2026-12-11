@@ -1,11 +1,5 @@
 import type { PlanCardContent, FigmaAsset } from '@canadian-plans/ui/canadian-plans';
-import {
-  chromeContent,
-  footerContent,
-  componentAssets,
-  type ChromeContent,
-  type FooterContent,
-} from './components';
+import { footerContent, componentAssets, type FooterContent } from './components';
 
 const audienceOptions: readonly { readonly id: ArrivalAudience; readonly label: string }[] = [
   { id: 'student', label: 'Student' },
@@ -433,23 +427,6 @@ export const arrivalAssets = {
     nodeId: '364-2211-imgMark',
   },
 } satisfies Record<string, FigmaAsset>;
-export const arrivalChrome: ChromeContent = {
-  ...chromeContent,
-  promo: 'Moving in? Add home internet from $50/mo.',
-  promoLink: { label: 'See home internet', href: '/#internet' },
-  promoMobileLabel: 'See home internet →',
-  navigationLabel: 'Main navigation',
-  mobileNavigationLabel: 'Canadian Plans menu',
-  navigation: [
-    { label: 'Pre-arrival SIM', href: '#plans' },
-    { label: 'Home Internet', href: '/home-internet' },
-    { label: 'Mobile Plans', href: '/plans' },
-    { label: 'Guides', href: '/guides' },
-  ],
-  phone: { ...chromeContent.phone, href: '#contact' },
-  track: { ...chromeContent.track, href: '/track' },
-  help: { ...chromeContent.help, href: '#faq' },
-};
 export const arrivalFooter: FooterContent = {
   ...footerContent,
   groups: footerContent.groups.map((group) => ({

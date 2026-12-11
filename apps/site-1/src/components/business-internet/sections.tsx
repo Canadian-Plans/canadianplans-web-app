@@ -14,7 +14,8 @@ import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import type { CategoryPageContent } from '@content/category-redesign';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
-import { finalArtwork } from '@content/final-artwork';
+import { finalArtwork, finalIcons } from '@content/final-artwork';
+import { FinalArt, FinalIcon } from '@/components/shared/final-art';
 
 function BusinessSectionHeading({
   id,
@@ -63,7 +64,15 @@ export function BusinessInternetSections({
           <ul className="cp-final-business-cards">
             {businessAudiences.items.map((item) => (
               <li key={item.title}>
-                <div className="cp-final-business-audience-image">{item.imageLabel}</div>
+                <div
+                  className="cp-final-business-audience-image cp-final-art-slot"
+                  aria-hidden="true"
+                >
+                  <FinalArt
+                    asset={finalArtwork[item.art]}
+                    sizes="(max-width: 768px) 100vw, 380px"
+                  />
+                </div>
                 <div className="cp-final-business-audience-copy">
                   <p className="cp-final-business-eyebrow">{item.label}</p>
                   <h3>{item.title}</h3>
@@ -81,7 +90,9 @@ export function BusinessInternetSections({
           <ul className="cp-final-business-cards">
             {businessFeatures.items.map((item) => (
               <li key={item.title}>
-                <span className="cp-final-business-feature-icon" aria-hidden="true" />
+                <span className="cp-final-business-feature-icon" aria-hidden="true">
+                  <FinalIcon asset={finalIcons[item.icon]} />
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </li>

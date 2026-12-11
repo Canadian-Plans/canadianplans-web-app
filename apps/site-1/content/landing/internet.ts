@@ -1,3 +1,4 @@
+import { finalArtwork } from '../final-artwork';
 import {
   internetPlansByProvince,
   internetProvinceHref,
@@ -219,6 +220,7 @@ export const vancouverInternetLanding: LandingPageContent = {
     price: '$70',
     priceSuffix: '/mo',
     photo: 'PHOTO · technician connecting a WiFi modem in a Vancouver apartment',
+    image: finalArtwork.homeInternet,
     highlights,
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',
@@ -298,6 +300,7 @@ export const ontarioInternetLanding: LandingPageContent = {
       'We sell home internet in British Columbia, Alberta, Manitoba and Saskatchewan today. Join the wish list and we email you once when Ontario plans and prices open. Our mobile plans and eSIMs already work in Ontario.',
     action: { label: 'Join the wish list', href: '/order?category=internet&province=ON' },
     photo: 'PHOTO · technician connecting a WiFi modem in a Toronto condo',
+    image: finalArtwork.homeInternet,
     highlights: ['One email when Ontario opens', 'No payment', 'No spam'],
   },
   byline: 'Updated 23 October 2026',
@@ -468,6 +471,7 @@ export function provinceInternetLanding(province: InternetProvince): LandingPage
       price: `$${from}`,
       priceSuffix: '/mo',
       photo: `PHOTO · technician connecting a WiFi modem in a ${name} home`,
+      image: finalArtwork.homeInternet,
       highlights,
     },
     byline: 'Updated 23 October 2026 · Checked against the Canada Wide plan pages',

@@ -57,10 +57,10 @@
   --cp-cookie-dialog-width: 40rem;
   --cp-cookie-overlay: rgba(16, 26, 61, 0.6);
   --cp-cookie-banner-shadow: 0 -0.25rem 2.5rem rgba(15, 26, 61, 0.2);
-  --cp-system-line: #e0e5ed;
-  --cp-system-body: #384054;
-  --cp-system-crumb: #0d804d;
-  --cp-system-inverse: #d1d9f2;
+  --cp-system-line: #e5e7eb; /* Line/Default */
+  --cp-system-body: #3d4351; /* Text/Body */
+  --cp-system-crumb: #0b6b45; /* Accent/Mint/Ink */
+  --cp-system-inverse: #c7ccd6; /* Text/On dark */
   --cp-system-results-width: 53.75rem;
   --cp-system-links-width: 63.5rem;
   --cp-system-signal-size: 8rem;
@@ -101,7 +101,7 @@
   --cp-track-error-stroke: #ff0000;
   --cp-track-error-warm: #fff2db;
   --cp-track-error-amber: #995205;
-  --cp-track-error-sky: #e8edff;
+  --cp-track-error-sky: #eef2ff; /* Tint/Blue */
   --cp-track-error-input-height: 3.1875rem;
   --cp-track-error-invalid-input-height: 3.25rem;
   --cp-track-error-button-height: 3.125rem;
@@ -114,8 +114,8 @@
   --cp-track-dialog-shadow: 0 1.5rem 4rem rgba(15, 26, 61, 0.35);
   --cp-track-dialog-overlay: rgba(0, 0, 0, 0.55);
   --cp-track-dialog-line: #d9deeb;
-  --cp-track-dialog-selected: #f0f2ff;
-  --cp-track-dialog-current: #f6f7fb;
+  --cp-track-dialog-selected: #eef2ff; /* Tint/Blue */
+  --cp-track-dialog-current: #f5f6f8; /* Surface/Grey hover */
   --cp-track-dialog-textarea: 6.25rem;
   --cp-track-radio-height: 3.1875rem;
 }
@@ -174,7 +174,7 @@
   --cp-io-mobile-title-size: 1.625rem;
   --cp-io-mobile-title-line: 1.8125rem;
   --cp-io-summary-border: #dbe0ed;
-  --cp-io-footnote: #545c7a;
+  --cp-io-footnote: #5b6170; /* Text/Muted */
   --cp-io-recap-divider: #e5e9f2;
 }
 
@@ -188,7 +188,7 @@
   --cp-guides-card-photo-desktop: 13.25rem;
   --cp-guides-card-min-height: 29.8125rem;
   --cp-guides-questions-title: 2.75rem;
-  --cp-guides-search-line: #e3e8f0;
+  --cp-guides-search-line: #e5e7eb; /* Line/Default */
 }
 
 :root {
@@ -255,7 +255,7 @@
   --cp-faq-page-image-desktop-height: 15rem;
   --cp-faq-page-question-mobile-line: 1.4375rem;
   --cp-faq-page-display-fluid: clamp(3rem, 6.667vw, 6rem);
-  --cp-faq-page-chip-line: #d6dbe8;
+  --cp-faq-page-chip-line: #e5e7eb; /* Line/Default */
   --cp-faq-page-search-ink: #5c6069;
   /* Contact: 122:3 / 220:70. FAQ also reuses the measured text line boxes. */
   --cp-contact-option-height: 16.6875rem;
@@ -287,7 +287,7 @@
   --cp-finder-grabber: #ccd1db;
   --cp-finder-track: #e8ebf2;
   --cp-finder-surface: #f4f5fa;
-  --cp-finder-selected: #f0f2ff;
+  --cp-finder-selected: #eef2ff; /* Tint/Blue */
   --cp-finder-pink: #ffe8ed;
   --cp-finder-neutral: #edf0f7;
   --cp-finder-rogers: #d91a26;
@@ -359,7 +359,7 @@
   --cp-internet-success-ink: #087342;
   --cp-internet-unavailable-fill: #fff2db;
   --cp-internet-unavailable-ink: #995205;
-  --cp-internet-selected-fill: #f0f2ff;
+  --cp-internet-selected-fill: #eef2ff; /* Tint/Blue */
   --cp-internet-form-shadow: 0 1rem 1.25rem rgb(15 26 61 / 0.25);
   --cp-internet-dialog-shadow: 0 0.75rem 2.5rem 0 rgb(15 26 61 / 0.14);
 
@@ -644,10 +644,10 @@
   --cp-color-sky: #eef2ff;
   --cp-color-mint: #ddf7eb;
   --cp-color-lemon: #fff1d6;
-  --cp-color-pink: #ffe3ea;
-  --cp-color-snow: #f7f8fa;
+  --cp-color-pink: #fdedea; /* Feedback/Error background */
+  --cp-color-snow: #f5f6f8; /* Surface/Grey hover */
   --cp-color-wash: var(--cp-color-grey); /* Electric Blue: grey sections, not tinted. */
-  --cp-color-inverse-muted: #c9cee3;
+  --cp-color-inverse-muted: #c7ccd6; /* Text/On dark */
   --cp-color-inverse-line: #2a3459;
   --cp-color-inverse-inactive: #3a4570;
   --cp-color-rating: #b88a00;
@@ -656,7 +656,7 @@
   --cp-color-slot-gradient-start: var(--cp-color-grey); /* Electric Blue: grey placeholders. */
   --cp-color-slot-gradient-end: #e9ecf1;
   --cp-color-slot-line: #d5d9e0;
-  --cp-color-slot-muted: #666b7a;
+  --cp-color-slot-muted: #5b6170; /* Text/Muted */
   --cp-color-illustration-line: #ccd1e0;
   --cp-color-illustration-neutral: #d9deeb;
   --cp-color-illustration-soft: #e0e5ed;
@@ -962,10 +962,10 @@
   --cp-brand-word-tracking: -0.03em;
   --cp-nav-icon-size: 1.25rem;
   --cp-nav-icon-stroke: 2;
-  --cp-footer-text: #b7c1e0;
+  --cp-footer-text: #c7ccd6; /* Text/On dark */
   --cp-footer-link: #c9d3f0;
   --cp-footer-contact: #dce3f7;
-  --cp-footer-legal: #9aa6cc;
+  --cp-footer-legal: #9ca3af; /* Text/Faint */
   --cp-footer-rule: rgb(255 255 255 / 0.14);
   --cp-footer-social-line: rgb(255 255 255 / 0.25);
   --cp-footer-field: rgb(255 255 255 / 0.08);

@@ -34,7 +34,7 @@ export default function HomePage() {
       <a href="#main-content" className="cp-hd-skip">
         {homeCopy.skip}
       </a>
-      <SiteHeader content={siteChrome} planHref="/pre-arrival-sim#plans" promo={false} />
+      <SiteHeader content={siteChrome} planHref="/pre-arrival-sim#plans" />
       <main id="main-content" tabIndex={-1} className="cp-hd-main">
         <HomeHero />
         <HomeBenefits />
