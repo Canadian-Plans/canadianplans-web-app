@@ -599,11 +599,28 @@
 }
 
 @media (width < 36rem) {
+  .cp-catalog-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
   .cp-catalog-switch button {
-    padding-inline: var(--cp-space-12);
+    flex-direction: column;
+    min-height: var(--cp-figma-control);
+    padding: var(--cp-space-8) var(--cp-space-12);
   }
 
   .cp-catalog-switch button span {
-    display: none;
+    font-size: var(--text-cp-figma-body-small);
+    line-height: var(--text-cp-figma-body-small--line-height);
+  }
+
+  .cp-catalog-table tr > th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    width: var(--cp-space-120);
+    background: var(--cp-color-white);
+    box-shadow: inset -1px 0 var(--cp-color-line);
   }
 }

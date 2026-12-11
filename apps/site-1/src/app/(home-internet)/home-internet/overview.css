@@ -810,3 +810,36 @@
     padding-bottom: var(--cp-space-48);
   }
 }
+
+@media (width < 36rem) {
+  .cp-hi-map-visual,
+  .cp-hi-tv-art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cp-hi-map-card {
+    gap: var(--cp-space-8);
+    padding: var(--cp-space-16);
+  }
+
+  .cp-hi-included-card {
+    gap: var(--cp-space-16);
+    padding: var(--cp-space-24) var(--cp-space-20);
+  }
+
+  .cp-hi-included-art {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+
+  .cp-hi-install-steps li {
+    gap: var(--cp-space-12);
+    padding: var(--cp-space-20) var(--cp-space-16);
+  }
+
+  .cp-hi-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+}

@@ -1535,6 +1535,12 @@
   --text-cp-figma-title-small--letter-spacing: 0.00625rem;
 }
 
+@media (width < 36rem) {
+  :root {
+    --cp-figma-gutter: clamp(var(--cp-space-20), calc(16.67vw - 2.8125rem), 8.889vw);
+  }
+}
+
 @utility cp-figma-container {
   width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
   margin-inline: auto;

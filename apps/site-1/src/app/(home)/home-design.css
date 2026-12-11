@@ -941,3 +941,49 @@
     line-height: var(--text-cp-figma-title-medium--line-height);
   }
 }
+
+@media (width < 36rem) {
+  .cp-final-home-hero-copy {
+    gap: var(--cp-space-16);
+  }
+
+  .cp-final-home-intro {
+    font-size: var(--cp-text-18);
+    line-height: var(--text-cp-figma-body-large--line-height);
+  }
+
+  .cp-hd-home-actions {
+    width: 100%;
+    gap: var(--cp-space-8);
+  }
+
+  .cp-hd-home-actions .cp-hd-pill-btn {
+    flex: 1 1 auto;
+    min-height: var(--cp-space-48);
+    padding-inline: var(--cp-space-12);
+    font-size: var(--text-cp-figma-title-medium);
+  }
+
+  .cp-final-home-picker a {
+    gap: var(--cp-space-8);
+  }
+
+  .cp-final-home-picker-art {
+    width: var(--cp-space-48);
+  }
+
+  .cp-hd-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-hd-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--cp-space-48);
+    padding: var(--cp-space-16);
+  }
+
+  .cp-hd-tile-icon {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}

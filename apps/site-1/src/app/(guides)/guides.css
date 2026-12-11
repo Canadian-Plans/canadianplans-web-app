@@ -1441,3 +1441,25 @@
     line-height: var(--cp-guide-final-cta-line);
   }
 }
+
+@media (width < 36rem) {
+  .cp-guide .cp-guide-quick {
+    padding: var(--cp-space-20);
+  }
+
+  .cp-guide .cp-guide-quick p {
+    font-size: var(--cp-text-20);
+    line-height: var(--cp-space-28);
+  }
+
+  .cp-guide .cp-guide-mobile-line {
+    display: inline;
+  }
+
+  .cp-guide .cp-guide-share,
+  .cp-guide-cta-advisor {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cp-figma-control);
+  }
+}

@@ -577,3 +577,28 @@
     display: none;
   }
 }
+
+@media (width < 36rem) {
+  .cp-final-business-audience-image {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+
+  .cp-business-quote-form .cp-button {
+    width: 100%;
+  }
+
+  .cp-business-quote-updates {
+    min-height: var(--cp-figma-control);
+  }
+
+  .cp-business-quote-privacy a {
+    white-space: nowrap;
+  }
+
+  .cp-final-business-cta-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+}

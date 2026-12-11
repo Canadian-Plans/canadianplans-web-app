@@ -996,3 +996,37 @@
     padding-block-end: var(--cp-space-96);
   }
 }
+
+@media (width < 36rem) {
+  .cp-arrival-how-head h2,
+  .cp-arrival-final-frame .cp-lp-faq .cp-lp-title {
+    line-height: var(--text-cp-figma-headline-large--line-height);
+  }
+
+  .cp-arrival-audience ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cp-space-16);
+  }
+
+  .cp-arrival-audience li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  }
+
+  .cp-arrival-audience-photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .cp-arrival-audience li > div:last-child {
+    padding: var(--cp-space-16);
+  }
+
+  .cp-arrival-benefit[data-tile='advisor'] a,
+  .cp-arrival-audience li .cp-arrival-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cp-figma-control);
+    padding-block: var(--cp-space-4);
+  }
+}

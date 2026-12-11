@@ -576,3 +576,36 @@
     padding-bottom: var(--cp-space-48);
   }
 }
+
+@media (width < 36rem) {
+  .cp-mobile-frame-table :is(th, td) {
+    padding: var(--cp-space-12);
+  }
+
+  .cp-mobile-frame-table th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    width: 22%;
+    border-inline-end: var(--cp-border-thin) solid var(--cp-hd-card-line);
+  }
+
+  .cp-mobile-frame-table tbody th {
+    background: var(--cp-color-white);
+  }
+
+  .cp-mobile-frame-sim-options a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cp-figma-control);
+  }
+
+  .cp-mobile-frame-final-box {
+    padding-block: var(--cp-space-32);
+  }
+
+  .cp-mobile-frame-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+}

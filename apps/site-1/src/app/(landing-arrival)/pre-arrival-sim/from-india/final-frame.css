@@ -302,3 +302,27 @@
     line-height: var(--cp-space-20);
   }
 }
+
+@media (width < 36rem) {
+  .cp-india-why > div,
+  .cp-india-why-grid {
+    gap: var(--cp-space-24);
+  }
+
+  .cp-india-why-cards {
+    gap: var(--cp-space-16);
+  }
+
+  .cp-india-why-cards h3 {
+    font-size: var(--cp-text-24);
+    line-height: 1.25;
+  }
+
+  .cp-india-final
+    :is(.cp-arrival-plan-actions a:not(.cp-button), .cp-arrival-link, .cp-india-text-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--cp-figma-control);
+  }
+}

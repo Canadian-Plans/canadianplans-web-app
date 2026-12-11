@@ -21,14 +21,14 @@ Use the **Final Degsin** page of the Canadian Plans Figma file for storefront la
 
 The [storefront theme](../../../packages/ui/src/styles/canadian-plans.css) defines the CSS values. Edit the token for a shared design change. The [frame tokens](../../../packages/ui/src/styles/canadian-plans-frames.css) group measurements for shared chrome, heroes and individual pages. Add a page-specific value there when a frame needs its own dimensions.
 
-| Role             | Implementation                                                                                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action and focus | `--cp-color-blue` (#2457FF) for primary actions and links. `--cp-focus-color` for keyboard focus.                                                                                                                       |
-| Text and borders | `--cp-color-ink` (#111827) for headings, `--cp-color-muted` (#5B6170) for secondary text, `--cp-color-line` (#E5E7EB) for separators. Use `--cp-color-control-border` for interactive boundaries.                       |
-| Section surfaces | Use the frame’s white, grey, blue, mint or amber surface. The `--cp-figma-tint-*` tokens include matching border colors. Feedback has separate text, border and background tokens.                                      |
-| Typography       | [Google Sans Flex](../src/lib/fonts.ts). The `--text-cp-figma-*` families group size, line height, weight and tracking by display, headline, title, body and label. Frame-specific headings can have their own metrics. |
-| Layout           | `cp-figma-container` centers content. Its 74rem maximum gives 128px side margins at 1440px. The gutter scales with the viewport. Article text and full-width backgrounds have their own widths.                         |
-| Controls         | Reuse the shared button, link and disclosure styles. `--cp-figma-control` is 44px and `--cp-figma-radius-input` is 12px. Keep visible focus and the component’s disabled, selected and error states.                    |
+| Role             | Implementation                                                                                                                                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Action and focus | `--cp-color-blue` (#2457FF) for primary actions and links. `--cp-focus-color` for keyboard focus.                                                                                                                                   |
+| Text and borders | `--cp-color-ink` (#111827) for headings, `--cp-color-muted` (#5B6170) for secondary text, `--cp-color-line` (#E5E7EB) for separators. Use `--cp-color-control-border` for interactive boundaries.                                   |
+| Section surfaces | Use the frame’s white, grey, blue, mint or amber surface. The `--cp-figma-tint-*` tokens include matching border colors. Feedback has separate text, border and background tokens.                                                  |
+| Typography       | [Google Sans Flex](../src/lib/fonts.ts). The `--text-cp-figma-*` families group size, line height, weight and tracking by display, headline, title, body and label. Frame-specific headings can have their own metrics.             |
+| Layout           | `cp-figma-container` centers content. Its 74rem maximum gives 128px side margins at 1440px. Phone gutters are 20px at 360px and 390px, then widen with the viewport. Article text and full-width backgrounds have their own widths. |
+| Controls         | Reuse the shared button, link and disclosure styles. `--cp-figma-control` is 44px and `--cp-figma-radius-input` is 12px. Keep visible focus and the component’s disabled, selected and error states.                                |
 
 ## Components and content
 

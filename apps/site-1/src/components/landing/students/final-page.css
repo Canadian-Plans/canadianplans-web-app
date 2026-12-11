@@ -453,3 +453,31 @@
     padding-block: var(--cp-space-64);
   }
 }
+
+@media (width < 36rem) {
+  .cp-students-plan {
+    padding: var(--cp-space-24) var(--cp-space-20) var(--cp-space-16);
+  }
+
+  .cp-students-plan header p {
+    min-height: 0;
+  }
+
+  .cp-students-text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--cp-figma-control);
+  }
+
+  .cp-students-plan-actions,
+  .cp-students-checklist-links {
+    gap: var(--cp-space-4);
+  }
+
+  .cp-students-checklist-links,
+  .cp-students-final-actions {
+    display: grid;
+    justify-content: stretch;
+  }
+}
