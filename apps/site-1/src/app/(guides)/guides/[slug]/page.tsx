@@ -78,14 +78,20 @@ export default async function GuidePage({ params }: Props) {
                   <h1 id="guide-title">{article.heading ?? article.title}</h1>
                   <p className="cp-guide-description">{article.description}</p>
                   <div className="cp-guide-byline">
-                    <p>{article.author.label} · {article.reviewer.label}</p>
-                    <p><time dateTime={article.updated}>{article.updatedLabel}</time> · {article.readingLabel}</p>
+                    <p>
+                      {article.author.label} · {article.reviewer.label}
+                    </p>
+                    <p>
+                      <time dateTime={article.updated}>{article.updatedLabel}</time> ·{' '}
+                      {article.readingLabel}
+                    </p>
                   </div>
                 </div>
                 <GuideCover
                   cover={library.covers.get(article.slug)}
                   className="cp-guide-header-image"
                   caption={article.imageCaption}
+                  slug={article.slug}
                 />
               </div>
             </div>
@@ -148,6 +154,7 @@ export default async function GuidePage({ params }: Props) {
                       cover={guide.cover}
                       className="cp-guide-related-image"
                       caption={guide.caption}
+                      slug={guide.id}
                     />
                     <div>
                       <p>{guide.category}</p>
@@ -168,7 +175,9 @@ export default async function GuidePage({ params }: Props) {
             <CpButton asChild tone="white">
               <a href={guideCopy.destinations.catalog}>{guideCopy.final.primary}</a>
             </CpButton>
-            <a className="cp-guide-cta-advisor" href={guideCopy.destinations.advisor}>{guideCopy.final.secondary}</a>
+            <a className="cp-guide-cta-advisor" href={guideCopy.destinations.advisor}>
+              {guideCopy.final.secondary}
+            </a>
           </div>
         </section>
       </main>

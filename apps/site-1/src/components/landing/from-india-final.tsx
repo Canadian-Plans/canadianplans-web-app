@@ -6,6 +6,8 @@ import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
 import { FinalAudienceSteps } from './final-audience-steps';
+import { finalArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function FromIndiaFinal() {
   const hero = finalFrameHeroes[copy.path];
@@ -21,7 +23,7 @@ export function FromIndiaFinal() {
       <div className="cp-figma-container cp-india-breadcrumb">
         <CpBreadcrumb {...copy.breadcrumb} />
       </div>
-      <FinalFrameHero copy={hero} media={null} />
+      <FinalFrameHero copy={hero} artwork={finalArtwork.travellerTall} />
       <FinalPreArrivalPlans
         content={copy.plans}
         afterLinks={
@@ -50,7 +52,9 @@ function WhyOrderBeforeFlying() {
           <p>{lead}</p>
         </header>
         <div className="cp-india-why-grid">
-          <div className="cp-india-why-photo" aria-hidden="true" />
+          <div className="cp-india-why-photo cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={finalArtwork.callHomeWide} />
+          </div>
           <div className="cp-india-why-cards">
             {cards.map(({ label, title, points }) => (
               <article key={title}>
@@ -83,7 +87,9 @@ function PhoneCompatibility() {
       aria-labelledby="india-phone-title"
     >
       <div className="cp-figma-container">
-        <div className="cp-india-phone-art" aria-hidden="true" />
+        <div className="cp-india-phone-art cp-final-art-slot cp-final-art-inset" aria-hidden="true">
+          <FinalArt asset={finalArtwork.wifiDevices} sizes="320px" />
+        </div>
         <div className="cp-india-phone-copy">
           <p className="cp-india-kicker">{eyebrow}</p>
           <h2 id="india-phone-title">{title}</h2>

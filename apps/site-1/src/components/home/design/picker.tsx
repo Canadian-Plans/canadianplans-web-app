@@ -1,4 +1,6 @@
 import { categoryHrefs, homeRedesign } from '@content/home-redesign';
+import { finalServiceArtwork, homeArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function HomePicker() {
   const picker = homeRedesign.picker;
@@ -10,7 +12,9 @@ export function HomePicker() {
           <li key={card.key}>
             <a href={categoryHrefs[card.key]}>
               <strong>{card.title}</strong>
-              <span className="cp-final-home-picker-art" aria-hidden="true" />
+              <span className="cp-final-home-picker-art cp-final-art-slot" aria-hidden="true">
+                <FinalArt asset={finalServiceArtwork[card.key]} sizes="187px" />
+              </span>
             </a>
           </li>
         ))}
@@ -35,7 +39,12 @@ export function HomeBenefits() {
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </div>
-              <div className="cp-final-benefit-art" aria-hidden="true" />
+              <div className="cp-final-benefit-art cp-final-art-slot" aria-hidden="true">
+                <FinalArt
+                  asset={homeArtwork.benefits[item.tone]}
+                  sizes="(max-width: 768px) 100vw, 380px"
+                />
+              </div>
             </li>
           ))}
         </ul>

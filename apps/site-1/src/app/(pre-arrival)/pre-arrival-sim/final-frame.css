@@ -1030,3 +1030,63 @@
     padding-block: var(--cp-space-4);
   }
 }
+
+/* Final-frame artwork inside the bento tiles (Figma 12:2 / Pre-arrival). */
+.cp-arrival-benefit[data-tile='talk'],
+.cp-arrival-benefit[data-tile='international'],
+.cp-arrival-benefit[data-tile='hotspot'] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cp-arrival-tile-art {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.cp-arrival-benefit[data-tile='talk'] .cp-arrival-tile-art {
+  inset: auto -0.5rem -3.5rem auto;
+  width: min(60%, 18rem);
+  aspect-ratio: 1;
+}
+
+.cp-arrival-benefit[data-tile='talk'] {
+  padding-block-end: min(48%, 13rem);
+}
+
+.cp-arrival-benefit[data-tile='international'] .cp-arrival-tile-art {
+  inset: 0;
+}
+
+.cp-arrival-benefit[data-tile='international'] {
+  min-height: 26.25rem;
+}
+
+.cp-arrival-benefit[data-tile='international'] .cp-final-art {
+  object-position: 50% 15%;
+}
+
+.cp-arrival-benefit[data-tile='international']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 30%, rgb(4 21 64 / 0.92) 68%);
+}
+
+.cp-arrival-benefit[data-tile='hotspot'] .cp-arrival-tile-art {
+  inset: var(--cp-space-16) auto auto 50%;
+  width: min(66%, 13.875rem);
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
+.cp-arrival-benefit[data-tile='hotspot'] {
+  padding-block-start: min(68%, 15rem);
+}
+
+.cp-arrival-why-photo.cp-final-art-slot {
+  padding: 0;
+}

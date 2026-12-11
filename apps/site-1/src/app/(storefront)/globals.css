@@ -187,7 +187,10 @@
         0,
         min(
           40.6%,
-          calc(var(--cp-final-footer-about-width) + var(--cp-final-footer-column-gap) - var(--cp-space-24))
+          calc(
+            var(--cp-final-footer-about-width) + var(--cp-final-footer-column-gap) -
+              var(--cp-space-24)
+          )
         )
       )
       repeat(3, minmax(0, 1fr));
@@ -319,6 +322,40 @@
   object-fit: cover;
 }
 
+/* Final-frame artwork: the slot owns size and shape; the image fills it. */
+.cp-final-art-slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.cp-final-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Figma's 320px phone-check art centred in its 580 x 440 slot. */
+.cp-final-art-inset .cp-final-art {
+  inset: 13.64% 22.41%;
+  width: 55.17%;
+  height: 72.73%;
+}
+
+.cp-final-art[data-fit='contain'] {
+  object-fit: contain;
+}
+
+/* Hero 3D art sits 400px wide, 30px from the top of the 479 x 520 slot. */
+.cp-final-frame-hero-media[data-media='art'] .cp-final-art {
+  inset: 5.77% auto auto 50%;
+  width: 83.45%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+
 .cp-final-frame-hero-media .cp-asset {
   width: 80%;
   height: auto;
@@ -395,4 +432,8 @@
   display: block;
   font-size: clamp(var(--cp-text-48), 5vw, var(--text-cp-figma-display-large));
   line-height: 1.055;
+}
+
+.cp-final-icon {
+  display: block;
 }

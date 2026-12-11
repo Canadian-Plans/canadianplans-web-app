@@ -9,6 +9,8 @@ import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import { SiteHeader } from '@/components/shared/site-header';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
+import { finalArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 function MobileSectionHead({
   id,
@@ -197,7 +199,9 @@ function MobileSwitching() {
               </li>
             ))}
           </ol>
-          <div className="cp-mobile-frame-switch-photo" aria-hidden="true" />
+          <div className="cp-mobile-frame-switch-photo cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={finalArtwork.advisorDesk} />
+          </div>
         </div>
       </div>
     </section>
@@ -288,7 +292,7 @@ export function MobileLanding() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
         />
-        <FinalFrameHero copy={hero} media={null} />
+        <FinalFrameHero copy={hero} artwork={finalArtwork.mobile5g} />
         <MobilePricing />
         <MobileComparison />
         <MobileSimChoices />

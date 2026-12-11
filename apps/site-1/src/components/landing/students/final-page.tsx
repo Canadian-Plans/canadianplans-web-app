@@ -8,6 +8,8 @@ import { FinalAudienceSteps } from '@/components/landing/final-audience-steps';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
 import './final-page.css';
+import { finalArtwork } from '@content/final-artwork';
+import { FinalArt, FinalIcon } from '@/components/shared/final-art';
 
 const hero = finalFrameHeroes[studentsLanding.path];
 
@@ -25,7 +27,7 @@ export function FinalStudentsPage() {
       <div className="cp-figma-container cp-students-crumb">
         <CpBreadcrumb {...copy.breadcrumb} />
       </div>
-      <FinalFrameHero copy={hero} media={null} />
+      <FinalFrameHero copy={hero} artwork={finalArtwork.studentTall} />
       <StudentPlans />
       <FinalAudienceSteps copy={copy.steps} />
       <section
@@ -36,9 +38,11 @@ export function FinalStudentsPage() {
         <div className="cp-figma-container">
           <StudentHeading id="student-essentials-title" copy={copy.essentials} />
           <ul className="cp-students-essentials-grid">
-            {copy.essentials.items.map(({ title, description }) => (
+            {copy.essentials.items.map(({ icon, title, description }) => (
               <li key={title}>
-                <div className="cp-students-icon-slot" aria-hidden="true" />
+                <div className="cp-students-icon-slot" aria-hidden="true">
+                  <FinalIcon asset={icon} />
+                </div>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>
@@ -52,7 +56,12 @@ export function FinalStudentsPage() {
         aria-labelledby="student-compatibility-title"
       >
         <div className="cp-figma-container">
-          <div className="cp-students-compatibility-art" aria-hidden="true" />
+          <div
+            className="cp-students-compatibility-art cp-final-art-slot cp-final-art-inset"
+            aria-hidden="true"
+          >
+            <FinalArt asset={finalArtwork.wifiDevices} sizes="320px" />
+          </div>
           <div className="cp-students-compatibility-copy">
             <StudentHeading id="student-compatibility-title" copy={copy.compatibility} />
             <CpButton asChild>

@@ -10,6 +10,9 @@ import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import { SiteHeader } from '@/components/shared/site-header';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
+import { finalArtwork, finalIcons } from '@content/final-artwork';
+import type { FinalArtworkAsset } from '@content/final-artwork';
+import { FinalArt, FinalIcon } from '@/components/shared/final-art';
 
 const hero = finalFrameHeroes[internetLandingPage.path];
 
@@ -33,7 +36,7 @@ export function HomeInternetOverview() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
         />
-        <FinalFrameHero copy={hero} media={<Artwork>{content.heroArtwork}</Artwork>} />
+        <FinalFrameHero copy={hero} artwork={finalArtwork.homeInternet} />
         <ProvinceDirectory />
         <SpeedGuide />
         <Included />
@@ -54,8 +57,8 @@ export function HomeInternetOverview() {
   );
 }
 
-function Artwork({ children }: { children: string }) {
-  return <span className="cp-hi-artwork-label">{children}</span>;
+function Artwork({ asset }: { asset: FinalArtworkAsset }) {
+  return <FinalArt asset={asset} />;
 }
 
 function ProvinceDirectory() {
@@ -65,8 +68,12 @@ function ProvinceDirectory() {
       <div className="cp-figma-container cp-hi-flow">
         <SectionHead id="plans" align="center" {...provinces} />
         <div className="cp-hi-map">
-          <div className="cp-hi-map-visual">
-            <Artwork>{provinces.mapArtwork}</Artwork>
+          <div className="cp-hi-map-visual cp-final-art-slot">
+            <FinalArt
+              asset={provinces.mapArtwork}
+              decorative={false}
+              sizes="(max-width: 768px) 100vw, 832px"
+            />
           </div>
           <div className="cp-hi-map-sidebar">
             <div className="cp-hi-map-card">
@@ -115,7 +122,9 @@ function SpeedGuide() {
                 key={tier.title}
               >
                 <div className="cp-hi-speed-top">
-                  <span aria-hidden="true" />
+                  <span aria-hidden="true">
+                    <FinalIcon asset={tier.icon} />
+                  </span>
                   {featured ? <strong>{speeds.featuredLabel}</strong> : null}
                 </div>
                 <div className="cp-hi-speed-audience">
@@ -140,7 +149,9 @@ function SpeedGuide() {
         </ul>
         <div className="cp-hi-speed-note">
           <p>
-            <span aria-hidden="true" />
+            <span aria-hidden="true">
+              <FinalIcon asset={finalIcons.chat} />
+            </span>
             {speeds.note}
           </p>
           <a href={speeds.guide.href}>
@@ -166,8 +177,8 @@ function Included() {
         <ul className="cp-hi-trio">
           {included.cards.map((card) => (
             <li className="cp-hi-included-card" key={card.title}>
-              <div className="cp-hi-included-art">
-                <Artwork>{card.artwork}</Artwork>
+              <div className="cp-hi-included-art cp-final-art-slot" aria-hidden="true">
+                <Artwork asset={card.artwork} />
               </div>
               <h3>{card.title}</h3>
               <p>{card.body}</p>
@@ -217,8 +228,8 @@ function Installation() {
               </li>
             ))}
           </ol>
-          <div className="cp-hi-photo cp-hi-install-photo">
-            <Artwork>{installation.artwork}</Artwork>
+          <div className="cp-hi-photo cp-hi-install-photo cp-final-art-slot" aria-hidden="true">
+            <Artwork asset={installation.artwork} />
           </div>
         </div>
       </div>
@@ -235,8 +246,8 @@ function MovingDay() {
       aria-labelledby="home-internet-moving-title"
     >
       <div className="cp-figma-container cp-hi-move-grid">
-        <div className="cp-hi-photo cp-hi-move-photo">
-          <Artwork>{moveIn.artwork}</Artwork>
+        <div className="cp-hi-photo cp-hi-move-photo cp-final-art-slot" aria-hidden="true">
+          <Artwork asset={moveIn.artwork} />
         </div>
         <div className="cp-hi-move-copy">
           <p className="cp-hi-eyebrow">{moveIn.eyebrow}</p>
@@ -278,8 +289,8 @@ function InternetAndTv() {
   return (
     <section id="tv" className="cp-hi-section" aria-labelledby="tv-title">
       <div className="cp-figma-container cp-hi-tv">
-        <div className="cp-hi-tv-art">
-          <Artwork>{content.heroArtwork}</Artwork>
+        <div className="cp-hi-tv-art cp-final-art-slot" aria-hidden="true">
+          <Artwork asset={content.heroArtwork} />
         </div>
         <div className="cp-hi-tv-copy">
           <p className="cp-hi-eyebrow">{tv.eyebrow}</p>

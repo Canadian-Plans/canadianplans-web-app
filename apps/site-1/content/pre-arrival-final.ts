@@ -109,10 +109,12 @@ export const preArrivalFinal = {
     lead: 'Most phones from the last few years support eSIM. Your phone needs two things:',
     checks: [
       {
+        icon: 'unlocked' as const,
         title: 'It is unlocked',
         body: 'Not tied to a carrier in your home country. Ask your current provider if you are not sure.',
       },
       {
+        icon: 'esim' as const,
         title: 'It supports eSIM',
         body: 'Dial *#06# on your phone. If you see an EID number, it supports eSIM.',
       },
@@ -135,7 +137,6 @@ export const preArrivalFinal = {
     eyebrow: 'Why now',
     title: 'Why order your SIM before you fly',
     lead: 'You can buy a SIM after you land. Here is why many students and newcomers arrange it first.',
-    photo: 'Image slot 1 – traveller video-calling family at the arrivals hall (photo)',
     items: [
       {
         label: 'Stay in touch',

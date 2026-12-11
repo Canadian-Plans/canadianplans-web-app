@@ -1,6 +1,8 @@
+import { guideCardArtwork } from '@content/final-artwork';
 import { guidesIndexCopy } from '@content/guides';
 import type { GuideCard } from '@/lib/guides/library';
 import { GuideCover } from '@/components/guides/cover';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function GuideIndexCard({
   guide,
@@ -11,6 +13,7 @@ export function GuideIndexCard({
 }) {
   const imageClass = featured ? 'cp-guides-featured-image' : 'cp-guides-card-image';
   const Heading = featured ? 'h2' : 'h3';
+  const fallbackArt = guideCardArtwork[guide.id];
   return (
     <a
       href={guide.href}
@@ -25,7 +28,16 @@ export function GuideIndexCard({
           className={imageClass}
         />
       ) : (
-        <div className={imageClass} aria-hidden="true" />
+        <div className={`${imageClass} cp-final-art-slot`} aria-hidden="true">
+          {fallbackArt ? (
+            <FinalArt
+              asset={fallbackArt}
+              sizes={
+                featured ? '(max-width: 768px) 100vw, 560px' : '(max-width: 768px) 100vw, 380px'
+              }
+            />
+          ) : null}
+        </div>
       )}
       <div className="cp-guides-card-copy">
         <p className="cp-guides-card-category">

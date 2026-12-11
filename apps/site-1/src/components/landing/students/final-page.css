@@ -231,6 +231,8 @@
 }
 
 .cp-students-icon-slot {
+  display: grid;
+  place-items: center;
   width: var(--cp-space-48);
   height: var(--cp-space-48);
   border-radius: var(--cp-space-14);

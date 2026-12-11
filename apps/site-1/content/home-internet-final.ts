@@ -1,5 +1,6 @@
 import { internetProvinceNames, type InternetProvince } from './home-internet';
 import { internetLandingPage, internetProvinceHref } from './home-internet-landing';
+import { finalArtwork, finalIcons } from './final-artwork';
 import type { LandingFaq } from './landing-kit';
 
 const provinceOrder = ['BC', 'AB', 'SK', 'MB'] satisfies readonly InternetProvince[];
@@ -36,7 +37,7 @@ const faqItems: LandingFaq[] = faqOrder.map((id) => {
 });
 
 export const finalHomeInternet = {
-  heroArtwork: 'Home Wi-Fi illustration pending',
+  heroArtwork: finalArtwork.homeInternet,
   provinces: {
     eyebrow: 'Home internet',
     title: 'Find home internet by province',
@@ -44,7 +45,7 @@ export const finalHomeInternet = {
     mapTitle: 'Service areas',
     mapHeading: 'Explore the map',
     mapHelp: 'Choose a province below to see plans for that area.',
-    mapArtwork: 'Canada service map artwork pending',
+    mapArtwork: finalArtwork.canadaServiceMap,
     available: 'Available by service address',
     unavailable: 'Outside current service area',
     actionLabel: 'See plans',
@@ -61,12 +62,14 @@ export const finalHomeInternet = {
     featuredLabel: 'Good starting point',
     cards: [
       {
+        icon: finalIcons.user,
         title: 'Light use',
         audience: '1–2 people',
         speed: '~500 Mbps',
         uses: ['Streaming and browsing', 'Video calls', 'Social media and email'],
       },
       {
+        icon: finalIcons.users,
         title: 'Busy home',
         audience: '3–4 people',
         speed: '~1 Gbps',
@@ -78,6 +81,7 @@ export const finalHomeInternet = {
         featured: true,
       },
       {
+        icon: finalIcons.bolt,
         title: 'Heavy use',
         audience: '5+ people or big downloads',
         speed: 'Fastest at your address',
@@ -98,17 +102,17 @@ export const finalHomeInternet = {
       {
         title: 'Data',
         body: 'Ask whether the plan includes unlimited data or a monthly cap, and what happens if you go over.',
-        artwork: 'Wi-Fi devices illustration pending',
+        artwork: finalArtwork.wifiDevices,
       },
       {
         title: 'Installation',
         body: 'Ask about appointment times, any installation fee and whether someone needs to be home.',
-        artwork: 'Installation illustration pending',
+        artwork: finalArtwork.lineNothingToPay,
       },
       {
         title: 'Equipment',
         body: 'Ask which WiFi router and modem come with the plan and whether there is a rental fee.',
-        artwork: 'Equipment illustration pending',
+        artwork: finalArtwork.lineFreeWifiRouter,
       },
     ],
   },
@@ -118,7 +122,7 @@ export const finalHomeInternet = {
     stepLabel: 'Step',
     primary: chooseProvince,
     secondary: advisor,
-    artwork: 'Installation photo pending',
+    artwork: finalArtwork.advisorDesk,
     steps: [
       {
         title: 'Choose your province',
@@ -138,7 +142,7 @@ export const finalHomeInternet = {
     eyebrow: 'Moving day',
     title: 'Set up internet for your move-in date',
     body: 'Have your service address, unit number and preferred move-in date ready. An advisor can check installation appointments at your new address.',
-    artwork: 'Move-in photo pending',
+    artwork: finalArtwork.familySofa,
     action: chooseProvince,
   },
   checklist: {

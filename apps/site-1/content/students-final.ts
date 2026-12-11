@@ -1,5 +1,6 @@
 import { arrivalPlans, preArrivalProductKeys } from './pre-arrival';
 import { landingBreadcrumb } from './landing/shared';
+import { finalIcons } from './final-artwork';
 
 const advisor = { label: 'Talk to an advisor', href: 'mailto:info@canadianplans.com' };
 const viewPlans = { label: 'See plans and prices', href: '#plans' };
@@ -90,21 +91,25 @@ export const studentsFinal = {
       'Requirements vary by plan and provider. An advisor confirms yours before you order.',
     items: [
       {
+        icon: finalIcons.phone,
         title: 'Your phone',
         description:
           'Check that it is unlocked, and supports eSIM if you plan to use one. Send us the exact model.',
       },
       {
+        icon: finalIcons.document,
         title: 'Your documents',
         description:
           'Ask which documents apply to your plan, such as ID and proof of study. An advisor confirms what is needed.',
       },
       {
+        icon: finalIcons.calendar,
         title: 'Your timeline',
         description:
           'Choose a plan before you fly and tell us your arrival date, so activation can be planned around it.',
       },
       {
+        icon: finalIcons.bill,
         title: 'Your first bill',
         description:
           'Nothing is payable to Canadian Plans when you order. Your provider bills you after activation.',

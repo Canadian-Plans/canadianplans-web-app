@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { homeRedesign } from '@content/home-redesign';
 import { FinderLink } from '@/components/shared/finder-link';
+import { homeArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function HomeHowItWorks() {
   const how = homeRedesign.how;
@@ -46,7 +48,9 @@ export function HomeHowItWorks() {
               </li>
             ))}
           </ol>
-          <div className="cp-hd-how-media" aria-hidden="true" />
+          <div className="cp-hd-how-media cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={homeArtwork.howItWorks} />
+          </div>
         </div>
       </div>
     </section>

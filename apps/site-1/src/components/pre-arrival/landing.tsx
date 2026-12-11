@@ -14,6 +14,15 @@ import { SiteHeader } from '@/components/shared/site-header';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
 import { FinalPreArrivalPlans } from './final-plans';
+import { finalArtwork, finalIcons } from '@content/final-artwork';
+import { FinalArt, FinalIcon } from '@/components/shared/final-art';
+
+const audiencePhotos = [
+  finalArtwork.audienceStudents,
+  finalArtwork.audienceWorkers,
+  finalArtwork.audienceNewResidents,
+  finalArtwork.audienceVisitors,
+];
 
 function Included() {
   const { talk, international, hotspot, esim, usa, advisor, ...heading } = copy.included;
@@ -24,17 +33,29 @@ function Included() {
         <div className="cp-arrival-bento">
           <div className="cp-arrival-bento-row" data-row="main">
             <article className="cp-arrival-benefit" data-tile="talk">
+              <div className="cp-arrival-tile-art cp-final-art-slot" aria-hidden="true">
+                <FinalArt asset={finalArtwork.phoneTalk} sizes="320px" />
+              </div>
               <span className="cp-arrival-kicker">{talk.label}</span>
               <h3>{talk.title}</h3>
               <p>{talk.body}</p>
             </article>
             <article className="cp-arrival-benefit" data-tile="international">
+              <div className="cp-arrival-tile-art cp-final-art-slot" aria-hidden="true">
+                <FinalArt
+                  asset={finalArtwork.callHomeTall}
+                  sizes="(max-width: 768px) 100vw, 380px"
+                />
+              </div>
               <span className="cp-arrival-kicker">{international.label}</span>
               <h3>{international.title}</h3>
               <strong>{international.subtitle}</strong>
               <p>{international.body}</p>
             </article>
             <article className="cp-arrival-benefit" data-tile="hotspot">
+              <div className="cp-arrival-tile-art cp-final-art-slot" aria-hidden="true">
+                <FinalArt asset={finalArtwork.phoneHotspot} sizes="222px" />
+              </div>
               <span className="cp-arrival-kicker">{hotspot.label}</span>
               <h3>{hotspot.title}</h3>
               <p>{hotspot.body}</p>
@@ -43,7 +64,9 @@ function Included() {
           <div className="cp-arrival-bento-row" data-row="secondary">
             <article className="cp-arrival-benefit" data-tile="esim">
               <div className="cp-arrival-benefit-email">
-                <span className="cp-arrival-benefit-icon" aria-hidden="true" />
+                <span className="cp-arrival-benefit-icon" aria-hidden="true">
+                  <FinalIcon asset={finalIcons.email} />
+                </span>
                 <div>
                   <h3>{esim.title}</h3>
                   <p>{esim.label}</p>
@@ -59,7 +82,9 @@ function Included() {
               </ul>
             </article>
             <article className="cp-arrival-benefit" data-tile="usa">
-              <span className="cp-arrival-benefit-icon" aria-hidden="true" />
+              <span className="cp-arrival-benefit-icon" aria-hidden="true">
+                <FinalIcon asset={finalIcons.globe} />
+              </span>
               <span className="cp-arrival-kicker">{usa.label}</span>
               <h3>{usa.title}</h3>
               <p>{usa.body}</p>
@@ -116,7 +141,9 @@ function How() {
               </li>
             ))}
           </ol>
-          <div className="cp-arrival-how-photo" aria-hidden="true" />
+          <div className="cp-arrival-how-photo cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={finalArtwork.advisorDesk} />
+          </div>
         </div>
       </div>
     </section>
@@ -197,7 +224,9 @@ function Compatibility() {
           <ul>
             {checks.map((check) => (
               <li key={check.title}>
-                <span aria-hidden="true" />
+                <span aria-hidden="true">
+                  <FinalIcon asset={finalIcons[check.icon]} />
+                </span>
                 <div>
                   <h3>{check.title}</h3>
                   <p>{check.body}</p>
@@ -215,7 +244,7 @@ function Compatibility() {
 }
 
 function Why() {
-  const { items, action, note, photo, ...heading } = copy.why;
+  const { items, action, note, ...heading } = copy.why;
   return (
     <section
       id="showcase-why-number"
@@ -225,8 +254,8 @@ function Why() {
       <div className="cp-figma-container cp-arrival-stack">
         <SectionHead id="why-book" {...heading} align="center" />
         <div className="cp-arrival-why-split">
-          <div className="cp-arrival-why-photo" aria-hidden="true">
-            {photo}
+          <div className="cp-arrival-why-photo cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={finalArtwork.travellerFeature} />
           </div>
           <div className="cp-arrival-why-cards">
             {items.map((item) => (
@@ -316,9 +345,14 @@ function Audience() {
       <div className="cp-figma-container cp-arrival-stack">
         <SectionHead id="who" {...heading} align="center" />
         <ul>
-          {items.map(({ title, body, action }) => (
+          {items.map(({ title, body, action }, index) => (
             <li key={title}>
-              <div className="cp-arrival-audience-photo" aria-hidden="true" />
+              <div className="cp-arrival-audience-photo cp-final-art-slot" aria-hidden="true">
+                <FinalArt
+                  asset={audiencePhotos[index] ?? finalArtwork.audienceVisitors}
+                  sizes="(max-width: 768px) 100vw, 278px"
+                />
+              </div>
               <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
@@ -382,7 +416,11 @@ export function PreArrivalLanding() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
         />
-        <FinalFrameHero copy={preArrivalFinalHero} media={null} badge={copy.badge} />
+        <FinalFrameHero
+          copy={preArrivalFinalHero}
+          artwork={finalArtwork.preArrivalEsim}
+          badge={copy.badge}
+        />
         <FinalPreArrivalPlans />
         <Included />
         <How />

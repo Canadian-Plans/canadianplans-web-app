@@ -1,4 +1,6 @@
 import { homeRedesign } from '@content/home-redesign';
+import { finalServiceArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function HomeFinalCta() {
   const f = homeRedesign.final;
@@ -15,7 +17,9 @@ export function HomeFinalCta() {
           {f.tiles.map((tile) => (
             <li key={tile.key}>
               <a className="cp-hd-tile" href={tile.href}>
-                <span className="cp-hd-tile-icon" aria-hidden="true" />
+                <span className="cp-hd-tile-icon cp-final-art-slot" aria-hidden="true">
+                  <FinalArt asset={finalServiceArtwork[tile.key]} sizes="187px" />
+                </span>
                 <span className="cp-hd-tile-copy">
                   <strong>{tile.title}</strong>
                   <span>{tile.ask}</span>

@@ -58,14 +58,6 @@
   line-height: calc(52 / 48);
 }
 
-.cp-hi-artwork-label {
-  margin-inline: var(--cp-space-12);
-  color: var(--cp-color-muted);
-  font-size: var(--text-cp-figma-label-medium);
-  line-height: var(--text-cp-figma-label-medium--line-height);
-  text-align: center;
-}
-
 .cp-hi-provinces {
   padding-block: var(--cp-space-80) var(--cp-space-64);
   background: var(--cp-color-grey);
@@ -543,7 +535,13 @@
   max-height: var(--cp-hi-tv-art-size);
 }
 
-.cp-hi-tv-art .cp-hi-artwork-label,
+.cp-hi-tv-art .cp-final-art {
+  /* The 380px illustration sits inside the 420px frame with 20px padding. */
+  inset: 4.762%;
+  width: 90.476%;
+  height: 90.476%;
+}
+
 .cp-hi-tv-copy > p:not(.cp-hi-eyebrow) {
   color: var(--cp-inverse-body);
 }

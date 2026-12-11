@@ -9,6 +9,8 @@ import {
 } from '@content/pre-arrival-plans';
 import { preArrivalLandingPage } from '@content/pre-arrival-landing';
 import { Tick } from '@/components/landing-kit/plan-cards';
+import { finalArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 const groups = ['monthly', 'prepaid'] as const;
 
@@ -280,7 +282,9 @@ export function PlanSelection() {
       </section>
       <section className="cp-catalog-fit" aria-labelledby="catalog-fit">
         <div className="cp-figma-container">
-          <div className="cp-catalog-fit-photo" aria-hidden="true" />
+          <div className="cp-catalog-fit-photo cp-final-art-slot" aria-hidden="true">
+            <FinalArt asset={finalArtwork.studentWide} />
+          </div>
           <div className="cp-catalog-fit-copy">
             <h2 id="catalog-fit">{copy.fit.title}</h2>
             <ul>

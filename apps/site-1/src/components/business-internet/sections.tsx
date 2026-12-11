@@ -14,7 +14,7 @@ import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import type { CategoryPageContent } from '@content/category-redesign';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
-import { categoryAsset } from '@/components/category-redesign/support';
+import { finalArtwork } from '@content/final-artwork';
 
 function BusinessSectionHeading({
   id,
@@ -56,7 +56,7 @@ export function BusinessInternetSections({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
       />
-      {hero ? <FinalFrameHero copy={hero} media={categoryAsset(category.art)} /> : null}
+      {hero ? <FinalFrameHero copy={hero} artwork={finalArtwork.business} /> : null}
       <section className="cp-final-business-audiences" aria-labelledby="business-audiences-title">
         <div className="cp-figma-container">
           <BusinessSectionHeading id="business-audiences-title" {...businessAudiences} />

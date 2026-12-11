@@ -1,4 +1,6 @@
 import { homeRedesign } from '@content/home-redesign';
+import { homeArtwork } from '@content/final-artwork';
+import { FinalArt } from '@/components/shared/final-art';
 
 export function HomeValue() {
   const { value } = homeRedesign;
@@ -13,9 +15,11 @@ export function HomeValue() {
           <p>{value.description}</p>
         </div>
         <ul>
-          {value.items.map((item) => (
+          {value.items.map((item, index) => (
             <li key={item.title}>
-              <div className="cp-final-home-value-art" aria-hidden="true" />
+              <div className="cp-final-home-value-art cp-final-art-slot" aria-hidden="true">
+                {homeArtwork.value[index] ? <FinalArt asset={homeArtwork.value[index]} /> : null}
+              </div>
               <div className="cp-final-home-value-copy">
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>

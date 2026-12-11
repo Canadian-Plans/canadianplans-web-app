@@ -1,14 +1,19 @@
 import type { ReactNode } from 'react';
 import { CpButton } from '@canadian-plans/ui/canadian-plans';
+import type { FinalArtworkAsset } from '@content/final-artwork';
 import type { FinalFrameHeroCopy } from '@content/final-frame-heroes';
+import { FinalArt } from './final-art';
 
 export function FinalFrameHero({
   copy,
   media,
+  artwork,
   badge,
 }: {
   copy: FinalFrameHeroCopy;
-  media: ReactNode;
+  media?: ReactNode;
+  /** Final-frame artwork for the media slot; a photo fills it, 3D art sits near the top. */
+  artwork?: FinalArtworkAsset;
   badge?: { label: string; price: string; note: string };
 }) {
   const points = (
@@ -50,7 +55,18 @@ export function FinalFrameHero({
           </div>
           {copy.pointsBeforeActions ? null : points}
         </div>
-        <div className="cp-final-frame-hero-media">
+        <div
+          className="cp-final-frame-hero-media"
+          data-media={artwork ? (artwork.fit === 'cover' ? 'photo' : 'art') : undefined}
+        >
+          {artwork ? (
+            <FinalArt
+              asset={artwork}
+              decorative={false}
+              priority
+              sizes="(max-width: 768px) 100vw, 480px"
+            />
+          ) : null}
           {media}
           {badge ? (
             <span className="cp-final-frame-hero-badge">
