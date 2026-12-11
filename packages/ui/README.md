@@ -1,7 +1,6 @@
 # @canadian-plans/ui
 
-Shared shadcn/ui-based components and design tokens (colour, radius,
-spacing, font — defined once) for every frontend. No content, no brand.
+Shared shadcn/ui primitives and the scoped Canadian Plans theme. See the [storefront design system](../../apps/site-1/docs/DESIGN_SYSTEM.md) for the brand tokens and their use.
 
 ## Single responsibility
 
