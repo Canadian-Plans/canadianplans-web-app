@@ -21,6 +21,9 @@ import type {
 } from '@content/landing/types';
 import { RedesignFaqSection } from '@/components/category-redesign/faq';
 import { categoryAsset } from '@/components/category-redesign/support';
+import { finalFrameHeroes } from '@content/final-frame-heroes';
+import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
+import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
 
@@ -36,9 +39,16 @@ export function LandingPage({
   content: LandingPageContent;
   slots?: Readonly<Record<string, ReactNode>>;
 }) {
+  const finalHero = finalFrameHeroes[content.path];
   const schema = buildLandingSchema(siteBaseUrl(), content.breadcrumb.items, content.faq.items);
   return (
-    <main id={content.mainId} tabIndex={-1} className="cp-landing" data-tone={content.tone}>
+    <main
+      id={content.mainId}
+      tabIndex={-1}
+      className="cp-landing"
+      data-tone={content.tone}
+      data-final-frame={finalHero ? true : undefined}
+    >
       <script
         id="landing-schema"
         type="application/ld+json"
@@ -51,35 +61,61 @@ export function LandingPage({
           separator={content.breadcrumb.separator}
         />
       </div>
-      <div className="cp-container cp-cat-page-top">
-        <CpCategoryBanner
-          headingLevel="h1"
-          tone={content.tone}
-          eyebrow={content.hero.eyebrow}
-          title={content.hero.title}
-          description={content.hero.description}
-          action={content.hero.action}
-          price={content.hero.price}
-          pricePrefix={content.hero.pricePrefix}
-          priceSuffix={content.hero.priceSuffix}
+      {finalHero ? (
+        <FinalFrameHero
+          copy={finalHero}
           media={
             content.hero.image ? (
               <Image
                 src={content.hero.image.src}
                 alt={content.hero.image.alt}
                 fill
-                sizes="(min-width: 1024px) 38vw, 100vw"
+                sizes="(min-width: 1024px) 34vw, 100vw"
               />
             ) : (
               <span className="cp-rd-banner-photo">{content.hero.photo}</span>
             )
           }
         />
-        <ul className="cp-landing-highlights">
-          {content.hero.highlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      ) : null}
+      {finalHero
+        ? content.blocks.map((block) => (
+            <Block key={block.id} block={block} tone={content.tone} slots={slots} />
+          ))
+        : null}
+      <div className="cp-container cp-cat-page-top">
+        {finalHero ? null : (
+          <>
+            <CpCategoryBanner
+              headingLevel="h1"
+              tone={content.tone}
+              eyebrow={content.hero.eyebrow}
+              title={content.hero.title}
+              description={content.hero.description}
+              action={content.hero.action}
+              price={content.hero.price}
+              pricePrefix={content.hero.pricePrefix}
+              priceSuffix={content.hero.priceSuffix}
+              media={
+                content.hero.image ? (
+                  <Image
+                    src={content.hero.image.src}
+                    alt={content.hero.image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 38vw, 100vw"
+                  />
+                ) : (
+                  <span className="cp-rd-banner-photo">{content.hero.photo}</span>
+                )
+              }
+            />
+            <ul className="cp-landing-highlights">
+              {content.hero.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </>
+        )}
         <section className="cp-cat-quick" aria-labelledby="landing-quick-title">
           <div>
             <p className="cp-rd-eyebrow">{content.quick.eyebrow}</p>
@@ -117,9 +153,11 @@ export function LandingPage({
           </section>
         ) : null}
       </div>
-      {content.blocks.map((block) => (
-        <Block key={block.id} block={block} tone={content.tone} slots={slots} />
-      ))}
+      {finalHero
+        ? null
+        : content.blocks.map((block) => (
+            <Block key={block.id} block={block} tone={content.tone} slots={slots} />
+          ))}
       <RedesignFaqSection
         intro={content.faq.intro}
         items={content.faq.items}
@@ -150,11 +188,15 @@ export function LandingPage({
         {content.related.note ? <p className="cp-landing-note">{content.related.note}</p> : null}
       </section>
       <div className="cp-container cp-cat-page-cta">
-        <CpCtaBand
-          tone={content.tone}
-          content={content.cta}
-          icon={categoryAsset(content.cta.icon)}
-        />
+        {finalHero ? (
+          <FinalFrameCallout content={content.cta} />
+        ) : (
+          <CpCtaBand
+            tone={content.tone}
+            content={content.cta}
+            icon={categoryAsset(content.cta.icon)}
+          />
+        )}
       </div>
     </main>
   );

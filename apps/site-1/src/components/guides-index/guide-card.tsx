@@ -29,6 +29,9 @@ export function GuideIndexCard({
         <h2>{guide.title}</h2>
         {featured ? <p className="cp-guides-featured-description">{guide.description}</p> : null}
         <p className="cp-guides-card-detail">{guide.detail}</p>
+        <span className="cp-guides-card-read">
+          {featured ? guidesIndexCopy.readFeatured : guidesIndexCopy.readGuide}
+        </span>
       </div>
     </a>
   );

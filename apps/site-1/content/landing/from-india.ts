@@ -4,6 +4,7 @@ import {
   landingBreadcrumb,
   landingFaqIntro,
   landingSkip,
+  preArrivalCompatibility,
   preArrivalDocuments,
   preArrivalSteps,
   pricesNote,
@@ -74,8 +75,8 @@ export const fromIndiaLanding: LandingPageContent = {
     note: '*IST times are for Pacific Daylight Time and move one hour later when clocks change in November.',
   },
   blocks: [
-    preArrivalSteps('Your Canadian SIM from India in 3 steps'),
     { kind: 'slot', id: 'plans' },
+    preArrivalSteps('Get connected in three steps'),
     preArrivalDocuments('documents', 'What you need to order from India', {
       title: 'Study or work permit, visa or COPR',
       body: 'The document you are travelling on. Students can use the letter of introduction.',
@@ -149,6 +150,7 @@ export const fromIndiaLanding: LandingPageContent = {
         note: 'Updated 23 October 2026',
       },
     },
+    preArrivalCompatibility,
   ],
   faq: {
     intro: landingFaqIntro({

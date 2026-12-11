@@ -46,9 +46,8 @@ export function GuidesIndexList({
     <>
       <section className="cp-guides-hero" aria-labelledby="guides-title">
         <div className="cp-container cp-guides-hero-inner">
-          <p className="cp-guides-eyebrow">{guidesIndexCopy.eyebrow}</p>
           <h1 id="guides-title">{guidesIndexCopy.heading}</h1>
-          <p className="cp-guides-intro">{guidesIndexCopy.description}</p>
+          <p className="cp-guides-intro">{guidesIndexCopy.heroDescription}</p>
           <div role="search" className="cp-guides-search">
             <Input
               ref={input}
@@ -98,13 +97,19 @@ export function GuidesIndexList({
             </div>
           ) : null}
           {rows.length ? (
-            <ul ref={grid} className="cp-guides-grid">
-              {rows.map((guide) => (
-                <li key={guide.id}>
-                  <GuideIndexCard guide={guide} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <div className="cp-guides-browse-head">
+                <h2>{guidesIndexCopy.browseHeading}</h2>
+                <span>{guidesIndexCopy.results(matches.length)}</span>
+              </div>
+              <ul ref={grid} className="cp-guides-grid">
+                {rows.map((guide) => (
+                  <li key={guide.id}>
+                    <GuideIndexCard guide={guide} />
+                  </li>
+                ))}
+              </ul>
+            </>
           ) : null}
           {matches.filter((guide) => !guide.featured).length > limit ? (
             <CpButton

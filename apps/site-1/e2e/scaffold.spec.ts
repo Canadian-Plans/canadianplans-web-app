@@ -2,7 +2,7 @@ import { SITE_KEY } from './crm-stub/config';
 import { expect, test } from './fixtures';
 
 const pages = [
-  ['/', 'Canadian SIM card and phone plans for newcomers, ready before you arrive.'],
+  ['/', 'Phone and internet plans that match your needs.'],
   ['/plans', 'Plans'],
   ['/plans/test-plan', 'Plan details'],
   ['/order', 'Order a plan'],

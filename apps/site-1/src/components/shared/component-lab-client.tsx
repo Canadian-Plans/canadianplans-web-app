@@ -159,6 +159,7 @@ export function Navigation({
   onMenuOpenChange,
   brandHref = '#components',
   searchEnabled = true,
+  compactDesktop = false,
 }: {
   content: ChromeContent;
   assets: ComponentAssets;
@@ -168,6 +169,7 @@ export function Navigation({
   brandHref?: string;
   onContact?: () => void;
   searchEnabled?: boolean;
+  compactDesktop?: boolean;
 }) {
   const openFinder = usePlanFinder();
   const finderOpening = useRef(false);
@@ -197,7 +199,7 @@ export function Navigation({
           </nav>
         </div>
         <div className="cp-nav-desktop-actions">
-          {searchEnabled ? (
+          {compactDesktop ? null : searchEnabled ? (
             <a href="/search" className="cp-nav-search" aria-label={content.searchLabel}>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
                 <circle cx="11" cy="11" r="7" />

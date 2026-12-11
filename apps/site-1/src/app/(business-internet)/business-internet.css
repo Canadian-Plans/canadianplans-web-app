@@ -200,3 +200,69 @@
     padding: var(--cp-space-24);
   }
 }
+
+.cp-final-business-audiences {
+  padding-block: var(--cp-space-96);
+  background: var(--cp-color-grey);
+  text-align: center;
+}
+
+.cp-final-business-audiences .cp-figma-container {
+  display: grid;
+  gap: var(--cp-space-12);
+}
+
+.cp-final-business-audiences .cp-figma-container > p:first-child {
+  color: var(--cp-color-blue);
+}
+
+.cp-final-business-audiences h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+}
+
+.cp-final-business-audiences ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cp-space-24);
+  margin-block-start: var(--cp-space-24);
+}
+
+.cp-final-business-audiences li {
+  overflow: hidden;
+  text-align: start;
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-color-white);
+}
+
+.cp-final-business-audience-image {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: var(--cp-final-home-icon);
+  background: var(--cp-color-sky);
+  color: var(--cp-color-navy);
+  padding: var(--cp-space-16);
+}
+
+.cp-final-business-audience-copy {
+  display: grid;
+  gap: var(--cp-space-8);
+  padding: var(--cp-space-24);
+}
+
+.cp-final-business-audience-copy h3 {
+  font-size: var(--text-cp-figma-title-large);
+  font-weight: 400;
+}
+
+@variant cp-hd-sm {
+  .cp-final-business-audiences {
+    padding-block: var(--cp-space-48);
+  }
+
+  .cp-final-business-audiences ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

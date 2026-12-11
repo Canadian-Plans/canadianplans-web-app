@@ -72,11 +72,8 @@ export const siteFooter: FooterContent = {
         { label: 'FAQ', href: '/faq' },
         { label: 'Guides', href: '/guides' },
         { label: 'Contact us', href: '/contact' },
-      ],
-    },
-    {
-      title: 'Company',
-      links: [
+        { label: 'Track order', href: '/track' },
+        { label: 'Search', href: '/search' },
         { label: 'About us', href: '/about' },
         { label: 'Who you buy from', href: '/about#carriers' },
       ],

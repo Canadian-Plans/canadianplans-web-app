@@ -49,6 +49,29 @@ export const businessCopy = {
   },
 } as const;
 
+export const businessAudiences = {
+  eyebrow: 'Who it’s for',
+  title: 'Internet for the way you work',
+  description: 'Tell us how your team uses the connection so we can discuss suitable options.',
+  items: [
+    {
+      title: 'Payments and guest WiFi',
+      imageLabel: 'Payments and online orders',
+      body: 'Tell us about your payment terminals, online orders and guest WiFi.',
+    },
+    {
+      title: 'Calls and shared tools',
+      imageLabel: 'Team calls and shared tools',
+      body: 'Compare options for video calls, cloud tools and shared systems across your workplace.',
+    },
+    {
+      title: 'Service at your home address',
+      imageLabel: 'Home business connection',
+      body: 'An advisor checks which business options are available at your service address.',
+    },
+  ],
+} as const;
+
 export const businessNeeds = [
   { value: 'internet', label: 'Business internet' },
   { value: 'internet-phones', label: 'Internet and team phones' },

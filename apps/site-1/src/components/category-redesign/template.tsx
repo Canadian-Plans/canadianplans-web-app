@@ -1,12 +1,10 @@
 import type { ReactNode } from 'react';
-import {
-  CpBreadcrumb,
-  CpCategoryBanner,
-  CpCtaBand,
-  CpFeatureRow,
-  type FaqItemContent,
-} from '@canadian-plans/ui/canadian-plans';
+import { CpFeatureRow, type FaqItemContent } from '@canadian-plans/ui/canadian-plans';
 import type { RedesignCategory } from '@content/home-redesign';
+import { businessAudiences } from '@content/business-internet';
+import { finalFrameHeroes } from '@content/final-frame-heroes';
+import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
+import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import type { CategoryPageContent } from '@content/category-redesign';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
@@ -42,36 +40,30 @@ export function CategoryTemplate({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
       />
-      <div className="cp-container cp-cat-page-breadcrumb">
-        <CpBreadcrumb
-          items={page.breadcrumb.items}
-          label={page.breadcrumb.label}
-          separator={page.breadcrumb.separator}
-        />
-      </div>
-      <div className="cp-container cp-cat-page-top">
-        <CpCategoryBanner
-          headingLevel="h1"
-          tone={category.tone}
-          eyebrow={category.banner.eyebrow}
-          title={category.banner.title}
-          description={page.hero.description}
-          action={{ label: page.hero.action, href: page.planHref }}
-          price={category.banner.price}
-          pricePrefix={category.banner.pricePrefix}
-          priceSuffix={category.banner.priceSuffix}
+      {finalFrameHeroes['/business-internet'] ? (
+        <FinalFrameHero
+          copy={finalFrameHeroes['/business-internet']}
           media={categoryAsset(category.art)}
         />
-        {page.quick ? (
-          <section className="cp-cat-quick" aria-labelledby="category-quick-title">
-            <div>
-              <p className="cp-rd-eyebrow">{page.quick.eyebrow}</p>
-              <h2 id="category-quick-title">{page.quick.title}</h2>
-              <p>{page.quick.description}</p>
-            </div>
-          </section>
-        ) : null}
-      </div>
+      ) : null}
+      <section className="cp-final-business-audiences" aria-labelledby="business-audiences-title">
+        <div className="cp-figma-container">
+          <p>{businessAudiences.eyebrow}</p>
+          <h2 id="business-audiences-title">{businessAudiences.title}</h2>
+          <p>{businessAudiences.description}</p>
+          <ul>
+            {businessAudiences.items.map((item) => (
+              <li key={item.title}>
+                <div className="cp-final-business-audience-image">{item.imageLabel}</div>
+                <div className="cp-final-business-audience-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       {plans}
       <div className="cp-container cp-cat-page-intro">
         <CpFeatureRow
@@ -90,10 +82,8 @@ export function CategoryTemplate({
         titleId={`${category.key}-faq-title`}
       />
       <div className="cp-container cp-cat-page-cta">
-        <CpCtaBand
-          tone={category.tone}
+        <FinalFrameCallout
           content={{ ...category.cta, primary: { ...category.cta.primary, href: page.planHref } }}
-          icon={categoryAsset(category.cta.icon)}
         />
       </div>
     </main>

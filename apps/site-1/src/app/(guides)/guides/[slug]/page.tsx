@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/page-metadata';
 import { notFound } from 'next/navigation';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpAsset, CpBreadcrumb, CpCtaBand } from '@canadian-plans/ui/canadian-plans';
+import { CpAsset, CpBreadcrumb } from '@canadian-plans/ui/canadian-plans';
 import { GuideCover } from '@/components/guides/cover';
 import { guideAssets, guideCopy, guidesIndexCopy } from '@content/guides';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { categoryAsset } from '@/components/category-redesign/support';
+import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
 import { findGuideIn } from '@/lib/guides/library';
 import { getGuideLibrary } from '@/lib/guides/sanity-source';
 import {
@@ -176,11 +176,7 @@ export default async function GuidePage({ params }: Props) {
           </div>
         </section>
         <div className="cp-container cp-guide-cta">
-          <CpCtaBand
-            tone="amber"
-            content={guidesIndexCopy.final}
-            icon={categoryAsset('cta-pre-arrival')}
-          />
+          <FinalFrameCallout content={guidesIndexCopy.final} />
         </div>
       </main>
       <Footer brand="Canadian Plans" content={siteFooter} assets={guideAssets} brandHref="/" />

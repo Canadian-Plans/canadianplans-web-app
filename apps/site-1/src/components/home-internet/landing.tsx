@@ -30,18 +30,29 @@ export function InternetLanding({
           <PlanCards cards={internetProvincePlanCards(province)} label={page.plans.cardsLabel} />
         ) : (
           <>
-            <nav className="cp-lp-province-selector" aria-labelledby="internet-service-areas">
-              <div>
-                <h3 id="internet-service-areas">{internetProvinceSelector.title}</h3>
-                <p>{internetProvinceSelector.description}</p>
+            <div className="cp-final-province-panel">
+              <div className="cp-final-province-map-slot">
+                <span>{internetProvinceSelector.mapPlaceholder}</span>
               </div>
-              <ul>
-                {internetProvinceCards.map((card) => (
-                  <li key={card.id}>
-                    <a href={card.href}>{card.name}</a>
-                  </li>
-                ))}
-              </ul>
+              <div className="cp-final-province-copy">
+                <div>
+                  <p>{internetProvinceSelector.title}</p>
+                  <h3>{internetProvinceSelector.heading}</h3>
+                  <p>{internetProvinceSelector.description}</p>
+                </div>
+                <ul className="cp-final-province-legend">
+                  <li>{internetProvinceSelector.available}</li>
+                  <li>{internetProvinceSelector.outside}</li>
+                </ul>
+              </div>
+            </div>
+            <nav aria-label={internetProvinceSelector.title} className="cp-final-province-links">
+              {internetProvinceCards.map((card) => (
+                <a key={card.id} href={card.href}>
+                  <strong>{card.name}</strong>
+                  <span>{card.action} →</span>
+                </a>
+              ))}
             </nav>
             <PlanCards cards={internetProvinceCards} label={page.plans.cardsLabel} asLink />
           </>

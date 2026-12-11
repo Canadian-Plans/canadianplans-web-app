@@ -4,6 +4,7 @@ import {
   landingBreadcrumb,
   landingFaqIntro,
   landingSkip,
+  preArrivalCompatibility,
   preArrivalDocuments,
   preArrivalSteps,
   pricesNote,
@@ -72,8 +73,8 @@ export const studentsLanding: LandingPageContent = {
     ],
   },
   blocks: [
-    preArrivalSteps('Get your student SIM in 3 steps'),
     { kind: 'slot', id: 'plans' },
+    preArrivalSteps('Get connected in three steps'),
     preArrivalDocuments('documents', 'What you need to order a student SIM', {
       title: 'Study permit or letter of introduction',
       body: 'You can order before the permit itself is issued; the letter of introduction is enough.',
@@ -124,6 +125,7 @@ export const studentsLanding: LandingPageContent = {
         note: 'Updated 23 October 2026',
       },
     },
+    preArrivalCompatibility,
   ],
   faq: {
     intro: landingFaqIntro({

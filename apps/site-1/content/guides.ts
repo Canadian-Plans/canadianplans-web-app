@@ -1195,7 +1195,12 @@ export const guidesIndexCopy = {
   title: 'Newcomer Guides: SIM Cards, Phone Plans & Internet in Canada | Canadian Plans',
   skip: 'Skip to guides',
   eyebrow: 'Newcomer guides',
-  heading: 'Plain answers about phones, SIM cards and internet in Canada',
+  heading: 'Phone and internet guides for Canada',
+  heroDescription:
+    'Plain answers about phones, SIM cards and internet in Canada, for anyone moving, visiting or living here.',
+  browseHeading: 'Explore the guides',
+  readGuide: 'Read guide',
+  readFeatured: 'Read this guide',
   description:
     'Guides to Canadian SIM cards, eSIM, phone plans, credit checks and home internet for international students, workers, new permanent residents and visitors. Written in plain English by the Canadian Plans team and checked against the carriers’ plan pages.',
   searchLabel: 'Search guides',

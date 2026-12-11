@@ -304,42 +304,14 @@ export const homeRedesign = {
   hero: {
     primary: { label: 'Find my plan', href: '/pre-arrival-sim#plans' },
     secondary: { label: 'Talk to an advisor', href: '/contact' },
-    toggleLabel: 'Who is this for',
-    audiences: {
-      newcomer: {
-        tab: "I'm moving to Canada",
-        eyebrow: 'Authorized Rogers, Fido & Chatr reseller · Surrey, BC',
-        title: 'Canadian SIM card and phone plans for newcomers, ready before you arrive.',
-        description:
-          'Order a Rogers, Fido or Chatr eSIM from any country and get your Canadian number before you fly. Add home internet when you move in. Nothing is paid online.',
-        price: 'eSIM plans from $35/mo + tax',
-        chips: ['✓ Nothing paid online', '✓ No credit check'],
-        needs: ['A number before I arrive', 'Home internet when I move in', 'Both'],
-        fieldLabel: 'Arrival date',
-        fieldHint: 'e.g. Jan 15, 2027',
-        cta: 'See plans for newcomers →',
-      },
-      resident: {
-        tab: 'I already live in Canada',
-        eyebrow: 'Authorized sales agent · Surrey, BC',
-        title: 'Phone and home internet plans in Canada, with the real price up front.',
-        description:
-          'Bring your own phone and keep your number, or book home internet in BC, Alberta, Manitoba and Saskatchewan. A real advisor sets it up with you.',
-        price: 'Mobile from $55/mo + tax',
-        chips: ['✓ No contract on mobile', '✓ Keep your number'],
-        needs: ['A mobile plan', 'Home internet', 'Mobile + internet bundle', 'Business internet'],
-        fieldLabel: 'Postal code',
-        fieldHint: 'e.g. V3T 1Z2',
-        cta: 'Show my plans →',
-      },
-    },
-    needLabel: 'I need',
-    assurances: ['No credit check on eSIM plans', 'Nothing paid until we confirm'],
-    carousel: { previous: 'Previous slide', next: 'Next slide', slide: 'Show slide' },
+    eyebrow: 'Canadian phone, internet and business plans',
+    title: ['Phone and internet plans', 'that match your needs.'],
+    description:
+      'From Canadian SIM cards and mobile plans to home internet and TV, find the right connection for your life.',
   },
   picker: {
     eyebrow: 'No contract on mobile plans',
-    title: 'What do you need in Canada?',
+    title: 'What kind of plan are you looking for?',
     description: 'Pick a service to see every plan and its real monthly price.',
     cards: [
       {
@@ -368,25 +340,53 @@ export const homeRedesign = {
   },
   benefits: {
     eyebrow: 'Why Canadian Plans',
-    title: 'Getting connected is easy with us',
+    title: 'Getting connected, made simple',
     items: [
       {
-        title: 'No upfront payment',
+        title: 'Internet speeds up to 2 Gbps',
+        body: 'Home internet speeds up to 2 Gbps, depending on your province.',
+        art: 'column-home-internet',
+        tone: 'blue',
+      },
+      {
+        title: 'No payment today',
         body: 'Nothing payable to Canadian Plans when you order. The provider bills you after activation.',
         art: 'column-mobile',
+        tone: 'amber',
       },
       {
-        title: 'A Canadian number before you fly',
-        body: 'Your advisor confirms your pre-arrival plan and sends the eSIM by email.',
+        title: 'Phone and internet plans in one place',
+        body: 'SIM, mobile, home and business internet plans, all in one place.',
         art: 'column-pre-arrival',
-      },
-      {
-        title: 'WiFi equipment included',
-        body: 'Home internet plans include a WiFi router and modem.',
-        art: 'column-home-internet',
+        tone: 'mint',
       },
     ],
   },
+  serviceSpotlight: {
+    eyebrow: 'Limited-time offer',
+    title: 'Up to 2 months without charges on home internet',
+    body: 'Explore home internet offers for Saskatchewan. Availability depends on your service address.',
+    features: ['No upfront payment', 'WiFi router and modem included', 'Unlimited data'],
+    action: { label: 'See Saskatchewan offers', href: '/home-internet/saskatchewan' },
+    art: 'art-home-internet',
+  },
+  serviceRows: [
+    {
+      key: 'pre-arrival',
+      title: 'Land in Canada with a working phone number',
+      action: 'See eSIM plans',
+    },
+    {
+      key: 'home-internet',
+      title: 'Home internet with free installation and no upfront payment',
+      action: 'See internet plans',
+    },
+    {
+      key: 'mobile',
+      title: 'Bring your own phone, keep your number',
+      action: 'See mobile plans',
+    },
+  ],
   columns: {
     label: 'Plan categories',
     hint: 'Swipe to see all →',
@@ -784,7 +784,7 @@ export const homeRedesign = {
   },
   faq: {
     eyebrow: 'FAQ',
-    title: 'Questions newcomers ask us',
+    title: 'Questions newcomers ask',
     description: 'Short answers first. For anything else, a real advisor can walk you through it.',
     helpTitle: 'Still have questions?',
     helpBody:
@@ -793,7 +793,7 @@ export const homeRedesign = {
     symbols: { expand: '+', collapse: '−' },
   },
   final: {
-    eyebrow: "Let's get you connected",
+    eyebrow: 'Start your order',
     title: 'So, what do you need today?',
     description:
       "Tap what fits and we'll show you the right plans with real prices. Need a phone plan and home internet? An advisor sets up both.",

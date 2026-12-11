@@ -1497,3 +1497,28 @@
   width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
   margin-inline: auto;
 }
+
+:root {
+  --cp-final-home-heading-width: 67.5rem;
+  --cp-final-home-intro-width: 45rem;
+  --cp-final-home-icon: 11.6875rem;
+  --cp-final-home-benefit-height: 25rem;
+  --cp-final-home-row-height: 27.5rem;
+  --cp-final-home-promo-height: 35.75rem;
+  --cp-final-section-wide: 8rem;
+  --cp-final-section-deep: 10rem;
+}
+
+:root {
+  --cp-final-hero-media-width: 30rem;
+  --cp-final-hero-copy-width: 36.25rem;
+  --cp-final-hero-gap: 7.75rem;
+}
+
+:root {
+  --cp-final-map-height: 45rem;
+}
+
+:root {
+  --cp-final-breadcrumb-height: 3.25rem;
+}

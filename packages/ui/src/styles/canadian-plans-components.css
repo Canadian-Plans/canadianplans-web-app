@@ -2101,3 +2101,28 @@
     align-items: center;
   }
 }
+
+@variant cp-chrome {
+  .cp-site-header[data-final-frame] .cp-nav-inner {
+    padding-block: var(--cp-space-14);
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-left {
+    display: contents;
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-links {
+    gap: var(--cp-space-32);
+  }
+
+  .cp-site-header[data-final-frame] .cp-nav-finder.cp-button {
+    min-height: var(--cp-space-60);
+    padding-inline: var(--cp-space-32);
+    font-size: var(--text-cp-figma-title-large);
+    font-weight: 500;
+  }
+
+  .cp-site-header[data-final-frame] .cp-brand-word {
+    font-size: var(--text-cp-figma-title-large);
+  }
+}

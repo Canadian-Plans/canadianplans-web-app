@@ -533,3 +533,61 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.cp-guides-hero {
+  padding-block: var(--cp-space-64);
+}
+
+.cp-guides-browse-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cp-space-16);
+}
+
+.cp-guides-browse-head h2 {
+  font-size: var(--text-cp-figma-headline-medium);
+  font-weight: 400;
+}
+
+.cp-guides-browse-head > span {
+  color: var(--cp-color-muted);
+}
+
+.cp-guides-card-read {
+  display: inline-flex;
+  color: var(--cp-color-blue);
+  font-weight: 500;
+}
+
+.cp-guides-featured .cp-guides-card-read {
+  align-self: start;
+  align-items: center;
+  padding-inline: var(--cp-space-24);
+  min-height: var(--cp-figma-control);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-blue);
+  color: var(--cp-color-white);
+}
+
+.cp-guides-results-inner {
+  align-items: stretch;
+}
+
+@variant cp-chrome {
+  .cp-guides-hero-inner {
+    row-gap: var(--cp-space-16);
+  }
+
+  .cp-guides-hero-inner h1 {
+    grid-column: 1;
+  }
+
+  .cp-guides-search {
+    grid-row: 1 / span 2;
+  }
+
+  .cp-guides-featured .cp-guides-card-copy {
+    justify-content: center;
+  }
+}

@@ -10,6 +10,9 @@ import {
 } from '@canadian-plans/ui/canadian-plans';
 import { redesignAssets, type RedesignAssetKey } from '@content/home-redesign';
 import type { LandingImage, LandingKitPage, LandingKitShared } from '@content/landing-kit';
+import { finalFrameHeroes } from '@content/final-frame-heroes';
+import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
+import { FinalFrameHero } from '@/components/shared/final-frame-hero';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
 
@@ -37,30 +40,65 @@ export function CategoryLanding({
   plans: ReactNode;
 }) {
   const schema = buildLandingSchema(siteBaseUrl(), page.breadcrumb, page.faq);
+  const finalHero = finalFrameHeroes[page.path];
+  const preArrival = page.path === '/pre-arrival-sim';
+  const internet = page.path === '/home-internet';
+  const mobile = page.path === '/mobile-plans';
   return (
-    <main id={shared.mainId} tabIndex={-1} className="cp-lp-main">
+    <main
+      id={shared.mainId}
+      tabIndex={-1}
+      className="cp-lp-main"
+      data-final-frame={finalHero ? shared.key : undefined}
+    >
       <script
         id={`${shared.key}-schema`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeLandingSchema(schema) }}
       />
-      <div className="cp-lp-section cp-lp-breadcrumb">
-        <div className="cp-lp-inner">
-          <CpBreadcrumb
-            items={page.breadcrumb}
-            label={shared.breadcrumbLabel}
-            separator={shared.separator}
-          />
-        </div>
-      </div>
-      <Hero page={page} />
-      <Proof shared={shared} />
+      {finalHero ? (
+        <FinalFrameHero
+          copy={finalHero}
+          media={landingArt(page.hero.art, page.hero.artLabel)}
+          badge={
+            preArrival
+              ? {
+                  label: page.hero.badge.top,
+                  price: `${page.hero.price}/mo`,
+                  note: page.plans.date,
+                }
+              : undefined
+          }
+        />
+      ) : (
+        <>
+          <div className="cp-lp-section cp-lp-breadcrumb">
+            <div className="cp-lp-inner">
+              <CpBreadcrumb
+                items={page.breadcrumb}
+                label={shared.breadcrumbLabel}
+                separator={shared.separator}
+              />
+            </div>
+          </div>
+          <Hero page={page} />
+          <Proof shared={shared} />
+        </>
+      )}
       <Plans page={page}>{plans}</Plans>
-      <Included shared={shared} />
-      <Showcase shared={shared} />
-      {shared.table ? <PlanComparison table={shared.table} /> : null}
-      <How shared={shared} />
-      {shared.spotlight ? <Spotlight spotlight={shared.spotlight} /> : null}
+      {internet || mobile ? shared.table ? <PlanComparison table={shared.table} /> : null : null}
+      {!mobile ? <Included shared={shared} /> : null}
+      {preArrival || internet ? <How shared={shared} /> : null}
+      {preArrival && shared.spotlight ? <Spotlight spotlight={shared.spotlight} /> : null}
+      {mobile && shared.spotlight ? <SimChoices spotlight={shared.spotlight} /> : null}
+      {mobile ? null : <Showcase shared={shared} />}
+      {!internet && !mobile && shared.table ? <PlanComparison table={shared.table} /> : null}
+      {!preArrival && !internet ? <How shared={shared} /> : null}
+      {!preArrival && !mobile && shared.spotlight ? (
+        <Spotlight spotlight={shared.spotlight} />
+      ) : null}
+      {mobile ? <Showcase shared={shared} /> : null}
+      {mobile ? <Included shared={shared} /> : null}
       <Who shared={shared} />
       <About shared={shared} />
       <LandingFaqSection shared={shared} page={page} />
@@ -354,6 +392,36 @@ function How({ shared }: { shared: LandingKitShared }) {
   );
 }
 
+function SimChoices({ spotlight }: { spotlight: NonNullable<LandingKitShared['spotlight']> }) {
+  const [support] = spotlight.facts.slice(2);
+  return (
+    <section
+      id={spotlight.id}
+      className="cp-lp-section cp-final-sim-choices"
+      aria-labelledby="esim-title"
+    >
+      <div className="cp-lp-inner">
+        <SectionHead
+          id="esim"
+          eyebrow={spotlight.eyebrow}
+          title={spotlight.title}
+          lead={spotlight.body}
+          align="center"
+        />
+        <dl>
+          {spotlight.facts.slice(0, 2).map((option) => (
+            <div key={option.label}>
+              <dt>{option.label}</dt>
+              <dd>{option.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {support ? <p className="cp-lp-note">{support.value}</p> : null}
+      </div>
+    </section>
+  );
+}
+
 function Spotlight({ spotlight: s }: { spotlight: NonNullable<LandingKitShared['spotlight']> }) {
   return (
     <section id={s.id} className="cp-lp-section cp-lp-spotlight" aria-labelledby={`${s.id}-title`}>
@@ -484,16 +552,15 @@ function Final({ shared, page }: { shared: LandingKitShared; page: LandingKitPag
   return (
     <section className="cp-lp-section cp-lp-final" aria-label={f.title}>
       <div className="cp-lp-inner">
-        <CpCtaBand
-          tone="navy"
-          content={{
-            title: f.title,
-            subtitle: f.subtitle,
-            primary: f.primary,
-            secondary: shared.final.secondary,
-          }}
-          icon={landingArt(shared.final.icon)}
-        />
+        {finalFrameHeroes[page.path] ? (
+          <FinalFrameCallout content={{ ...f, secondary: shared.final.secondary }} />
+        ) : (
+          <CpCtaBand
+            tone="navy"
+            content={{ ...f, secondary: shared.final.secondary }}
+            icon={landingArt(shared.final.icon)}
+          />
+        )}
         {page.moreLinks ? (
           <nav className="cp-lp-related" aria-label={page.moreLinks.title}>
             <strong>{page.moreLinks.title}</strong>

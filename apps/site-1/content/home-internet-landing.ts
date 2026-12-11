@@ -131,7 +131,11 @@ export const internetProvinceCards: readonly LandingPlanCard[] = internetProvinc
 
 export const internetProvinceSelector = {
   title: 'Service areas',
+  heading: 'Explore available provinces',
   description: 'Select a province to see plans. Availability depends on your service address.',
+  mapPlaceholder: 'Canada province map',
+  available: 'Available by service address',
+  outside: 'Outside current service area',
 } as const;
 
 const bestForOf = (plan: InternetPlan, tv: boolean): string => {
@@ -510,7 +514,7 @@ export const internetLandingPage: LandingKitPage = {
   },
   plans: {
     eyebrow: 'Plans and offers',
-    title: 'Find the best internet in your province.',
+    title: 'Find home internet by province',
     lead: 'Prices and offers are set per province, never per city. Pick yours to see every plan and the current offer. Taxes are extra.',
     date: 'Prices as of October 2026 · CAD',
     cardsLabel: 'Provinces',

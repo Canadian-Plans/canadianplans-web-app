@@ -33,7 +33,7 @@ export function HomeHowItWorks() {
                 <button
                   type="button"
                   className="cp-hd-how-step"
-                  aria-expanded={i === step}
+                  aria-pressed={i === step}
                   onClick={() => setStep(i)}
                 >
                   <span className="cp-hd-how-number">
@@ -42,7 +42,7 @@ export function HomeHowItWorks() {
                   </span>
                   <span className="cp-hd-how-text">
                     <span className="cp-hd-how-step-title">{item.title}</span>
-                    {i === step ? <span className="cp-hd-how-step-body">{item.body}</span> : null}
+                    <span className="cp-hd-how-step-body">{item.body}</span>
                   </span>
                 </button>
               </li>
