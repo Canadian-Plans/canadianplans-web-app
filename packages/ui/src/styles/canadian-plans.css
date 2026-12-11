@@ -1390,3 +1390,110 @@
 :root {
   --cp-track-mobile-upload-height: 11.9375rem;
 }
+
+/* Canadian Plans Figma Style guide 12:2 and Developer guide 394:388. */
+:root {
+  --cp-figma-surface-grey-hover: #f5f6f8;
+  --cp-figma-tint-blue: #eef2ff;
+  --cp-figma-tint-blue-line: #d5dfff;
+  --cp-figma-tint-navy: #eceff7;
+  --cp-figma-feedback-error-text: #b31c19;
+  --cp-figma-feedback-error-border: #d93025;
+  --cp-figma-feedback-error-background: #fdedea;
+  --cp-figma-primary-50: #edf2ff;
+  --cp-figma-primary-100: #d8e1ff;
+  --cp-figma-primary-200: #b5c6ff;
+  --cp-figma-primary-300: #87a3ff;
+  --cp-figma-primary-400: #547cff;
+  --cp-figma-primary-600: #1f4bde;
+  --cp-figma-primary-700: #1a3eb9;
+  --cp-figma-primary-800: #153191;
+  --cp-figma-primary-900: #0f236a;
+  --cp-figma-accent-mint-stroke: #1fb57a;
+  --cp-figma-tint-mint: #eafaf2;
+  --cp-figma-tint-mint-line: #c6f0db;
+  --cp-figma-accent-amber-stroke: #e8930c;
+  --cp-figma-accent-amber-star: #f5a400;
+  --cp-figma-accent-amber-warm: #fff8ec;
+  --cp-figma-tint-amber: #fff6e5;
+  --cp-figma-tint-amber-line: #ffe2b0;
+  --cp-figma-primary-500: var(--cp-color-blue);
+  --cp-figma-radius-input: var(--cp-space-12);
+  --cp-figma-radius-36: var(--cp-space-36);
+  --cp-figma-content: var(--cp-hd-content);
+  --cp-figma-article: 52rem;
+  --cp-figma-gutter: clamp(var(--cp-space-20), 8.889vw, 8rem);
+  --cp-figma-control: 2.75rem;
+  --cp-figma-hero-surface: #f3f4f8;
+  --cp-figma-hero-art-start: #e1e8ff;
+  --cp-figma-hero-art-end: var(--cp-figma-tint-mint);
+  --cp-figma-display-fluid: clamp(2.5rem, 6.667vw, var(--cp-text-96));
+  --cp-figma-heading-fluid: clamp(var(--cp-text-32), 4vw, var(--cp-text-48));
+}
+
+@theme {
+  --text-cp-figma-body-large: 1rem;
+  --text-cp-figma-body-large--line-height: 1.5rem;
+  --text-cp-figma-body-large--font-weight: 400;
+  --text-cp-figma-body-large--letter-spacing: 0.03125rem;
+  --text-cp-figma-body-medium: 0.875rem;
+  --text-cp-figma-body-medium--line-height: 1.25rem;
+  --text-cp-figma-body-medium--font-weight: 400;
+  --text-cp-figma-body-medium--letter-spacing: 0.01563rem;
+  --text-cp-figma-body-small: 0.75rem;
+  --text-cp-figma-body-small--line-height: 1rem;
+  --text-cp-figma-body-small--font-weight: 400;
+  --text-cp-figma-body-small--letter-spacing: 0.025rem;
+  --text-cp-figma-display-large: 4.5rem;
+  --text-cp-figma-display-large--line-height: 4.75rem;
+  --text-cp-figma-display-large--font-weight: 500;
+  --text-cp-figma-display-large--letter-spacing: -0.0625rem;
+  --text-cp-figma-display-medium: 3rem;
+  --text-cp-figma-display-medium--line-height: 3.25rem;
+  --text-cp-figma-display-medium--font-weight: 500;
+  --text-cp-figma-display-medium--letter-spacing: -0.03125rem;
+  --text-cp-figma-display-small: 2.25rem;
+  --text-cp-figma-display-small--line-height: 2.75rem;
+  --text-cp-figma-display-small--font-weight: 400;
+  --text-cp-figma-display-xl: 6rem;
+  --text-cp-figma-display-xl--line-height: 6.5rem;
+  --text-cp-figma-display-xl--font-weight: 500;
+  --text-cp-figma-display-xl--letter-spacing: -0.09375rem;
+  --text-cp-figma-headline-large: 2rem;
+  --text-cp-figma-headline-large--line-height: 2.5rem;
+  --text-cp-figma-headline-large--font-weight: 400;
+  --text-cp-figma-headline-medium: 1.75rem;
+  --text-cp-figma-headline-medium--line-height: 2.25rem;
+  --text-cp-figma-headline-medium--font-weight: 400;
+  --text-cp-figma-headline-small: 1.5rem;
+  --text-cp-figma-headline-small--line-height: 2rem;
+  --text-cp-figma-headline-small--font-weight: 400;
+  --text-cp-figma-label-large: 0.875rem;
+  --text-cp-figma-label-large--line-height: 1.25rem;
+  --text-cp-figma-label-large--font-weight: 500;
+  --text-cp-figma-label-large--letter-spacing: 0.00625rem;
+  --text-cp-figma-label-medium: 0.75rem;
+  --text-cp-figma-label-medium--line-height: 1rem;
+  --text-cp-figma-label-medium--font-weight: 500;
+  --text-cp-figma-label-medium--letter-spacing: 0.03125rem;
+  --text-cp-figma-label-small: 0.6875rem;
+  --text-cp-figma-label-small--line-height: 1rem;
+  --text-cp-figma-label-small--font-weight: 500;
+  --text-cp-figma-label-small--letter-spacing: 0.03125rem;
+  --text-cp-figma-title-large: 1.375rem;
+  --text-cp-figma-title-large--line-height: 1.75rem;
+  --text-cp-figma-title-large--font-weight: 400;
+  --text-cp-figma-title-medium: 1rem;
+  --text-cp-figma-title-medium--line-height: 1.5rem;
+  --text-cp-figma-title-medium--font-weight: 500;
+  --text-cp-figma-title-medium--letter-spacing: 0.00938rem;
+  --text-cp-figma-title-small: 0.875rem;
+  --text-cp-figma-title-small--line-height: 1.25rem;
+  --text-cp-figma-title-small--font-weight: 500;
+  --text-cp-figma-title-small--letter-spacing: 0.00625rem;
+}
+
+@utility cp-figma-container {
+  width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
+  margin-inline: auto;
+}
