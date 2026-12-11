@@ -41,6 +41,10 @@ export const fromIndiaLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · newcomer from India at Toronto Pearson arrivals, phone in hand',
+    image: {
+      src: '/images/guides/from-india-cover-v2.png',
+      alt: 'Illustration for travellers preparing to move from India to Canada',
+    },
     highlights: ['Order from India', 'No credit check', 'Keep your Indian number'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',

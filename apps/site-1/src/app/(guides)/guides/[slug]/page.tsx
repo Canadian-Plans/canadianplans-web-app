@@ -101,7 +101,13 @@ export default async function GuidePage({ params }: Props) {
           </header>
           <div className="cp-guide-body">
             <div className="cp-container cp-guide-body-grid">
-              <GuideContents items={contents} />
+              <div className="cp-guide-sidebar">
+                <GuideContents items={contents} />
+                <div className="cp-guide-aside">
+                  <GuidePromotion />
+                  <GuideShare />
+                </div>
+              </div>
               <div className="cp-guide-article">
                 <section className="cp-guide-quick">
                   <div>
@@ -140,10 +146,6 @@ export default async function GuidePage({ params }: Props) {
                 <div className="cp-guide-mobile-share">
                   <GuideShare />
                 </div>
-              </div>
-              <div className="cp-guide-aside">
-                <GuidePromotion />
-                <GuideShare />
               </div>
             </div>
           </div>

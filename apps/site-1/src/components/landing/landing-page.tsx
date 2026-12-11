@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import {
   CpBreadcrumb,
@@ -61,7 +62,13 @@ export function LandingPage({
           price={content.hero.price}
           pricePrefix={content.hero.pricePrefix}
           priceSuffix={content.hero.priceSuffix}
-          media={<span className="cp-rd-banner-photo">{content.hero.photo}</span>}
+          media={
+            content.hero.image ? (
+              <Image {...content.hero.image} fill sizes="(min-width: 1024px) 38vw, 100vw" />
+            ) : (
+              <span className="cp-rd-banner-photo">{content.hero.photo}</span>
+            )
+          }
         />
         <ul className="cp-landing-highlights">
           {content.hero.highlights.map((item) => (

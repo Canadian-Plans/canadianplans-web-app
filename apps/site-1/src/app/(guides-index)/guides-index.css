@@ -440,3 +440,96 @@
     padding-bottom: var(--cp-cat-page-gap);
   }
 }
+
+/* Guides hub / Search, Topic filter and Article cards. */
+.cp-guides-index main .cp-container {
+  width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
+}
+
+.cp-guides-hero {
+  background: var(--cp-color-grey);
+}
+
+.cp-guides-hero h1 {
+  font-size: var(--cp-figma-heading-fluid);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cp-guides-intro {
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+}
+
+.cp-guides-results-inner .cp-guides-topics {
+  align-self: start;
+  width: 100%;
+  padding-top: 0;
+}
+
+.cp-guides-topics .cp-chip {
+  min-height: var(--cp-figma-control);
+  font-size: var(--text-cp-figma-label-large);
+  font-weight: 500;
+}
+
+.cp-guides-topics .cp-chip[data-selected='true'] {
+  background: var(--cp-color-blue);
+}
+
+.cp-guides-featured {
+  background: var(--cp-color-sky);
+  color: var(--cp-color-ink);
+  border-radius: var(--cp-radius-28);
+}
+
+.cp-guides-featured .cp-guides-card-category {
+  color: var(--cp-color-blue);
+}
+
+.cp-guides-featured :is(.cp-guides-card-detail, .cp-guides-featured-description) {
+  color: var(--cp-hd-body);
+}
+
+.cp-guides-featured h2,
+.cp-guides-questions h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-guides-card h2 {
+  font-size: var(--text-cp-figma-title-large);
+  line-height: var(--text-cp-figma-title-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-guides-questions {
+  background: var(--cp-color-grey);
+}
+
+@variant cp-chrome {
+  .cp-guides-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--cp-space-64);
+    row-gap: var(--cp-space-12);
+  }
+
+  .cp-guides-hero-inner :is(h1, .cp-guides-intro) {
+    text-align: start;
+    grid-column: 1;
+  }
+
+  .cp-guides-search {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    justify-self: end;
+  }
+
+  .cp-guides-featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

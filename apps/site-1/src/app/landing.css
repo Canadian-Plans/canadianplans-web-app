@@ -522,3 +522,70 @@
     margin-top: var(--cp-landing-section-gap-stacked);
   }
 }
+
+/* Audience and country templates from Final Degsin. */
+.cp-landing .cp-container {
+  width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
+}
+
+.cp-landing .cp-cat-banner {
+  padding: var(--cp-space-40) var(--cp-space-32);
+  background: linear-gradient(var(--cp-figma-hero-surface), var(--cp-color-white));
+  border-radius: var(--cp-figma-radius-36);
+  color: var(--cp-color-ink);
+}
+
+.cp-landing .cp-cat-banner-title {
+  font-size: var(--cp-figma-heading-fluid);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cp-landing .cp-cat-banner-eyebrow {
+  align-self: start;
+  padding: var(--cp-space-6) var(--cp-space-14);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+  font-weight: 500;
+}
+
+.cp-landing .cp-cat-banner-description {
+  color: var(--cp-color-muted);
+}
+
+.cp-landing .cp-cat-banner-actions .cp-button {
+  min-height: var(--cp-space-56);
+  background: var(--cp-color-blue);
+  color: var(--cp-color-white);
+}
+
+.cp-landing .cp-cat-banner-media {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--cp-figma-radius-36);
+  background: var(--cp-color-sky);
+  color: var(--cp-color-navy);
+  overflow: hidden;
+}
+
+.cp-landing .cp-cat-banner-media img {
+  object-fit: cover;
+}
+
+.cp-landing :is(.cp-landing-heading, .cp-cat-quick h2, .cp-rd-faq h2) {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-landing .cp-landing-related-grid > div {
+  background: var(--cp-color-grey);
+}
+
+@variant cp-hd-sm {
+  .cp-landing .cp-cat-banner {
+    padding: var(--cp-space-24);
+  }
+}

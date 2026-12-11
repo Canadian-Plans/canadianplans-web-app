@@ -66,6 +66,11 @@ export function GuidesIndexList({
             />
             <CpButton onClick={search}>{guidesIndexCopy.searchButton}</CpButton>
           </div>
+
+        </div>
+      </section>
+      <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>
+        <div className="cp-container cp-guides-results-inner">
           <div className="cp-guides-topics" role="group" aria-label={guidesIndexCopy.topicsLabel}>
             {guidesIndexCopy.topics.map((item) => (
               <CpChip
@@ -80,10 +85,6 @@ export function GuidesIndexList({
               </CpChip>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>
-        <div className="cp-container cp-guides-results-inner">
           <p role="status" className="sr-only">
             {changed ? guidesIndexCopy.results(matches.length) : ''}
           </p>

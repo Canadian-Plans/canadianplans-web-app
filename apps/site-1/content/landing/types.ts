@@ -31,6 +31,7 @@ export interface LandingHero {
   readonly priceSuffix?: string;
   /** Caption for the photo slot until real photography exists. */
   readonly photo: string;
+  readonly image?: { readonly src: string; readonly alt: string };
   /** Short proof points under the banner. */
   readonly highlights: readonly string[];
 }
