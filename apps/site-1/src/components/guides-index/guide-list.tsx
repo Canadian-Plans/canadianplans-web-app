@@ -46,25 +46,28 @@ export function GuidesIndexList({
     <>
       <section className="cp-guides-hero" aria-labelledby="guides-title">
         <div className="cp-container cp-guides-hero-inner">
-          <h1 id="guides-title">{guidesIndexCopy.heading}</h1>
-          <p className="cp-guides-intro">{guidesIndexCopy.heroDescription}</p>
-          <div role="search" className="cp-guides-search">
+          <div className="cp-guides-hero-copy">
+            <h1 id="guides-title">{guidesIndexCopy.heading}</h1>
+            <p className="cp-guides-intro">{guidesIndexCopy.heroDescription}</p>
+          </div>
+          <form
+            role="search"
+            className="cp-guides-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              search();
+            }}
+          >
             <Input
               ref={input}
               type="search"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault();
-                  search();
-                }
-              }}
               aria-label={guidesIndexCopy.searchLabel}
               placeholder={guidesIndexCopy.searchPlaceholder}
             />
-            <CpButton onClick={search}>{guidesIndexCopy.searchButton}</CpButton>
-          </div>
+            <CpButton type="submit">{guidesIndexCopy.searchButton}</CpButton>
+          </form>
         </div>
       </section>
       <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>
@@ -100,7 +103,7 @@ export function GuidesIndexList({
             <>
               <div className="cp-guides-browse-head">
                 <h2>{guidesIndexCopy.browseHeading}</h2>
-                <span>{guidesIndexCopy.results(matches.length)}</span>
+                <span>{guidesIndexCopy.count(matches.length)}</span>
               </div>
               <ul ref={grid} className="cp-guides-grid">
                 {rows.map((guide) => (
@@ -113,7 +116,6 @@ export function GuidesIndexList({
           ) : null}
           {matches.filter((guide) => !guide.featured).length > limit ? (
             <CpButton
-              tone="outline"
               className="cp-guides-more"
               onClick={() => {
                 focusNew.current = rows.length;

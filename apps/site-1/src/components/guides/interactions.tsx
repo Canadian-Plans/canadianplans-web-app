@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { CpAsset, CpButton } from '@canadian-plans/ui/canadian-plans';
+import { CpAsset } from '@canadian-plans/ui/canadian-plans';
 import { guideAssets, guideCopy } from '@content/guides';
 
 export function GuideContents({
@@ -10,7 +10,7 @@ export function GuideContents({
   items: readonly { id: string; title: string }[];
   mobile?: boolean;
 }) {
-  const [active, setActive] = useState('needs');
+  const [active, setActive] = useState(items[0]?.id);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -74,61 +74,15 @@ export function GuideContents({
     </div>
   );
 }
-export function GuideHelpful() {
-  const [choice, setChoice] = useState<'yes' | 'no' | null>(null);
-  return (
-    <div className="cp-guide-helpful">
-      <p>{guideCopy.helpful.label}</p>
-      {(['yes', 'no'] as const).map((value) => (
-        <CpButton
-          key={value}
-          tone={choice === value ? 'ink' : 'outline'}
-          aria-pressed={choice === value}
-          onClick={() => setChoice(value)}
-        >
-          {guideCopy.helpful[value]}
-        </CpButton>
-      ))}
-      <span className="sr-only" role="status">
-        {choice ? guideCopy.helpful.feedback : ''}
-      </span>
-    </div>
-  );
-}
 export function GuideShare() {
-  const [status, setStatus] = useState('');
   const [shareUrl, setShareUrl] = useState('');
-  useEffect(
-    () =>
-      setShareUrl(
-        `https://wa.me/?text=${encodeURIComponent(window.location.origin + window.location.pathname)}`,
-      ),
-    [],
-  );
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(window.location.origin + window.location.pathname);
-      setStatus(guideCopy.share.copied);
-    } catch {
-      setStatus(guideCopy.share.failed);
-    }
-  }
+  useEffect(() => {
+    const url = window.location.origin + window.location.pathname;
+    setShareUrl(`https://wa.me/?text=${encodeURIComponent(url)}`);
+  }, []);
   return (
-    <div className="cp-guide-share">
-      <h2>{guideCopy.share.title}</h2>
-      <div>
-        <CpButton asChild tone="outline">
-          <a href={shareUrl || undefined} target="_blank" rel="noopener noreferrer">
-            {guideCopy.share.whatsapp}
-          </a>
-        </CpButton>
-        <CpButton tone="outline" onClick={copy}>
-          {status === guideCopy.share.copied ? status : guideCopy.share.copy}
-        </CpButton>
-      </div>
-      <span className="sr-only" role="status">
-        {status}
-      </span>
-    </div>
+    <a className="cp-guide-share" href={shareUrl || undefined} target="_blank" rel="noopener noreferrer">
+      {guideCopy.share}
+    </a>
   );
 }

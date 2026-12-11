@@ -33,12 +33,7 @@ export const siteChromeWithPromo = (
   promoMobileLabel: link.label,
 });
 
-/**
- * One footer for every page, as in the final homepage design (16 October 2026):
- * Plans / Help / Company columns and the email sign-up (preview only, nothing is sent).
- * Only real destinations: Careers waits for a careers page, and there are no social links
- * until a WhatsApp business number is published (owner decision 22 Oct 2026).
- */
+/** Footer for storefront routes outside the Final Degsin frames. */
 export const siteFooter: FooterContent = {
   ...footerContent,
   description:
@@ -99,6 +94,25 @@ export const siteFooter: FooterContent = {
     { label: 'Sitemap', href: '/sitemap.xml' },
     { label: 'Cookie settings', href: '#cookie-settings' },
   ],
+};
+
+/** Footer shown on the Final Degsin frames. Privacy includes the cookie settings control. */
+export const finalSiteFooter: FooterContent = {
+  ...siteFooter,
+  layout: 'final',
+  description:
+    'SIM cards, phone plans and home internet for newcomers to Canada. Get connected before you arrive, with no online payment.',
+  contactLinks: [
+    { label: '+1 778-682-3771', href: 'tel:+17786823771' },
+    { label: 'info@canadianplans.com', href: 'mailto:info@canadianplans.com' },
+    { label: '9981 Whalley Blvd, Surrey, BC', href: '/contact' },
+  ],
+  groups: siteFooter.groups.map((group) => ({
+    ...group,
+    links: group.links.filter(({ href }) => !['/track', '/search', '/about'].includes(href)),
+  })),
+  newsletter: undefined,
+  legal: siteFooter.legal.filter(({ href }) => href !== '#cookie-settings'),
 };
 
 /** `/plans` has no catalogue of its own: it sends the visitor to the plan pages. */

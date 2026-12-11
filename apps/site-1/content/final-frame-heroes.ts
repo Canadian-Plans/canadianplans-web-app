@@ -1,4 +1,5 @@
 import type { LandingLink } from './landing-kit';
+import { businessAdvisor } from './business-internet';
 
 export interface FinalFrameHeroCopy {
   readonly eyebrow?: string;
@@ -35,12 +36,12 @@ export const finalFrameHeroes: Readonly<Record<string, FinalFrameHeroCopy | unde
   },
   '/mobile-plans': {
     eyebrow: 'Mobile plans · Bring your own phone',
-    title: 'Keep your phone. Keep your number.',
+    title: 'Keep your phone.\nKeep your number.',
     description:
       'Compare 5G+ plans by data and coverage. Choose an eSIM or a physical SIM, and get help transferring your existing number.',
     primary: { label: 'Compare plans', href: '#plans' },
     secondary: { label: 'Check my phone', href: '#esim' },
-    points: [payment, billing],
+    points: ['$0 to submit a request', billing],
   },
   '/business-internet': {
     eyebrow: 'Business internet',
@@ -48,8 +49,8 @@ export const finalFrameHeroes: Readonly<Record<string, FinalFrameHeroCopy | unde
     description:
       'Tell us what your shop, office or home business needs. An advisor checks service availability and explains the options at your address.',
     primary: { label: 'Request a quote', href: '#quote' },
-    secondary: { label: 'Talk to an advisor', href: '/contact' },
-    points: [payment, 'Availability checked at your address'],
+    secondary: businessAdvisor,
+    points: ['$0 to submit a request', 'Availability checked at your address'],
   },
   '/pre-arrival-sim/students': {
     title: 'Canada SIM for international students',

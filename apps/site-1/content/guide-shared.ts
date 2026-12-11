@@ -76,6 +76,7 @@ export interface GuideArticle {
   readonly previewOnly: true;
   readonly slug: string;
   readonly title: string;
+  readonly heading?: string;
   readonly breadcrumbTitle: string;
   readonly category: string;
   readonly description: string;

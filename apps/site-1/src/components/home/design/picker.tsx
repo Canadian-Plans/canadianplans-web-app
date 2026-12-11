@@ -1,5 +1,4 @@
 import { categoryHrefs, homeRedesign } from '@content/home-redesign';
-import { HomeArt } from './art';
 
 export function HomePicker() {
   const picker = homeRedesign.picker;
@@ -11,7 +10,7 @@ export function HomePicker() {
           <li key={card.key}>
             <a href={categoryHrefs[card.key]}>
               <strong>{card.title}</strong>
-              <HomeArt name={card.icon} />
+              <span className="cp-final-home-picker-art" aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -36,9 +35,7 @@ export function HomeBenefits() {
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </div>
-              <div className="cp-final-benefit-art">
-                <HomeArt name={item.art} />
-              </div>
+              <div className="cp-final-benefit-art" aria-hidden="true" />
             </li>
           ))}
         </ul>

@@ -9,26 +9,35 @@ export function GuideIndexCard({
   guide: GuideCard;
   featured?: boolean;
 }) {
+  const imageClass = featured ? 'cp-guides-featured-image' : 'cp-guides-card-image';
+  const Heading = featured ? 'h2' : 'h3';
   return (
     <a
       href={guide.href}
       className={featured ? 'cp-guides-featured' : 'cp-guides-card'}
       data-guide-id={guide.id}
     >
-      <GuideCover
-        cover={guide.cover}
-        featured={featured}
-        caption={guide.caption}
-        className={featured ? 'cp-guides-featured-image' : 'cp-guides-card-image'}
-      />
+      {guide.cover ? (
+        <GuideCover
+          cover={guide.cover}
+          featured={featured}
+          caption={guide.caption}
+          className={imageClass}
+        />
+      ) : (
+        <div className={imageClass} aria-hidden="true" />
+      )}
       <div className="cp-guides-card-copy">
         <p className="cp-guides-card-category">
           {featured ? guidesIndexCopy.featuredPrefix : null}
           {guide.category}
         </p>
-        <h2>{guide.title}</h2>
+        <Heading>{guide.title}</Heading>
         {featured ? <p className="cp-guides-featured-description">{guide.description}</p> : null}
-        <p className="cp-guides-card-detail">{guide.detail}</p>
+        <p className="cp-guides-card-detail">
+          {featured ? guidesIndexCopy.featuredBy : null}
+          {guide.detail}
+        </p>
         <span className="cp-guides-card-read">
           {featured ? guidesIndexCopy.readFeatured : guidesIndexCopy.readGuide}
         </span>

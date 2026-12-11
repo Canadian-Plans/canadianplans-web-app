@@ -19,10 +19,16 @@ export function PlanTabs({
   groups,
   label,
   comparisons,
+  cardPanels,
+  tabLabels,
+  showDescription = true,
 }: {
   groups: readonly PlanTabGroup[];
   label: string;
   comparisons?: Readonly<Record<string, ReactNode>>;
+  cardPanels?: Readonly<Record<string, ReactNode>>;
+  tabLabels?: Readonly<Record<string, ReactNode>>;
+  showDescription?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -67,7 +73,7 @@ export function PlanTabs({
             onClick={() => setIndex(i)}
             onKeyDown={(event) => onKeyDown(event, i)}
           >
-            {group.title}
+            {tabLabels?.[group.id] ?? group.title}
           </button>
         ))}
       </div>
@@ -77,8 +83,8 @@ export function PlanTabs({
         aria-labelledby={`${base}-tab-${active.id}`}
         className="cp-lp-plan-tabpanel"
       >
-        <p className="cp-lp-plan-tabs-note">{active.description}</p>
-        <PlanCards cards={active.cards} label={active.title} />
+        {showDescription ? <p className="cp-lp-plan-tabs-note">{active.description}</p> : null}
+        {cardPanels?.[active.id] ?? <PlanCards cards={active.cards} label={active.title} />}
         {comparisons?.[active.id]}
       </div>
     </div>

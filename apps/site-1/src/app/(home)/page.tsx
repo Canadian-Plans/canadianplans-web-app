@@ -5,12 +5,13 @@ import { homeCopy } from '@content/home';
 import { homeRedesignFaq } from '@content/home-redesign';
 import { buildLandingSchema, serializeLandingSchema } from '@/lib/landing-schema';
 import { siteBaseUrl } from '@/lib/seo';
-import { siteChrome, siteFooter } from '@content/site-chrome';
+import { siteChrome, finalSiteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
 import { HomeHero } from '@/components/home/design/hero';
 import { HomeBenefits } from '@/components/home/design/picker';
 import { HomeExplorer } from '@/components/home/design/explorer';
+import { HomeValue } from '@/components/home/design/value';
 import { HomeHowItWorks } from '@/components/home/design/how-it-works';
 import { HomeFaq } from '@/components/home/design/faq';
 import { HomeFinalCta } from '@/components/home/design/final-cta';
@@ -20,10 +21,6 @@ export const metadata: Metadata = pageMetadata('/', {
   robots: publicRobots('/'),
 });
 
-/**
- * Homepage built to the owner's final homepage export (16 October 2026): every section is
- * a home design component on the `--cp-hd-*` tokens (see src/app/(home)/home-design.css).
- */
 export default function HomePage() {
   // FAQPage JSON-LD for the homepage questions (SEO rewrite, 23 October 2026).
   const schema = buildLandingSchema(siteBaseUrl(), [{ label: 'Home', href: '/' }], homeRedesignFaq);
@@ -42,11 +39,12 @@ export default function HomePage() {
         <HomeHero />
         <HomeBenefits />
         <HomeExplorer />
+        <HomeValue />
         <HomeHowItWorks />
         <HomeFaq />
         <HomeFinalCta />
       </main>
-      <Footer brand={siteChrome.brand} content={siteFooter} brandHref="/" />
+      <Footer brand={siteChrome.brand} content={finalSiteFooter} brandHref="/" />
     </>
   );
 }

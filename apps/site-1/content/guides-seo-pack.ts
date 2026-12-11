@@ -782,10 +782,11 @@ export const foreignPhoneCompatibilityGuide: GuideArticle = {
   previewOnly: true,
   slug: 'foreign-phone-compatibility-canada',
   title: 'Will my Indian phone work in Canada? Phones from abroad',
+  heading: 'Will my phone from India work in Canada?',
   breadcrumbTitle: 'Phones bought abroad',
   category: 'Phones & SIMs',
   description:
-    'Which phones from India, Bangladesh, the Philippines, Nigeria and China work on Canadian networks, which struggle, and how to check your exact model.',
+    'Which phones from India, Bangladesh, the Philippines, Nigeria and China work on Canadian networks, and how to check your exact model before you travel.',
   author: teamAuthor,
   reviewer: teamReviewer,
   updated: '2026-12-02',

@@ -1,0 +1,304 @@
+@reference '../../../(storefront)/globals.css';
+
+.cp-india-breadcrumb {
+  display: flex;
+  align-items: center;
+  min-height: var(--cp-final-breadcrumb-height);
+}
+
+.cp-india-breadcrumb .cp-breadcrumb {
+  padding: 0;
+  font-size: var(--cp-text-14);
+  line-height: var(--cp-space-18);
+}
+
+.cp-india-breadcrumb a {
+  color: var(--cp-color-blue);
+}
+
+.cp-india-final .cp-final-frame-hero-actions .cp-button[data-tone='white'] {
+  min-height: var(--cp-india-secondary-action-height);
+}
+
+.cp-india-final .cp-final-frame-hero-actions .cp-button[data-tone='white']::after {
+  content: '↓' / '';
+  font-size: var(--cp-text-20);
+  line-height: 1;
+}
+
+.cp-india-final .cp-arrival-final-plans {
+  background: var(--cp-color-white);
+}
+
+.cp-india-final .cp-arrival-plan[data-featured='true'] .cp-arrival-plan-carrier p {
+  color: var(--cp-color-white);
+}
+
+.cp-india-final .cp-arrival-note {
+  line-height: var(--text-cp-figma-body-medium--line-height);
+}
+
+.cp-india-why,
+.cp-india-faq {
+  padding-block: var(--cp-section-space-mobile);
+}
+
+.cp-india-why {
+  background: var(--cp-india-why-surface);
+}
+
+.cp-india-why > div {
+  display: grid;
+  gap: var(--cp-space-40);
+}
+
+.cp-india-why header {
+  display: grid;
+  gap: var(--cp-space-12);
+  text-align: center;
+}
+
+.cp-india-why header h2 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+}
+
+.cp-india-final .cp-india-kicker {
+  color: var(--cp-color-blue);
+  font-size: var(--cp-text-14);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: 500;
+}
+
+.cp-india-why header > p:not(.cp-india-kicker),
+.cp-india-phone-copy > p:not(.cp-india-kicker),
+.cp-india-faq header > p:not(.cp-india-kicker) {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+}
+
+.cp-india-why-grid,
+.cp-india-why-cards,
+.cp-india-compatibility > div,
+.cp-india-faq > div {
+  display: grid;
+  gap: var(--cp-space-24);
+}
+
+.cp-india-why-photo {
+  aspect-ratio: 1;
+  border-radius: var(--cp-radius-24);
+  background: var(--cp-india-photo-surface);
+}
+
+.cp-india-why-cards article {
+  display: grid;
+  gap: var(--cp-space-20);
+  justify-items: start;
+  align-content: center;
+  padding: var(--cp-space-24);
+  border-radius: var(--cp-radius-24);
+  background: var(--cp-color-white);
+}
+
+.cp-india-why-cards article > p {
+  border-radius: var(--cp-radius-999);
+  padding: var(--cp-space-6) var(--cp-space-14);
+  background: var(--cp-figma-tint-blue);
+  color: var(--cp-color-blue);
+  font-size: var(--cp-text-14);
+  font-weight: 500;
+}
+
+.cp-india-why-cards h3 {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+}
+
+.cp-india-why-cards ul {
+  display: grid;
+  gap: var(--cp-space-12);
+  padding-inline-start: var(--cp-space-20);
+  list-style: disc;
+  color: var(--cp-color-muted);
+}
+
+.cp-india-why-cards li::marker {
+  color: var(--cp-color-blue);
+}
+
+.cp-india-compatibility {
+  padding-block: var(--cp-section-space-mobile);
+}
+
+.cp-india-compatibility > div {
+  align-items: center;
+}
+
+.cp-india-phone-art {
+  aspect-ratio: 29 / 22;
+  border-radius: var(--cp-radius-32);
+  background: var(--cp-final-hero-media-background);
+}
+
+.cp-india-phone-copy {
+  display: grid;
+  gap: var(--cp-space-16);
+  justify-items: start;
+}
+
+.cp-india-phone-copy .cp-india-kicker,
+.cp-india-action .cp-arrival-kicker {
+  text-transform: uppercase;
+}
+
+.cp-india-phone-copy h2,
+.cp-india-faq h2 {
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: var(--text-cp-figma-display-medium--letter-spacing);
+}
+
+.cp-india-text-link {
+  color: var(--cp-color-blue);
+  font-size: var(--cp-text-14);
+  font-weight: 500;
+}
+
+.cp-india-text-link:hover {
+  text-decoration: underline;
+}
+
+.cp-india-faq .cp-rd-faq-help {
+  margin-top: var(--cp-space-16);
+}
+
+.cp-india-faq .cp-india-kicker {
+  color: var(--cp-color-mint-ink);
+}
+
+.cp-india-faq .cp-faq-item {
+  padding: 0;
+  border-top: var(--cp-border-thin) solid var(--cp-color-line);
+  border-bottom: 0;
+  border-radius: 0;
+}
+
+.cp-india-faq details:last-child {
+  border-bottom: var(--cp-border-thin) solid var(--cp-color-line);
+}
+
+.cp-india-faq .cp-faq-item summary {
+  min-height: calc(var(--cp-space-48) + var(--cp-space-28));
+  padding: var(--cp-space-12) 0;
+}
+
+.cp-india-faq .cp-faq-question {
+  font-size: var(--text-cp-figma-title-medium);
+  line-height: var(--text-cp-figma-title-medium--line-height);
+  font-weight: var(--text-cp-figma-title-medium--font-weight);
+  letter-spacing: normal;
+}
+
+.cp-india-faq .cp-faq-toggle {
+  background: var(--cp-color-ink);
+  color: var(--cp-color-white);
+}
+
+.cp-india-faq .cp-faq-answer {
+  margin: var(--cp-space-8) 0 0;
+  padding: 0 0 var(--cp-space-24);
+  max-width: none;
+  color: var(--cp-hd-body);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+}
+
+.cp-india-action .cp-final-frame-callout h2 {
+  max-width: var(--cp-india-final-title-width);
+  line-height: var(--text-cp-figma-display-medium--line-height);
+}
+
+.cp-india-action .cp-button {
+  padding-inline: var(--cp-space-20);
+}
+
+@variant cp-chrome {
+  .cp-india-final .cp-arrival-final-plans {
+    min-height: var(--cp-india-plans-height);
+  }
+
+  .cp-india-final .cp-arrival-final-plans [role='tablist'] {
+    display: grid;
+    grid-template-columns: minmax(0, 301fr) minmax(0, 243fr);
+    width: var(--cp-india-plan-toggle-width);
+  }
+
+  .cp-india-why,
+  .cp-india-faq {
+    padding-block: var(--cp-space-96);
+  }
+
+  .cp-india-why-grid {
+    grid-template-columns: minmax(0, var(--cp-india-photo-width)) minmax(0, 1fr);
+    gap: var(--cp-space-32);
+  }
+
+  .cp-india-why-photo {
+    position: sticky;
+    top: var(--cp-space-96);
+  }
+
+  .cp-india-why-cards article {
+    padding: var(--cp-space-40);
+    min-height: var(--cp-india-why-card-height);
+  }
+
+  .cp-india-compatibility {
+    padding-block: var(--cp-space-72);
+  }
+
+  .cp-india-compatibility > div {
+    grid-template-columns: minmax(0, var(--cp-final-hero-copy-width)) minmax(
+        0,
+        var(--cp-final-hero-media-width)
+      );
+    justify-content: space-between;
+  }
+
+  .cp-india-compatibility h2 {
+    max-width: 19ch;
+  }
+
+  .cp-india-faq {
+    min-height: var(--cp-india-faq-height);
+  }
+
+  .cp-india-faq > div {
+    grid-template-columns: minmax(0, var(--cp-india-faq-intro-width)) minmax(
+        0,
+        var(--cp-india-faq-list-width)
+      );
+    justify-content: space-between;
+  }
+
+  .cp-india-faq .cp-faq-item[open] {
+    min-height: var(--cp-india-faq-item-height);
+  }
+
+  .cp-india-faq .cp-faq-item[open]:nth-child(n + 3):nth-child(-n + 6) {
+    min-height: calc(var(--cp-india-faq-item-height) + var(--cp-space-24));
+  }
+
+  .cp-india-final .cp-final-audience-steps p {
+    line-height: var(--cp-space-22);
+  }
+
+  .cp-india-final .cp-final-audience-step-grid li > p {
+    line-height: var(--cp-space-20);
+  }
+}

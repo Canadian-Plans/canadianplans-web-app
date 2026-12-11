@@ -94,50 +94,6 @@ const offers: Record<InternetProvince, ProvinceOffer> = {
 const isTvPlan = (plan: InternetPlan) =>
   plan.id.includes('-tv-') || plan.id.includes('streamsaver');
 
-const tvBullet = (province: InternetProvince) =>
-  internetPlansByProvince[province].some((plan) => plan.id.includes('streamsaver'))
-    ? 'Optional StreamSaver TV bundle'
-    : 'Optional TV bundle: 120+ channels';
-
-/** One card per province on /home-internet; the card opens that province's page. */
-export const internetProvinceCards: readonly LandingPlanCard[] = internetProvinces.map(
-  (province) => {
-    const plans = internetPlansByProvince[province];
-    const offer = offers[province];
-    return {
-      id: `province-${province}`,
-      href: internetProvinceHref(province),
-      featured: province === 'SK',
-      tag: offer.badge,
-      name: internetProvinceNames[province],
-      context: `${plans.length} plans · ${offer.bullet.toLowerCase()}`,
-      fromLabel: 'From',
-      currency: '$',
-      price: `${lowestOf(plans)}`,
-      period: '/mo',
-      priceNote: 'CAD · taxes extra',
-      action: 'View plans & offers',
-      includesTitle: 'Every plan includes:',
-      includes: [
-        `Unlimited data up to ${topSpeedOf(plans)}`,
-        'Free WiFi router & modem',
-        'Free professional installation',
-        'No upfront payment',
-        tvBullet(province),
-      ],
-    };
-  },
-);
-
-export const internetProvinceSelector = {
-  title: 'Service areas',
-  heading: 'Explore available provinces',
-  description: 'Select a province to see plans. Availability depends on your service address.',
-  mapPlaceholder: 'Canada province map',
-  available: 'Available by service address',
-  outside: 'Outside current service area',
-} as const;
-
 const bestForOf = (plan: InternetPlan, tv: boolean): string => {
   if (tv) {
     return plan.id.includes('streamsaver')

@@ -2,12 +2,11 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/page-metadata';
 import { notFound } from 'next/navigation';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpAsset, CpBreadcrumb } from '@canadian-plans/ui/canadian-plans';
+import { CpBreadcrumb, CpButton } from '@canadian-plans/ui/canadian-plans';
 import { GuideCover } from '@/components/guides/cover';
-import { guideAssets, guideCopy, guidesIndexCopy } from '@content/guides';
-import { siteChrome, siteFooter } from '@content/site-chrome';
+import { guideAssets, guideCopy } from '@content/guides';
+import { finalSiteFooter, siteChrome } from '@content/site-chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
 import { findGuideIn } from '@/lib/guides/library';
 import { getGuideLibrary } from '@/lib/guides/sanity-source';
 import {
@@ -18,7 +17,7 @@ import {
 } from '@/lib/guide-content';
 import { publicRobots, siteBaseUrl } from '@/lib/seo';
 import { Footer } from '@/components/shared/chrome';
-import { GuideContents, GuideHelpful, GuideShare } from '@/components/guides/interactions';
+import { GuideContents, GuideShare } from '@/components/guides/interactions';
 import { ArticleBodyBlock, GuidePromotion, GuideText } from '@/components/guides/article-body';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -69,34 +68,26 @@ export default async function GuidePage({ params }: Props) {
                 label={guideCopy.breadcrumb}
                 separator={guideCopy.separator}
                 items={[
-                  { label: guideCopy.home, href: '/' },
                   { label: guideCopy.guides, href: '/guides' },
                   { label: article.breadcrumbTitle },
                 ]}
               />
-              <p className="cp-guide-category">{article.category}</p>
-              <h1 id="guide-title">{article.title}</h1>
-              <p className="cp-guide-description">{article.description}</p>
-              <div className="cp-guide-byline">
-                {[article.author, article.reviewer].map((person) => (
-                  <div key={person.label} className="cp-guide-person">
-                    <CpAsset asset={person.avatar} />
-                    <div>
-                      <p>{person.label}</p>
-                      <p>{person.detail}</p>
-                    </div>
+              <div className="cp-guide-hero-layout">
+                <div className="cp-guide-hero-copy">
+                  <p className="cp-guide-category">{article.category}</p>
+                  <h1 id="guide-title">{article.heading ?? article.title}</h1>
+                  <p className="cp-guide-description">{article.description}</p>
+                  <div className="cp-guide-byline">
+                    <p>{article.author.label} · {article.reviewer.label}</p>
+                    <p><time dateTime={article.updated}>{article.updatedLabel}</time> · {article.readingLabel}</p>
                   </div>
-                ))}
-                <div className="cp-guide-date">
-                  <time dateTime={article.updated}>{article.updatedLabel}</time>
-                  <p>{article.readingLabel}</p>
                 </div>
+                <GuideCover
+                  cover={library.covers.get(article.slug)}
+                  className="cp-guide-header-image"
+                  caption={article.imageCaption}
+                />
               </div>
-              <GuideCover
-                cover={library.covers.get(article.slug)}
-                className="cp-guide-header-image"
-                caption={article.imageCaption}
-              />
             </div>
           </header>
           <div className="cp-guide-body">
@@ -132,16 +123,10 @@ export default async function GuidePage({ params }: Props) {
                   </div>
                 </section>
                 <GuidePromotion className="cp-guide-mobile-promotion" />
-                <GuideCover
-                  cover={library.covers.get(article.slug)}
-                  className="cp-guide-mobile-image"
-                  caption={article.imageCaption}
-                />
                 <GuideContents items={contents} mobile />
                 {article.blocks.map((block) => (
                   <ArticleBodyBlock key={'id' in block ? block.id : block.kind} block={block} />
                 ))}
-                <GuideHelpful />
                 <p className="cp-guide-small">{article.sources}</p>
                 <div className="cp-guide-mobile-share">
                   <GuideShare />
@@ -168,6 +153,7 @@ export default async function GuidePage({ params }: Props) {
                       <p>{guide.category}</p>
                       <h3>{guide.title}</h3>
                       <p>{guide.detail}</p>
+                      <span className="cp-guide-related-action">{guideCopy.readGuide}</span>
                     </div>
                   </a>
                 </li>
@@ -175,11 +161,18 @@ export default async function GuidePage({ params }: Props) {
             </ul>
           </div>
         </section>
-        <div className="cp-container cp-guide-cta">
-          <FinalFrameCallout content={guidesIndexCopy.final} />
-        </div>
+        <section className="cp-guide-cta" aria-labelledby="guide-cta-title">
+          <div className="cp-container">
+            <h2 id="guide-cta-title">{guideCopy.final.title}</h2>
+            <p>{guideCopy.final.description}</p>
+            <CpButton asChild tone="white">
+              <a href={guideCopy.destinations.catalog}>{guideCopy.final.primary}</a>
+            </CpButton>
+            <a className="cp-guide-cta-advisor" href={guideCopy.destinations.advisor}>{guideCopy.final.secondary}</a>
+          </div>
+        </section>
       </main>
-      <Footer brand="Canadian Plans" content={siteFooter} assets={guideAssets} brandHref="/" />
+      <Footer brand="Canadian Plans" content={finalSiteFooter} assets={guideAssets} brandHref="/" />
       <script
         id="guide-article-schema"
         type="application/ld+json"

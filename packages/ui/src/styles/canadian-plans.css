@@ -135,6 +135,30 @@
   --cp-pa-success-mobile-size: 2.8125rem;
   --cp-pa-success-desktop-size: 4.5rem;
   --cp-pa-success-shadow: 0.25rem 0.25rem 0 var(--cp-color-ink);
+  --cp-india-secondary-action-height: 3.625rem;
+  --cp-india-why-surface: #f2f4f7;
+  --cp-india-photo-surface: #dbe5ff;
+  --cp-india-photo-width: 32.5rem;
+  --cp-india-why-card-height: 26.25rem;
+  --cp-india-plans-height: 80.25rem;
+  --cp-india-plan-toggle-width: 34.75rem;
+  --cp-india-faq-height: 86.75rem;
+  --cp-india-faq-intro-width: 23.6875rem;
+  --cp-india-faq-list-width: 42.5625rem;
+  --cp-india-faq-item-height: 9.8125rem;
+  --cp-india-final-title-width: 45rem;
+  --cp-arrival-final-plan-height: 41.25rem;
+  --cp-arrival-final-head-width: 48.75rem;
+  --cp-arrival-final-bento-tall: 26.25rem;
+  --cp-arrival-final-bento-short: 15rem;
+  --cp-arrival-final-steps-height: 37rem;
+  --cp-arrival-final-guide-height: 41.375rem;
+  --cp-arrival-final-phone-width: 12.5rem;
+  --cp-arrival-final-phone-edge: 0.4375rem;
+  --cp-arrival-final-phone-radius: 2.125rem;
+  --cp-arrival-final-photo-width: 32.5rem;
+  --cp-arrival-final-audience-height: 25.625rem;
+  --cp-arrival-final-cta-height: 23.625rem;
   --cp-pa-confirmation-title-line: 4.75rem;
   --cp-pa-copy-line: 1.8125rem;
   --cp-pa-error-line: 1.3125rem;
@@ -156,12 +180,15 @@
 
 :root {
   /* Guides index 121:3 / 219:2. */
-  --cp-guides-title-width: 57.5rem;
-  --cp-guides-search-width: 40rem;
+  --cp-guides-title-width: 36.25rem;
+  --cp-guides-search-width: 30rem;
   --cp-guides-feature-image-width: 35rem;
-  --cp-guides-card-width: 24.125rem;
+  --cp-guides-feature-min-height: 29.875rem;
   --cp-guides-feature-photo-mobile: 12.5rem;
-  --cp-guides-card-photo-desktop: 11.25rem;
+  --cp-guides-card-photo-desktop: 13.25rem;
+  --cp-guides-card-min-height: 29.8125rem;
+  --cp-guides-questions-title: 2.75rem;
+  --cp-guides-search-line: #e3e8f0;
 }
 
 :root {
@@ -184,6 +211,21 @@
   --cp-guide-toc-active-line: 0.1875rem;
   --cp-guide-line-25: 1.5625rem;
   --cp-guide-quick-line-radius: 0.1875rem;
+  /* Final Degsin article template, Figma 386:854. */
+  --cp-guide-final-cover-fill: #dbe5ff;
+  --cp-guide-final-gradient: linear-gradient(161.49deg, #e2eaff 14.286%, #effaf4 85.714%);
+  --cp-guide-final-sidebar: 18.5rem;
+  --cp-guide-final-section-title: 1.9375rem;
+  --cp-guide-final-section-line: 2.8125rem;
+  --cp-guide-final-quick-title: 1.4375rem;
+  --cp-guide-final-quick-line: 2.0625rem;
+  --cp-guide-final-heading-line: 4.3125rem;
+  --cp-guide-final-related-card: 31.875rem;
+  --cp-guide-final-related-cover: 11.625rem;
+  --cp-guide-final-related-gap: 1.5625rem;
+  --cp-guide-final-cta-title: 2.3125rem;
+  --cp-guide-final-cta-line: 3.3125rem;
+  --cp-guide-final-cta-button: 14.3125rem;
 }
 
 :root {
@@ -1503,15 +1545,41 @@
   --cp-final-home-intro-width: 45rem;
   --cp-final-home-icon: 11.6875rem;
   --cp-final-home-benefit-height: 25rem;
+  --cp-final-home-benefit-art: 15.625rem;
   --cp-final-home-row-height: 27.5rem;
-  --cp-final-home-promo-height: 35.75rem;
+  --cp-final-home-promo-height: 35.8125rem;
+  --cp-final-home-offer-art: 26.25rem;
+  --cp-final-home-explorer-start: 6.125rem;
+  --cp-final-home-value-art-width: 15rem;
+  --cp-final-home-value-art-height: 11.25rem;
+  --cp-final-home-value-card-height: 25.625rem;
+  --cp-final-home-value-shadow: 0 0.5rem 1.5rem rgb(140 102 38 / 0.06);
+  --cp-final-home-how-head-height: 15.9rem;
+  --cp-final-home-how-body-height: 38.5rem;
+  --cp-final-home-faq-intro-width: 23.6667rem;
+  --cp-final-home-faq-list-width: 42.5417rem;
+  --cp-final-home-faq-open-padding: 1.60625rem;
+  --cp-final-home-faq-open-toggle: 2.82844rem;
+  --cp-final-home-hero-outline-height: 3.9375rem;
+  --cp-final-home-hero-outline-width: 0.09375rem;
+  --cp-final-home-cta-highlight: 28.75rem;
   --cp-final-section-wide: 8rem;
   --cp-final-section-deep: 10rem;
 }
 
 :root {
-  --cp-final-hero-media-width: 30rem;
+  --cp-final-hero-media-width: 29.95833rem;
+  --cp-final-hero-media-background: linear-gradient(132.67deg, #e2eaff 14.286%, #effaf4 85.714%);
   --cp-final-hero-copy-width: 36.25rem;
+  --cp-final-brand-width: 8.775rem;
+  --cp-final-brand-height: 2.575rem;
+  --cp-final-nav-columns: 7.2625rem 6.5rem 5.65625rem 7.75rem 3.15625rem;
+  --cp-final-nav-finder-width: 11.3125rem;
+  --cp-final-nav-finder-size: 1.25rem;
+  --cp-final-footer-about-width: 23.6667rem;
+  --cp-final-footer-description-width: 22.3046rem;
+  --cp-final-footer-column-gap: 7.8125rem;
+  --cp-final-footer-social-gap: 1.8125rem;
   --cp-final-hero-gap: 7.75rem;
 }
 
@@ -1521,4 +1589,110 @@
 
 :root {
   --cp-final-breadcrumb-height: 3.25rem;
+}
+
+/* Final Degsin Home Internet frame geometry. */
+:root {
+  --cp-hi-directory-gap: 1.625rem;
+  --cp-hi-map-sidebar-padding: 0.875rem;
+  --cp-hi-speed-card-height: 25.0625rem;
+  --cp-hi-included-card-height: 25.625rem;
+  --cp-hi-included-art-height: 11.25rem;
+  --cp-hi-checklist-card-height: 10.625rem;
+  --cp-hi-install-body-height: 34rem;
+  --cp-hi-tv-art-size: 26.25rem;
+  --cp-hi-faq-row-height: 4.8125rem;
+  --cp-hi-faq-open-height: 9.8125rem;
+  --cp-hi-final-height: 23.625rem;
+  --cp-hi-map-legend-swatch: 0.625rem;
+  --cp-hi-included-shadow: 0 var(--cp-space-8) var(--cp-space-24) rgb(140 102 38 / 0.06);
+  --cp-hi-province-title-leading: 3rem;
+}
+
+:root {
+  --cp-mobile-frame-card-height: 47.125rem;
+  --cp-mobile-frame-sim-height: 12.625rem;
+  --cp-mobile-frame-photo-height: 28.75rem;
+  --cp-mobile-frame-faq-intro-width: 23.6875rem;
+  --cp-mobile-frame-faq-list-width: 42.5625rem;
+  --cp-mobile-frame-table-min-width: 34rem;
+  --cp-mobile-frame-art-start: #e2eaff;
+  --cp-mobile-frame-art-end: #effaf4;
+}
+
+:root {
+  --cp-business-audience-tint: #e8eeff;
+  --cp-business-audience-media-height: 13.75rem;
+  --cp-business-audience-card-height: 25rem;
+  --cp-business-feature-card-height: 16.25rem;
+  --cp-business-process-card-height: 15.4375rem;
+  --cp-business-process-tail: 4.625rem;
+  --cp-business-quote-intro-width: 25rem;
+  --cp-business-quote-select-height: 3.375rem;
+  --cp-business-quote-textarea-height: 7rem;
+  --cp-business-quote-submit-width: 16.5rem;
+  --cp-business-faq-intro-width: 23.6875rem;
+  --cp-business-faq-list-width: 42.5625rem;
+  --cp-business-faq-question-height: 4.75rem;
+  --cp-business-faq-answer-height: 3rem;
+  --cp-business-cta-glow-size: 28.75rem;
+  --cp-business-cta-glow-offset: 11.25rem;
+}
+
+:root {
+  --cp-final-audience-steps-height: 51.875rem;
+  --cp-final-audience-cards-gap: 1.5625rem;
+  --cp-final-audience-steps-top: 4.75rem;
+  --cp-final-audience-step-height: 27.75rem;
+  --cp-final-audience-step-middle-height: 29.5rem;
+  --cp-final-audience-step-copy-width: 17.5rem;
+  --cp-final-audience-step-title-size: 1.5625rem;
+  --cp-final-audience-step-title-line: 2.0625rem;
+  --cp-final-audience-step-label-width: 4.875rem;
+  --cp-final-audience-step-phone-width: 11.5625rem;
+  --cp-final-audience-step-phone-height: 14rem;
+  --cp-final-audience-step-notch-height: 0.3125rem;
+
+  --cp-students-crumb-height: 3.375rem;
+  --cp-students-plans-height: 72.25rem;
+  --cp-students-plan-height: 41.25rem;
+  --cp-students-essentials-height: 35.75rem;
+  --cp-students-essentials-card-height: 14.5rem;
+  --cp-students-compatibility-art-height: 27.5rem;
+  --cp-students-checklist-height: 34.25rem;
+  --cp-students-checklist-card-height: 11.75rem;
+  --cp-students-faq-question-height: 4.75rem;
+  --cp-students-faq-intro-width: 23.6875rem;
+  --cp-students-faq-list-width: 42.5625rem;
+  --cp-students-faq-item-height: 9.8125rem;
+  --cp-students-final-panel-height: 23.625rem;
+  --cp-students-final-copy-width: 45rem;
+}
+
+/* Standalone pre-arrival plan catalogue frame (379:902). */
+:root {
+  --cp-catalog-hero-title: 3.25rem;
+  --cp-catalog-hero-title-line: 4.375rem;
+  --cp-catalog-hero-copy-width: 48.75rem;
+  --cp-catalog-section-title: 2.4375rem;
+  --cp-catalog-card-height: 41.25rem;
+  --cp-catalog-card-shadow: 0 0.5rem 1.5rem rgb(18 26 64 / 0.05);
+  --cp-catalog-toggle-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.08);
+  --cp-catalog-price-size: 3rem;
+  --cp-catalog-table-min: 43rem;
+  --cp-catalog-table-head: 9rem;
+  --cp-catalog-table-row: 3.8125rem;
+  --cp-catalog-option-height: 21rem;
+  --cp-catalog-fit-gap: 2.75rem;
+  --cp-catalog-fit-padding: 4.75rem;
+  --cp-catalog-fit-photo-width: 32.25rem;
+  --cp-catalog-fit-photo-height: 26.75rem;
+  --cp-catalog-fit-content-height: 29.0625rem;
+  --cp-catalog-faq-width: 23.6875rem;
+  --cp-catalog-faq-list-width: 42.5625rem;
+  --cp-catalog-faq-height: 26.25rem;
+  --cp-catalog-faq-control: 4.75rem;
+  --cp-catalog-related-padding: 2.375rem;
+  --cp-catalog-related-heading-line: 2.6875rem;
+  --cp-catalog-related-link-height: 2.875rem;
 }

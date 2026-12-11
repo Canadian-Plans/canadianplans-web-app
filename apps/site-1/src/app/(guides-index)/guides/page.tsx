@@ -2,12 +2,12 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
+import { CpButton } from '@canadian-plans/ui/canadian-plans';
 import { guidesIndexAssets, guidesIndexCopy } from '@content/guides';
 import { getGuideLibrary } from '@/lib/guides/sanity-source';
-import { siteChrome, siteFooter } from '@content/site-chrome';
+import { siteChrome, finalSiteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
 import { GuidesIndexList } from '@/components/guides-index/guide-list';
 import { GuideIndexCard } from '@/components/guides-index/guide-card';
 export const metadata: Metadata = pageMetadata('/guides', {
@@ -39,26 +39,47 @@ export default async function GuidesPage() {
         />
         <section className="cp-guides-questions" aria-labelledby="guides-questions">
           <div className="cp-container">
-            <h2 id="guides-questions">{guidesIndexCopy.peopleHeading}</h2>
+            <div className="cp-guides-questions-heading">
+              <p>{guidesIndexCopy.peopleEyebrow}</p>
+              <h2 id="guides-questions">{guidesIndexCopy.peopleHeading}</h2>
+              <p>{guidesIndexCopy.peopleDescription}</p>
+            </div>
             <ul>
               {guidesIndexCopy.questions.map((question) => (
                 <li key={question.id}>
-                  <a href={question.href}>
-                    <span>{question.text}</span>
-                    <span aria-hidden="true">{guidesIndexCopy.arrow}</span>
-                  </a>
+                  <a href={question.href}>{question.text}</a>
                 </li>
               ))}
             </ul>
           </div>
         </section>
-        <div className="cp-container cp-guides-cta">
-          <FinalFrameCallout content={guidesIndexCopy.final} />
-        </div>
+        <section className="cp-container cp-guides-cta" aria-labelledby="guides-next-step">
+          <div className="cp-guides-cta-panel">
+            <div className="cp-guides-cta-copy">
+              <p>{guidesIndexCopy.closing.eyebrow}</p>
+              <h2 id="guides-next-step">{guidesIndexCopy.closing.title}</h2>
+              <p>{guidesIndexCopy.closing.subtitle}</p>
+            </div>
+            <div className="cp-guides-cta-actions">
+              <CpButton asChild tone="white">
+                <a href={guidesIndexCopy.closing.primary.href}>
+                  {guidesIndexCopy.closing.primary.label}
+                  <span aria-hidden="true">{guidesIndexCopy.arrow}</span>
+                </a>
+              </CpButton>
+              <CpButton asChild tone="outline-inverse">
+                <a href={guidesIndexCopy.closing.secondary.href}>
+                  {guidesIndexCopy.closing.secondary.label}
+                  <span aria-hidden="true">{guidesIndexCopy.arrow}</span>
+                </a>
+              </CpButton>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer
         brand="Canadian Plans"
-        content={siteFooter}
+        content={finalSiteFooter}
         assets={guidesIndexAssets}
         brandHref="/"
       />

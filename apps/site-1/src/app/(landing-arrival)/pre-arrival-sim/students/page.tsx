@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { arrivalChrome } from '@content/pre-arrival';
-import { siteChromeWithPromo, siteFooter } from '@content/site-chrome';
-import { studentsLanding, studentsPlanHeading } from '@content/landing/students';
+import { siteChromeWithPromo, finalSiteFooter } from '@content/site-chrome';
+import { studentsLanding } from '@content/landing/students';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { PlanPicker } from '@/components/pre-arrival/interactive';
 import { componentAssets } from '@content/components';
-import { LandingPage } from '@/components/landing/landing-page';
+import { FinalStudentsPage } from '@/components/landing/students/final-page';
 import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 
@@ -32,11 +31,13 @@ export default function StudentsPage() {
           href: '/home-internet',
         })}
       />
-      <LandingPage
-        content={page}
-        slots={{ plans: <PlanPicker defaultAudience="student" heading={studentsPlanHeading} /> }}
+      <FinalStudentsPage />
+      <Footer
+        brand={siteFooterBrand}
+        content={finalSiteFooter}
+        assets={componentAssets}
+        brandHref="/"
       />
-      <Footer brand={siteFooterBrand} content={siteFooter} assets={componentAssets} brandHref="/" />
     </>
   );
 }

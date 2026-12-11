@@ -12,7 +12,7 @@ import {
   Textarea,
 } from '@canadian-plans/ui';
 import { CpButton } from '@canadian-plans/ui/canadian-plans';
-import { businessCopy, businessNeeds } from '@content/business-internet';
+import { businessAdvisor, businessCopy, businessNeeds } from '@content/business-internet';
 import { businessQuotePreviewAction } from '@/app/(business-internet)/actions';
 import {
   businessQuoteFields,
@@ -74,16 +74,20 @@ export function BusinessQuoteForm() {
   return (
     <section
       id="quote"
-      className="cp-container cp-business-quote"
+      className="cp-figma-container cp-business-quote"
       aria-labelledby="business-quote-title"
     >
-      <div className="cp-business-quote-intro">
-        <p className="cp-rd-eyebrow cp-rd-eyebrow-mint">{copy.eyebrow}</p>
-        <h2 id="business-quote-title" className="cp-rd-heading">
-          {copy.title}
-        </h2>
-        <p className="cp-rd-lead">{copy.description}</p>
-        <p className="cp-business-quote-note">{copy.previewNote}</p>
+      <div className="cp-final-business-intro">
+        <p className="cp-final-business-eyebrow">{copy.eyebrow}</p>
+        <h2 id="business-quote-title">{copy.title}</h2>
+        <p>{copy.description}</p>
+        <div className="cp-final-business-help">
+          <strong>{copy.helpTitle}</strong>
+          <p>{copy.helpBody}</p>
+          <CpButton asChild>
+            <a href={businessAdvisor.href}>{businessAdvisor.label}</a>
+          </CpButton>
+        </div>
       </div>
       <form
         ref={form}
@@ -95,6 +99,43 @@ export function BusinessQuoteForm() {
         aria-busy={pending}
       >
         <fieldset className="cp-business-quote-fields" disabled={pending}>
+          <FormField
+            id="business-postalCode"
+            label={copy.postalCode.label}
+            error={errors.postalCode}
+          >
+            <Input
+              className="cp-business-input"
+              name="postalCode"
+              value={values.postalCode}
+              onChange={(event) => update('postalCode', event.target.value)}
+              placeholder={copy.postalCode.placeholder}
+              required
+              maxLength={7}
+              autoComplete="postal-code"
+            />
+          </FormField>
+          <Select
+            name="need"
+            required
+            value={values.need}
+            onValueChange={(value) => update('need', value)}
+            disabled={pending}
+          >
+            <FormField id="business-need" label={copy.need.label} error={errors.need}>
+              <SelectTrigger className="cp-business-input cp-business-select">
+                <SelectValue placeholder={copy.need.placeholder} />
+              </SelectTrigger>
+            </FormField>
+            <SelectContent className="cp-design cp-business-select-menu">
+              {businessNeeds.map((need) => (
+                <SelectItem key={need.value} value={need.value}>
+                  {need.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="cp-business-quote-wide cp-business-service-area">{copy.serviceArea}</p>
           <FormField
             id="business-businessName"
             label={copy.businessName.label}
@@ -136,12 +177,7 @@ export function BusinessQuoteForm() {
               autoComplete="email"
             />
           </FormField>
-          <FormField
-            id="business-phone"
-            label={copy.phone.label}
-            hint={copy.phone.hint}
-            error={errors.phone}
-          >
+          <FormField id="business-phone" label={copy.phone.label} error={errors.phone}>
             <Input
               className="cp-business-input"
               name="phone"
@@ -153,43 +189,6 @@ export function BusinessQuoteForm() {
               autoComplete="tel"
             />
           </FormField>
-          <FormField
-            id="business-postalCode"
-            label={copy.postalCode.label}
-            error={errors.postalCode}
-          >
-            <Input
-              className="cp-business-input"
-              name="postalCode"
-              value={values.postalCode}
-              onChange={(event) => update('postalCode', event.target.value)}
-              placeholder={copy.postalCode.placeholder}
-              required
-              maxLength={7}
-              autoComplete="postal-code"
-            />
-          </FormField>
-          <Select
-            name="need"
-            required
-            value={values.need}
-            onValueChange={(value) => update('need', value)}
-            disabled={pending}
-          >
-            <FormField id="business-need" label={copy.need.label} error={errors.need}>
-              <SelectTrigger className="cp-business-input cp-business-select">
-                <SelectValue placeholder={copy.need.placeholder} />
-                <span aria-hidden="true">{copy.need.indicator}</span>
-              </SelectTrigger>
-            </FormField>
-            <SelectContent className="cp-design cp-business-select-menu">
-              {businessNeeds.map((need) => (
-                <SelectItem key={need.value} value={need.value}>
-                  {need.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           <div className="cp-business-quote-wide">
             <FormField id="business-notes" label={copy.notes.label} error={errors.notes}>
               <Textarea
@@ -203,9 +202,18 @@ export function BusinessQuoteForm() {
             </FormField>
           </div>
         </fieldset>
+        <label className="cp-business-quote-updates">
+          <input type="checkbox" disabled={pending} />
+          <span>{copy.updates}</span>
+        </label>
+        <p className="cp-business-quote-privacy">
+          {copy.privacyLead}
+          <a href={copy.privacyLink.href}>{copy.privacyLink.label}</a>.
+        </p>
         <CpButton type="submit" scale="large" disabled={pending}>
           {pending ? copy.pending : copy.submit}
         </CpButton>
+        <p className="cp-business-quote-note">{copy.previewNote}</p>
         <p role="status" className={feedback || pending ? 'cp-business-feedback' : 'sr-only'}>
           {pending ? copy.pending : feedback}
         </p>

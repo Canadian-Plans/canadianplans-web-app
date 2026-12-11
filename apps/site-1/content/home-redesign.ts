@@ -318,20 +318,17 @@ export const homeRedesign = {
         key: 'pre-arrival',
         title: 'SIM before you arrive',
         price: 'From $35/mo',
-        icon: 'picker-pre-arrival',
       },
-      { key: 'mobile', title: 'Mobile Plans', price: 'From $55/mo', icon: 'picker-mobile' },
+      { key: 'mobile', title: 'Mobile Plans', price: 'From $55/mo' },
       {
         key: 'home-internet',
         title: 'Home Internet',
         price: 'From $50/mo',
-        icon: 'picker-home-internet',
       },
       {
         key: 'business',
         title: 'Business Internet',
         price: 'Get a quote',
-        icon: 'picker-business',
       },
     ],
     more: 'See plans →',
@@ -343,50 +340,69 @@ export const homeRedesign = {
     title: 'Getting connected, made simple',
     items: [
       {
-        title: 'Internet speeds up to 2 Gbps',
+        title: 'Internet up to 2 Gbps',
         body: 'Home internet speeds up to 2 Gbps, depending on your province.',
-        art: 'column-home-internet',
         tone: 'blue',
       },
       {
         title: 'No payment today',
-        body: 'Nothing payable to Canadian Plans when you order. The provider bills you after activation.',
-        art: 'column-mobile',
+        body: 'Nothing is paid on this website. You pay once you are connected.',
         tone: 'amber',
       },
       {
-        title: 'Phone and internet plans in one place',
+        title: 'Perfect plans for everyone',
         body: 'SIM, mobile, home and business internet plans, all in one place.',
-        art: 'column-pre-arrival',
         tone: 'mint',
       },
     ],
   },
   serviceSpotlight: {
     eyebrow: 'Limited-time offer',
-    title: 'Up to 2 months without charges on home internet',
-    body: 'Explore home internet offers for Saskatchewan. Availability depends on your service address.',
+    title: 'Up to 2 months free on home internet',
+    body: 'High-speed unlimited internet in Saskatchewan. No upfront payment, and a WiFi router and modem are included. Availability depends on your service address.',
     features: ['No upfront payment', 'WiFi router and modem included', 'Unlimited data'],
-    action: { label: 'See Saskatchewan offers', href: '/home-internet/saskatchewan' },
-    art: 'art-home-internet',
+    action: { label: 'Get 2 months free', href: '/home-internet/saskatchewan' },
   },
   serviceRows: [
     {
       key: 'pre-arrival',
+      eyebrow: 'Pre-arrival SIM',
       title: 'Land in Canada with a working phone number',
       action: 'See eSIM plans',
     },
     {
       key: 'home-internet',
+      eyebrow: 'Home Internet',
       title: 'Home internet with free installation and no upfront payment',
       action: 'See internet plans',
     },
     {
       key: 'mobile',
+      eyebrow: 'Mobile Plans',
       title: 'Bring your own phone, keep your number',
       action: 'See mobile plans',
     },
   ],
+  value: {
+    eyebrow: 'Why Canadian Plans',
+    title: 'Getting connected is easy with us',
+    description:
+      'Nothing to pay upfront, no Canadian credit history needed for pre-arrival SIM plans, and home internet equipment included.',
+    items: [
+      {
+        title: 'No upfront payment',
+        body: 'No SIM, activation or shipping fee from us. Your provider bills you for the service after activation.',
+      },
+      {
+        title: 'No credit check',
+        body: 'Order your pre-arrival plan from abroad without a Canadian credit history. Your advisor confirms what ID your plan needs.',
+      },
+      {
+        title: 'Free WiFi router',
+        body: 'Home internet plans include a WiFi router and modem, so there is no equipment to buy or rent.',
+      },
+    ],
+  },
   columns: {
     label: 'Plan categories',
     hint: 'Swipe to see all →',
@@ -747,7 +763,7 @@ export const homeRedesign = {
     },
   ],
   how: {
-    title: 'How to get a phone plan or home internet through Canadian Plans',
+    title: ['How to get a phone plan or home internet', 'through Canadian Plans'],
     description:
       'Choose a plan, send one short form, and a real advisor does the rest. No store visit, and nothing is paid on this website.',
     primary: { label: 'Find my plan', href: '/pre-arrival-sim#plans' },
@@ -758,20 +774,14 @@ export const homeRedesign = {
       {
         title: 'Choose your plan',
         body: 'Compare eSIM, mobile and home internet plans with the real monthly price, or tell us what you need and we match you.',
-        overlay: 'Pick in minutes',
-        photo: 'PHOTO · customer browsing plans on phone',
       },
       {
         title: 'An advisor confirms it with you',
-        body: 'Usually the same day, by phone or email. They check your plan, your dates and anything the provider needs before it is set up.',
-        overlay: 'We do the setup',
-        photo: 'PHOTO · advisor on a call / SIM being prepared',
+        body: 'We check your plan, eligibility and address, explain the real monthly cost, and tell you exactly what you need before anything is ordered.',
       },
       {
-        title: 'You are connected',
-        body: 'Your eSIM arrives by email, your number moves over, or your internet install is booked. The same advisor stays your contact.',
-        overlay: 'You are online',
-        photo: 'PHOTO · happy customer at home, connected',
+        title: 'Get connected',
+        body: 'Your eSIM arrives by email, your number transfers, or your internet install is booked. Your provider bills you after activation, and your advisor stays your contact afterwards.',
       },
     ],
   },
@@ -788,43 +798,45 @@ export const homeRedesign = {
     description: 'Short answers first. For anything else, a real advisor can walk you through it.',
     helpTitle: 'Still have questions?',
     helpBody:
-      'Call or email us, Monday to Saturday, 9am to 9pm Pacific. Our help costs nothing extra.',
+      'Call or email us and an advisor will walk you through it. Our help costs nothing extra.',
     helpAction: { label: 'Talk to an advisor', href: '/contact' },
     symbols: { expand: '+', collapse: '−' },
   },
   final: {
     eyebrow: 'Start your order',
-    title: 'So, what do you need today?',
-    description:
-      "Tap what fits and we'll show you the right plans with real prices. Need a phone plan and home internet? An advisor sets up both.",
+    title: 'What do you need today?',
     tiles: [
       {
         key: 'pre-arrival',
         ask: "I'm moving to Canada",
-        title: 'SIM before you arrive',
-        icon: 'tile-pre-arrival',
+        title: 'Pre-arrival SIM',
+        action: 'See eSIM plans',
+        href: '/pre-arrival-sim/plans',
       },
       {
         key: 'home-internet',
         ask: 'I need WiFi at home',
         title: 'Home Internet',
-        icon: 'tile-home-internet',
+        action: 'Check my address',
+        href: '/home-internet#plans',
       },
       {
         key: 'mobile',
         ask: 'I want a better phone plan',
         title: 'Mobile Plans',
-        icon: 'tile-mobile',
+        action: 'See mobile plans',
+        href: '/mobile-plans',
       },
       {
         key: 'business',
         ask: 'I run a business',
         title: 'Business Internet',
-        icon: 'tile-business',
+        action: 'Get a business quote',
+        href: '/business-internet#quote',
       },
     ],
     unsure: 'Not sure yet?',
-    advisor: { label: 'Talk to an advisor ›', href: '/contact' },
+    advisor: { label: 'Talk to an advisor', href: '/contact' },
   },
 } as const;
 

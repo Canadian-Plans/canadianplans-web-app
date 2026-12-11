@@ -57,7 +57,7 @@ export function PromoStrip({ content }: { content: ChromeContent }) {
 }
 
 /**
- * Shared footer with the storefront links, existing email sign-up and legal links.
+ * Shared footer with storefront links and an optional email sign-up.
  */
 export function Footer({
   brand,
@@ -72,18 +72,26 @@ export function Footer({
 }) {
   const contactLines = content.contactLines ?? [content.address, content.contactLine];
   return (
-    <footer className="cp-footer" data-component="footer">
+    <footer className="cp-footer" data-component="footer" data-layout={content.layout}>
       <div className="cp-chrome-container cp-footer-container">
         <div className="cp-footer-top">
           <div className="cp-footer-about">
-            <a href={brandHref} className="cp-brand cp-brand-inverse" aria-label={`${brand} home`}>
+            <a
+              href={brandHref}
+              className="cp-brand cp-brand-inverse cp-footer-brand"
+              aria-label={`${brand} home`}
+            >
               <BrandMark />
             </a>
             <p>{content.description}</p>
             <div className="cp-footer-contact" id="contact">
-              {contactLines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
+              {content.contactLinks
+                ? content.contactLinks.map(({ href, label }) => (
+                    <a key={href} href={href}>
+                      {label}
+                    </a>
+                  ))
+                : contactLines.map((line) => <p key={line}>{line}</p>)}
             </div>
             {content.social?.length ? (
               <ul className="cp-footer-social">
