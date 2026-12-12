@@ -57,7 +57,9 @@ the CRM's (`lead-save`, `upload-intent`, `upload-finalize`, `tracking-request`,
 - **Marketing opt-in**: no website route records it, so the checkbox was
   removed from the review step.
 - **Plan-specific documents for internet and mobile** are collected by staff.
-  Mobile customers can send a driver's licence or SIN for the credit check
+  By default an advisor arranges mobile verification. Leave the server variable
+  `SITE_1_ONLINE_IDENTITY` unset until the revised consent and policies ship.
+  With that variable set to `true`, mobile customers can send a driver's licence or SIN for the credit check
   after the CRM saves their order. A short-lived grant tied to the current
   order cookie authorizes that step. The licence uses a signed upload and
   checksum verification. The SIN is sent to the CRM's encrypted identity

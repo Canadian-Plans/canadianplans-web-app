@@ -21,7 +21,7 @@ import {
 } from '@/lib/attribution';
 import { offersFromPlans } from '@/lib/offers';
 import { hasSavedLead, readOrderDraft } from './draft';
-import { readIdentityGrant } from './identity-grant';
+import { onlineIdentityEnabled, readIdentityGrant } from './identity-grant';
 import { OrderFormHost } from './order-form-host';
 import { selectOrderDraft, type SavedOrderDraft } from './resume';
 import './order.css';
@@ -135,6 +135,7 @@ export default async function OrderPage({ searchParams }: { searchParams: Promis
             attribution={attribution}
             mode={mode}
             requestedLines={requestedLines}
+            onlineIdentity={onlineIdentityEnabled()}
             pendingIdentity={
               identity && pending ? { grant: pending, reference: identity.reference } : undefined
             }

@@ -28,7 +28,7 @@ import {
   writeOrderDraft,
   type OrderDraft,
 } from './draft';
-import { issueIdentityGrant, readIdentityGrant } from './identity-grant';
+import { issueIdentityGrant, onlineIdentityEnabled, readIdentityGrant } from './identity-grant';
 import { verificationContent } from '@content/verification';
 import type {
   ActionResult,
@@ -541,7 +541,7 @@ export async function submitOrder(
         );
     const reference = result.lead.externalRef ?? result.lead.id;
     let identityGrant: string | undefined;
-    if (order.category === 'mobile') {
+    if (order.category === 'mobile' && onlineIdentityEnabled()) {
       const existing =
         draft.pendingIdentity && readIdentityGrant(draft.pendingIdentity, draft.idempotencyKey);
       identityGrant =

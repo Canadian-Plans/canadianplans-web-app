@@ -69,6 +69,7 @@ export interface OrderFormProps {
   category: OrderCategory | undefined;
   mode?: 'choose' | 'guide';
   requestedLines?: string;
+  onlineIdentity: boolean;
   pendingIdentity?: { grant: string; reference: string };
   attribution: RawAttribution;
   restoredDetails: OrderDetailsInput | undefined;
@@ -100,6 +101,7 @@ export function OrderForm({
   category,
   mode,
   requestedLines,
+  onlineIdentity,
   pendingIdentity,
   attribution,
   restoredDetails,
@@ -865,7 +867,9 @@ export function OrderForm({
             </label>
           </div>
           {details.category === 'mobile' ? (
-            <p className="text-sm text-muted-foreground">{reviewCopy.mobileId}</p>
+            <p className="text-sm text-muted-foreground">
+              {onlineIdentity ? reviewCopy.mobileId : reviewCopy.advisorId}
+            </p>
           ) : null}
           {fieldErrors.terms ? (
             <p id="order-terms-error" role="alert" className="text-sm text-destructive">

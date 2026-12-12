@@ -11,6 +11,11 @@ const grantSchema = z.object({
   expiresAt: z.number().int(),
 });
 
+// Keep advisor verification as the default until the online consent is released.
+export function onlineIdentityEnabled() {
+  return process.env['SITE_1_ONLINE_IDENTITY'] === 'true';
+}
+
 function key() {
   return createHmac('sha256', getBackendConfig().serviceCredential)
     .update('canadian-plans:order-identity:v1')
@@ -30,6 +35,7 @@ export function issueIdentityGrant(leadId: string, reference: string, draftKey: 
 }
 
 export function readIdentityGrant(grant: string, draftKey: string) {
+  if (!onlineIdentityEnabled()) return undefined;
   if (typeof grant !== 'string' || !/^[A-Za-z0-9_-]{60,512}$/.test(grant)) return undefined;
   try {
     const bytes = Buffer.from(grant, 'base64url');

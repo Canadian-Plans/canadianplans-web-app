@@ -249,6 +249,7 @@ export const orderFlowContent = {
     linePricing: 'Your advisor will confirm the price for all requested lines.',
     submit: 'Send order',
     submitting: 'Sending your order…',
+    advisorId: 'An advisor will contact you to arrange the identity and credit check.',
     mobileId:
       'After sending your order, you can upload a driver’s licence or provide a SIN for the credit check.',
     documents: 'Document checklist',
