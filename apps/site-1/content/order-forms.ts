@@ -160,3 +160,121 @@ export const orderFormContent = {
       'Nothing is paid on this website. An advisor confirms your order with you before anything is activated.',
   },
 } as const;
+
+export const orderFlowContent = {
+  progressLabel: 'Order progress',
+  steps: ['Service', 'Plan', 'Details', 'Review'],
+  progress: (current: number, total: number) => `Step ${current} of ${total}`,
+  serviceTitle: 'Choose a service',
+  serviceDescription:
+    'Select what you’d like to order. You can change your choice before sending your request.',
+  startingPrice: (price: string, period: string) => `From ${price}${period ? ` ${period}` : ''}`,
+  services: {
+    sim: {
+      title: 'Pre-arrival SIM',
+      description: 'Set up a Canadian line before you travel.',
+      icon: '/design/final/icon-esim.svg',
+    },
+    mobile: {
+      title: 'Mobile plans',
+      description: 'Bring your own phone and choose a Canadian plan.',
+      icon: '/design/final/icon-phone.svg',
+    },
+    internet: {
+      title: 'Home internet',
+      description: 'Find internet options for your home address.',
+      icon: '/design/plan-finder/291-3-imgIconWifi.svg',
+    },
+  },
+  next: 'Continue',
+  back: 'Back',
+  change: 'Change',
+  summary: {
+    title: 'Order summary',
+    empty: 'No plan selected',
+    reassurance: 'No payment today. An advisor confirms your order before activation.',
+    help: 'Talk to an advisor',
+  },
+  choose: {
+    title: 'How would you like to find a plan?',
+    description: 'Browse available plans or answer a few questions to find a match.',
+    browse: 'Browse plans',
+    browseDescription: 'Compare prices and features and pick a plan yourself.',
+    guide: 'Help me choose',
+    guideDescription: 'Answer a few quick questions to find a plan that fits.',
+  },
+  guide: {
+    progress: (current: number, total: number) => `Question ${current} of ${total}`,
+    audience: 'How are you coming to Canada?',
+    audiences: ['Student', 'Worker', 'Permanent resident', 'Visitor or tourist'],
+    duration: 'How long will you be in Canada?',
+    durations: [
+      'Less than a month',
+      '1 to 6 months',
+      '6 months or more',
+      'I’m moving here for good',
+    ],
+    province: 'Which province are you in?',
+    lines: 'How many lines do you need?',
+    priority: 'What matters most to you?',
+    priorities: ['Price', 'More data'],
+    internetPriority: 'What matters most for your home internet?',
+    internetPriorities: ['Price', 'Speed'],
+    match: 'Your best match',
+    matchDescription:
+      'Based on your answers and the plans currently available. An advisor will confirm eligibility.',
+    noMatch:
+      'We couldn’t match an available plan to your answers. You can browse plans or talk to an advisor.',
+  },
+  detailsTitle: 'Your details',
+  detailGroups: {
+    contact: 'Contact information',
+    arrival: 'Arrival in Canada',
+    address: 'Service address',
+    installation: 'Installation preferences',
+    mobile: 'Mobile preferences',
+    consent: 'Credit-check consent',
+  },
+  reviewTitle: 'Review and send',
+  review: {
+    sectionTitle: 'Your order',
+    plan: 'Selected plan',
+    changePlan: 'Change plan',
+    contact: 'Contact information',
+    editContact: 'Edit contact information',
+    product: { sim: 'Arrival details', mobile: 'Mobile details', internet: 'Installation details' },
+    editDetails: 'Edit service details',
+    price: 'Price breakdown',
+    total: 'Listed plan rate',
+    linePricing: 'Your advisor will confirm the price for all requested lines.',
+    submit: 'Send order',
+    submitting: 'Sending your order…',
+    mobileId:
+      'After sending your order, you can upload a driver’s licence or provide a SIN for the credit check.',
+    documents: 'Document checklist',
+    editDocuments: 'Review document checklist',
+    documentSummary:
+      'You acknowledged the document checklist. An advisor will let you know if they need any additional documents.',
+  },
+  identity: {
+    title: 'Identity and credit check',
+    description:
+      'Your order has been received. Choose one way to securely provide your ID for the credit check.',
+    licence: 'Driver’s licence',
+    sin: 'Social Insurance Number (SIN)',
+    licenceHint: 'Upload a clear PDF, JPG, PNG or WebP of your driver’s licence. Maximum 4 MB.',
+    sinHint:
+      'Enter your 9-digit SIN and date of birth. We use them for this credit check and store the SIN encrypted.',
+    submit: 'Send ID securely',
+    consent:
+      'By sending my ID, I agree that it may be used for the identity and credit check on this order.',
+    submitting: 'Sending ID…',
+    later: 'Finish without sending ID now',
+    laterNote: 'An advisor can help you provide your ID later.',
+    invalidFile: 'Choose a PDF, JPG, PNG or WebP file up to 4 MB.',
+    invalidSin: 'Enter a valid 9-digit SIN.',
+    invalid: 'Check your ID details and try again.',
+    expired: 'This identity step has expired. Your advisor can help you provide your ID.',
+    unavailable: 'We couldn’t save your ID. Try again or finish and speak with an advisor.',
+  },
+} as const;

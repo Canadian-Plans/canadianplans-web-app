@@ -79,6 +79,12 @@ export async function chooseSimPlan(page: Page, plan = 'E2E Passport Plan'): Pro
   await formReady(page);
 }
 
+export async function browseService(page: Page, service: string) {
+  await page.getByRole('radio', { name: new RegExp(`^${service}`) }).check();
+  await page.getByRole('link', { name: 'Continue', exact: true }).click();
+  await page.getByRole('link', { name: /^Browse plans/ }).click();
+}
+
 export async function fillSimDetails(
   page: Page,
   overrides: Partial<Record<keyof typeof CUSTOMER, string>> = {},
@@ -93,7 +99,7 @@ export async function fillSimDetails(
   await page.getByLabel(/^Arrival date/).fill(customer.arrivalDate);
 }
 
-/** The order form's progress list: only the steps this order has. */
+/** The four checkout stages. Documents belong to Details. */
 function progress(page: Page) {
   return page.getByRole('list', { name: 'Order progress' });
 }
@@ -110,11 +116,11 @@ export async function continueFromDetails(
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   if (documents) {
     await expect(page.getByRole('heading', { name: 'Documents' })).toBeVisible();
-    await expect(progress(page)).toContainText('Documents');
+    await expect(progress(page).locator('[aria-current=step]')).toHaveText('Details');
   } else {
-    await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Documents' })).toHaveCount(0);
-    await expect(progress(page)).not.toContainText('Documents');
+    await expect(progress(page).locator('[aria-current=step]')).toHaveText('Review');
   }
 }
 
@@ -131,12 +137,12 @@ export async function reachSimReview(page: Page, plan?: string): Promise<void> {
   await fillSimDetails(page);
   await continueFromDetails(page);
   await continueFromDocuments(page);
-  await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
 }
 
 export async function acceptTermsAndPlaceOrder(page: Page): Promise<void> {
   await page.getByLabel(/^I accept the terms/).check();
-  await page.getByRole('button', { name: 'Place order' }).click();
+  await page.getByRole('button', { name: 'Send order' }).click();
 }
 
 /** The reference on the confirmation step: the only place an order number is shown. */

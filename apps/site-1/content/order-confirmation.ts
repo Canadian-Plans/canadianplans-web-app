@@ -1,9 +1,17 @@
 export const orderConfirmationCopy = {
   saved: {
     heading: 'Order received',
-    description: 'Keep this reference: it is how we track your order.',
-    email: (email: string) =>
-      `We've emailed a confirmation to ${email}. We'll contact you if we need anything else.`,
+    description: 'Your request is in. An advisor will confirm your order details and next steps.',
+    referenceLabel: 'Order number',
+    email: (email: string) => `We’ll use ${email} to contact you about your order.`,
+    identityReceived: 'Your identity information was received for the credit check.',
+    nextTitle: 'What happens next',
+    nextSteps: [
+      ['An advisor confirms', 'We’ll get in touch to confirm your details, eligibility and price.'],
+      ['Your service is activated', 'Your advisor will help arrange activation.'],
+      ['You’re connected', 'Follow the setup instructions your advisor shares with you.'],
+    ],
+    help: { label: 'Talk to an advisor', href: '/contact' },
     track: { label: 'Track this order', href: '/track' },
     home: { label: 'Back to home', href: '/' },
   },

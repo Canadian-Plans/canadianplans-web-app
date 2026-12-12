@@ -16,6 +16,7 @@ Use the **Final Degsin** page of the Canadian Plans Figma file for storefront la
 | `/pre-arrival-sim/from-india` | [From India](https://www.figma.com/design/g4O4uTv3SELlZFBCUw6HTh/Canadian-Plans?node-id=377-907)                                                                           |
 | `/pre-arrival-sim/plans`      | [Pre-arrival SIM Plans](https://www.figma.com/design/g4O4uTv3SELlZFBCUw6HTh/Canadian-Plans?node-id=379-902)                                                                |
 | `/guides/[slug]`              | [Guide detail](https://www.figma.com/design/g4O4uTv3SELlZFBCUw6HTh/Canadian-Plans?node-id=386-854), implemented with the example slug `foreign-phone-compatibility-canada` |
+| `/faq`                        | [FAQ](https://www.figma.com/design/g4O4uTv3SELlZFBCUw6HTh/Canadian-Plans?node-id=408-2185)                                                                                 |
 
 ## Foundations
 

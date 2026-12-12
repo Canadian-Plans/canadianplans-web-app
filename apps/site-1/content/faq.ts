@@ -40,8 +40,9 @@ export const faqCopy = {
   },
   controls: {
     searchLabel: 'Search frequently asked questions',
-    searchPlaceholder: 'Search, e.g. "credit check"',
-    topicsLabel: 'FAQ topics',
+    searchPlaceholder: 'Try “credit check”',
+    searchAction: 'Search',
+    topicsTitle: 'Browse by topic',
     clear: 'Clear search',
     resultsSingular: 'question found',
     resultsPlural: 'questions found',
@@ -54,6 +55,11 @@ export const faqCopy = {
     expand: '+',
     collapse: '−',
     advisor: 'Contact an advisor',
+  },
+  guides: {
+    description: 'Find step-by-step help with SIM setup, phone compatibility and internet plans.',
+    label: 'Browse guides →',
+    href: '/guides',
   },
   final: {
     title: 'Still have a question?',

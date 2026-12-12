@@ -39,7 +39,7 @@ async function fillInternetOrderToReview(page: Page): Promise<void> {
   await page.getByLabel(/^Postal code/).fill('T2P 1J9');
   // An internet order has no Documents step.
   await continueFromDetails(page, { documents: false });
-  await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
 }
 
 test.beforeEach(async ({ page }) => {
@@ -204,8 +204,8 @@ test.describe('a plan that changes in the CRM mid-checkout', () => {
       ),
     );
     await continueFromDocuments(page);
-    await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
-    await expect(page.getByText('$55.00')).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
+    await expect(page.locator('form').getByText('$55.00', { exact: true })).toHaveCount(2);
     await expect(page.getByText('$45.00')).toHaveCount(0);
     await acceptTermsAndPlaceOrder(page);
     await orderReference(page);
@@ -228,7 +228,7 @@ test.describe('a plan that changes in the CRM mid-checkout', () => {
         .getByText('That plan is no longer available. Choose another plan or request a callback.')
         .first(),
     ).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Place order' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Send order' })).toHaveCount(0);
     expect(submitted(await stub.leads())).toEqual([]);
   });
 
@@ -279,7 +279,7 @@ test.describe('a draft that can no longer be edited', () => {
 
       // The saved details are not shown again, and no plan is revived.
       await visit(page, '/order');
-      await expect(page.getByRole('heading', { name: 'Choose a plan' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Choose a service' })).toBeVisible();
       await expect(page.getByLabel(/^Full name/)).toHaveCount(0);
       await expect(page.getByText(CUSTOMER.email)).toHaveCount(0);
 

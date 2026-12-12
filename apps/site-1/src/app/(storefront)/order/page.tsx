@@ -21,8 +21,10 @@ import {
 } from '@/lib/attribution';
 import { offersFromPlans } from '@/lib/offers';
 import { hasSavedLead, readOrderDraft } from './draft';
+import { readIdentityGrant } from './identity-grant';
 import { OrderFormHost } from './order-form-host';
 import { selectOrderDraft, type SavedOrderDraft } from './resume';
+import './order.css';
 
 export const metadata: Metadata = pageMetadata('/order', {
   title: 'Order a plan',
@@ -86,46 +88,60 @@ export default async function OrderPage({ searchParams }: { searchParams: Promis
   const requestedPlan = typeof params['plan'] === 'string' ? params['plan'] : undefined;
   const restored = selectOrderDraft({
     offers,
-    draft: savedDraft,
+    draft: params['mode'] || params['service'] ? undefined : savedDraft,
     requestedPlan,
     province,
     category: category.success ? category.data : undefined,
   });
   const selected = restored.selected;
+  const pending = draft?.pendingIdentity;
+  const identity =
+    draft && pending && requestedPlan && selected?.productId === draft.productId
+      ? readIdentityGrant(pending, draft.idempotencyKey)
+      : undefined;
+  const requestedLines = typeof params['lines'] === 'string' ? params['lines'] : undefined;
+  const mode =
+    params['mode'] === 'choose' || params['mode'] === 'guide' ? params['mode'] : undefined;
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-semibold">Order a plan</h1>
-      {loadFailed ? (
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>
-              <h2 className="text-xl">Plans are unavailable right now</h2>
-            </CardTitle>
-            <CardDescription>
-              We couldn&apos;t load the current plans. Please try again in a moment. No order has
-              been created.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            <Button asChild>
-              <a href="/order">Try again</a>
-            </Button>
-            <Button asChild variant="outline">
-              <a href="/contact">Contact us</a>
-            </Button>
-          </CardContent>
-        </Card>
-      ) : (
-        <OrderFormHost
-          offers={offers}
-          selected={selected}
-          province={restored.province}
-          category={category.success ? category.data : undefined}
-          attribution={attribution}
-          restoredDetails={restored.details}
-        />
-      )}
+    <div className="cp-order-flow">
+      <div className="cp-figma-container">
+        {loadFailed ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                <h1>Plans are unavailable right now</h1>
+              </CardTitle>
+              <CardDescription>
+                We couldn&apos;t load the current plans. Please try again in a moment. No order has
+                been created.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-3">
+              <Button asChild>
+                <a href="/order">Try again</a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href="/contact">Contact us</a>
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <OrderFormHost
+            offers={offers}
+            selected={selected}
+            province={restored.province}
+            category={category.success ? category.data : undefined}
+            attribution={attribution}
+            mode={mode}
+            requestedLines={requestedLines}
+            pendingIdentity={
+              identity && pending ? { grant: pending, reference: identity.reference } : undefined
+            }
+            restoredDetails={restored.details}
+          />
+        )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { FaqItemContent } from '@canadian-plans/ui/canadian-plans';
 import type { ChromeContent } from './components';
 import { legalAssets } from './legal';
+import { organizationContent } from './organization';
 import { siteChrome } from './site-chrome';
 
 /**
@@ -84,6 +85,18 @@ export const businessAudiences = {
 export const businessAdvisor = {
   label: 'Talk to an advisor',
   href: 'mailto:info@canadianplans.com',
+} as const;
+
+export const businessQuoteContact = {
+  instructions: 'Include your business name, postal code and the service you need in your email.',
+  email: {
+    label: 'Email to request a quote',
+    href: `mailto:${organizationContent.email}?subject=Business%20internet%20quote`,
+  },
+  phone: {
+    label: `Call ${organizationContent.telephone}`,
+    href: `tel:${organizationContent.telephone.replaceAll('-', '')}`,
+  },
 } as const;
 
 export const businessFeatures = {

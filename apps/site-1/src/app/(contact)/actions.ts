@@ -1,39 +1,46 @@
 'use server';
 
+import { idempotencyKeySchema, websiteContactMessageSchema } from '@canadian-plans/crm-contracts';
 import { z } from 'zod';
-import {
-  validateContactMessage,
-  validateContactTracking,
-  type ContactPreviewRequest,
-  type ContactPreviewResult,
-} from '@/lib/contact-preview';
+import { getBackendClient } from '@/lib/backendClient';
+import { contactIdentitySchema } from '@/lib/contact-form';
+import { siteConfig } from '@/site.config';
 
-const requestSchema = z.discriminatedUnion('kind', [
-  z.object({
-    kind: z.literal('message'),
-    input: z.object({
-      name: z.string(),
-      email: z.string(),
-      phone: z.string(),
-      topic: z.string(),
-      message: z.string(),
-    }),
+const requestSchema = z.object({
+  input: contactIdentitySchema.extend({
+    topic: websiteContactMessageSchema.shape.topic,
+    reference: z.string().trim().max(80),
+    message: websiteContactMessageSchema.shape.message,
   }),
-  z.object({
-    kind: z.literal('tracking'),
-    input: z.object({ order: z.string(), email: z.string() }),
-  }),
-]);
+  idempotencyKey: idempotencyKeySchema,
+  turnstileToken: z.string().min(1).max(2048),
+});
 
-/** UI stub: validates and returns a preview; no storage, logging, mail, chat or order lookup. */
-export async function contactPreviewAction(
-  request: ContactPreviewRequest,
-): Promise<ContactPreviewResult> {
+export async function sendContactMessage(request: unknown) {
   const parsed = requestSchema.safeParse(request);
-  if (!parsed.success) return { status: 'invalid', previewOnly: true };
-  const errors =
-    parsed.data.kind === 'message'
-      ? validateContactMessage(parsed.data.input)
-      : validateContactTracking(parsed.data.input);
-  return { status: Object.keys(errors).length ? 'invalid' : 'preview', previewOnly: true };
+  if (!parsed.success) return { ok: false as const, code: 'invalid' as const };
+  const { input, idempotencyKey, turnstileToken } = parsed.data;
+  try {
+    await getBackendClient().leads.create(
+      {
+        leadType: 'contact_message',
+        contact: { fullName: input.name, email: input.email },
+        form: {
+          schemaVersion: 1,
+          payload: {
+            kind: 'website_contact',
+            topic: input.topic,
+            message: input.message,
+            ...(input.reference ? { reference: input.reference } : {}),
+          },
+        },
+        consentVersion: siteConfig.legal.consentVersion,
+        submit: true,
+      },
+      { idempotencyKey, turnstileToken },
+    );
+    return { ok: true as const };
+  } catch {
+    return { ok: false as const, code: 'unavailable' as const };
+  }
 }

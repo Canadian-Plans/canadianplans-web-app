@@ -113,6 +113,12 @@
   font-size: var(--text-cp-figma-label-small);
 }
 
+@media (width < 48rem) {
+  .cp-students-plan-brand span:nth-child(2) {
+    font-size: var(--cp-text-12);
+  }
+}
+
 .cp-students-plan h3 {
   font-size: var(--text-cp-figma-headline-large);
   font-weight: 500;

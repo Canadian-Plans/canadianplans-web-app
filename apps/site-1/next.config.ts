@@ -129,6 +129,8 @@ const PUBLIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // Server Action arguments can include contact messages and credit-check identity information.
+  logging: { serverFunctions: false },
   // Do not advertise the framework in an `X-Powered-By` response header.
   poweredByHeader: false,
   transpilePackages: ['@canadian-plans/ui'],

@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackendError, type WebsitePlan } from '@canadian-plans/crm-contracts';
 
 vi.mock('server-only', () => ({}));
+vi.mock('@/backend.config', () => ({
+  getBackendConfig: () => ({ serviceCredential: 'synthetic-secret-for-order-tests' }),
+}));
 
 /** Minimal in-memory stand-in for the httpOnly draft cookie. */
 const jar = new Map<string, string>();
@@ -1008,7 +1011,10 @@ describe('submitOrder for an internet or mobile order', () => {
 
     const result = await submitOrder(submitInput(mobileDetails));
 
-    expect(result).toEqual({ ok: true, data: { reference: LEAD_B, orderId: LEAD_B } });
+    expect(result).toEqual({
+      ok: true,
+      data: { reference: LEAD_B, orderId: LEAD_B, identityGrant: expect.any(String) },
+    });
     expect(plansList).toHaveBeenCalledWith({ leadType: 'mobility' });
     expect(leadsCreate.mock.calls[0]?.[0]).toMatchObject({
       leadType: 'mobility',
