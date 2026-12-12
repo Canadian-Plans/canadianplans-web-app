@@ -2,10 +2,8 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpBreadcrumb, CpButton } from '@canadian-plans/ui/canadian-plans';
-import { FinalFrameCallout } from '@/components/shared/final-frame-callout';
+import { CpButton } from '@canadian-plans/ui/canadian-plans';
 import { faqAssets, faqCopy, faqGroups } from '@content/faq';
-import { homeRedesign } from '@content/home-redesign';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { buildFaqPageSchema, serializeFaqPageSchema } from '@/lib/faq-content';
 import { Footer } from '@/components/shared/chrome';
@@ -15,6 +13,7 @@ import {
   FaqFilteredGroup,
   FaqSearchControls,
   FaqSearchProvider,
+  FaqTopicNavigation,
 } from '@/components/faq/interactive';
 
 export const metadata: Metadata = pageMetadata('/faq', {
@@ -43,43 +42,42 @@ export default function FaqPage() {
         }}
       />
       <main id="faq-main" tabIndex={-1}>
-        <div className="cp-container cp-cat-page-breadcrumb">
-          <CpBreadcrumb
-            items={faqCopy.breadcrumb.items}
-            label={faqCopy.breadcrumb.label}
-            separator={faqCopy.breadcrumb.separator}
-          />
-        </div>
-        <section className="cp-faq-page-hero cp-container" aria-labelledby="faq-page-title">
-          <p className="cp-faq-page-eyebrow">{faqCopy.hero.eyebrow}</p>
-          <h1 id="faq-page-title">{faqCopy.hero.title}</h1>
-          <p className="cp-faq-page-intro">{faqCopy.hero.description}</p>
-          <FaqSearchControls />
+        <section className="cp-faq-page-hero" aria-labelledby="faq-page-title">
+          <div className="cp-figma-container cp-faq-page-hero-inner">
+            <div className="cp-faq-page-introduction">
+              <p className="cp-faq-page-eyebrow">{faqCopy.hero.eyebrow}</p>
+              <h1 id="faq-page-title">{faqCopy.hero.title}</h1>
+              <p className="cp-faq-page-intro">{faqCopy.hero.description}</p>
+            </div>
+            <FaqSearchControls />
+          </div>
         </section>
-        <div id="faq-results">
-          {faqGroups.map((group) => (
-            <FaqFilteredGroup key={group.id} group={group}>
-              <p className="cp-rd-eyebrow cp-rd-eyebrow-mint">{group.heading.eyebrow}</p>
-              <h2 className="cp-rd-heading">{group.heading.title.join(' ')}</h2>
-              {group.heading.description ? (
-                <p className="cp-rd-lead">{group.heading.description}</p>
-              ) : null}
-              {group.id === 'faq-eligibility' ? (
-                <div className="cp-rd-faq-help">
-                  <strong>{homeRedesign.faq.helpTitle}</strong>
-                  <span>{homeRedesign.faq.helpBody}</span>
-                  <CpButton asChild>
-                    <a href={faqCopy.destinations.advisor}>{faqCopy.controls.advisor}</a>
-                  </CpButton>
-                </div>
-              ) : null}
-            </FaqFilteredGroup>
-          ))}
-          <FaqEmptyState />
+        <div className="cp-figma-container cp-faq-page-content">
+          <aside className="cp-faq-page-sidebar">
+            <FaqTopicNavigation />
+            <div className="cp-faq-page-guide-card">
+              <p>{faqCopy.guides.description}</p>
+              <a href={faqCopy.guides.href}>{faqCopy.guides.label}</a>
+            </div>
+          </aside>
+          <div id="faq-results" tabIndex={-1}>
+            {faqGroups.map((group, index) => (
+              <FaqFilteredGroup key={group.id} group={group} initiallyOpen={index === 0} />
+            ))}
+            <FaqEmptyState />
+          </div>
         </div>
-        <div className="cp-container cp-faq-page-cta">
-          <FinalFrameCallout content={faqCopy.final} />
-        </div>
+        <section className="cp-faq-page-cta" aria-labelledby="faq-support-title">
+          <div className="cp-figma-container cp-faq-page-cta-inner">
+            <div>
+              <h2 id="faq-support-title">{faqCopy.final.title}</h2>
+              <p>{faqCopy.final.subtitle}</p>
+            </div>
+            <CpButton asChild scale="large">
+              <a href={faqCopy.final.primary.href}>{faqCopy.final.primary.label}</a>
+            </CpButton>
+          </div>
+        </section>
       </main>
       <Footer brand="Canadian Plans" content={siteFooter} assets={faqAssets} brandHref="/" />
     </FaqSearchProvider>

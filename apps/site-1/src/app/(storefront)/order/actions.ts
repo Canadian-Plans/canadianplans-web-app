@@ -28,6 +28,7 @@ import {
   writeOrderDraft,
   type OrderDraft,
 } from './draft';
+import { issueIdentityGrant, onlineIdentityEnabled, readIdentityGrant } from './identity-grant';
 import { verificationContent } from '@content/verification';
 import type {
   ActionResult,
@@ -538,9 +539,22 @@ export async function submitOrder(
           { ...body, leadType: leadTypeByCategory[order.category], attribution: input.attribution },
           { idempotencyKey: draft.idempotencyKey, turnstileToken: input.turnstileToken },
         );
+    const reference = result.lead.externalRef ?? result.lead.id;
+    let identityGrant: string | undefined;
+    if (order.category === 'mobile' && onlineIdentityEnabled()) {
+      const existing =
+        draft.pendingIdentity && readIdentityGrant(draft.pendingIdentity, draft.idempotencyKey);
+      identityGrant =
+        existing && draft.pendingIdentity
+          ? draft.pendingIdentity
+          : issueIdentityGrant(result.lead.id, reference, draft.idempotencyKey);
+      if (identityGrant !== draft.pendingIdentity) {
+        await writeOrderDraft({ ...draft, pendingIdentity: identityGrant });
+      }
+    }
     return {
       ok: true,
-      data: { reference: result.lead.externalRef ?? result.lead.id, orderId: result.lead.id },
+      data: { reference, orderId: result.lead.id, ...(identityGrant ? { identityGrant } : {}) },
     };
   } catch (error) {
     if (!(error instanceof BackendError))

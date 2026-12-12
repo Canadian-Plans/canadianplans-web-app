@@ -86,7 +86,10 @@ export const stub = {
   /** The lead saves the storefront made: `POST` and `PATCH` under `/website/leads`. */
   async leadWrites(): Promise<ReceivedRequest[]> {
     return (await stub.requests()).filter(
-      (request) => request.method !== 'GET' && request.path.startsWith(LEADS_PATH),
+      (request) =>
+        request.method !== 'GET' &&
+        request.path.startsWith(LEADS_PATH) &&
+        !request.path.includes('/identity'),
     );
   },
 

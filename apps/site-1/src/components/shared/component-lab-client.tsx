@@ -247,6 +247,11 @@ export function Navigation({
                     {link.label}
                   </a>
                 ))}
+                {compactDesktop && (
+                  <a href={content.track.href} onClick={() => onMenuOpenChange(false)}>
+                    {content.track.label}
+                  </a>
+                )}
               </nav>
               <CpButton tone="ink" onClick={findMyPlan}>
                 {content.finderLabel}

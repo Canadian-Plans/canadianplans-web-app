@@ -94,4 +94,5 @@ export interface SubmitOrderResult {
   /** The order number when the CRM issues one (`MS-<n>`), else the order's id. */
   reference: string;
   orderId: string;
+  identityGrant?: string;
 }

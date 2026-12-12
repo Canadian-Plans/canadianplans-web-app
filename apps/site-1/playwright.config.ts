@@ -56,6 +56,7 @@ export default defineConfig({
       env: {
         ...stringEnv(process.env),
         SITE_1_BACKEND_URL: STUB_URL,
+        SITE_1_ONLINE_IDENTITY: 'true',
         SITE_1_SERVICE_CREDENTIAL: SITE_KEY,
       },
     },

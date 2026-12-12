@@ -27,17 +27,18 @@ repository's git history.
 `packages/contracts` stays only for the province helpers and the Sanity schema
 types; its client and API schemas are no longer used.
 
-| Storefront               | CRM                                                                                                                                      |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Plan list on `/order`    | `GET /website/plans`, turned into the form's offers by `src/lib/offers.ts`.                                                              |
-| Pre-arrival SIM order    | Lead type `sim_order`: a draft that is saved, resumed, takes document uploads and is submitted with the same `PATCH` (`submit: true`).   |
-| Internet order           | Lead type `internet`: sent once, on submit (`POST /website/leads` with `submit: true`).                                                  |
-| Mobile order             | Lead type `mobility`: sent once, on submit.                                                                                              |
-| Price on the review step | The plan's current price from the plan list. There is no quote: the CRM reads the price again and freezes it on the order at submit.     |
-| "Request a callback"     | A `contact_message` lead, `payload.kind = 'callback_request'`.                                                                           |
-| Province wish list       | A `contact_message` lead, `payload.kind = 'region_waitlist'`.                                                                            |
-| `/track`                 | The CRM's tracking routes: email code, the customer's orders, a change request, passport and visa uploads.                               |
-| Consent                  | `consentVersion` on the lead: the privacy version on a draft; privacy, terms and (mobile) credit-check versions joined by `;` on submit. |
+| Storefront                 | CRM                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plan list on `/order`      | `GET /website/plans`, turned into the form's offers by `src/lib/offers.ts`.                                                                 |
+| Pre-arrival SIM order      | Lead type `sim_order`: a draft that is saved, resumed, takes document uploads and is submitted with the same `PATCH` (`submit: true`).      |
+| Internet order             | Lead type `internet`: sent once, on submit (`POST /website/leads` with `submit: true`).                                                     |
+| Mobile order               | The CRM saves one `mobility` lead and accepts a licence upload or SIN for its credit check.                                                 |
+| Price on the review step   | The plan's current price from the plan list. There is no quote: the CRM reads the price again and freezes it on the order at submit.        |
+| "Request a callback"       | A `contact_message` lead, `payload.kind = 'callback_request'`.                                                                              |
+| Contact form on `/contact` | A submitted `contact_message` with `payload.kind = 'website_contact'`. The CRM queues mail to the site’s `WEBSITE_CONTACT_INBOXES` address. |
+| Province wish list         | A `contact_message` lead, `payload.kind = 'region_waitlist'`.                                                                               |
+| `/track`                   | The CRM's tracking routes: email code, the customer's orders, a change request, passport and visa uploads.                                  |
+| Consent                    | `consentVersion` on the lead: the privacy version on a draft; privacy, terms and (mobile) credit-check versions joined by `;` on submit.    |
 
 What a plan needs in the CRM admin (Settings → Plans) for the storefront to show
 it fully: custom plan properties marked "Show on website" with the keys
@@ -49,17 +50,25 @@ plan without them still lists and orders, under its name.
 The site key needs the scopes `leads:write`, `uploads:customer` and `tracking`.
 The backend's bot check is Cloudflare Turnstile; the widget's action names are
 the CRM's (`lead-save`, `upload-intent`, `upload-finalize`, `tracking-request`,
-`tracking-verify`).
+`tracking-verify`, `identity-submit`).
 
-### What the CRM does not have, and what happened to it here
+### Checkout and tracking limits
 
 - **Marketing opt-in**: no website route records it, so the checkbox was
   removed from the review step.
-- **Documents for internet and mobile orders**: uploads need a draft, and these
-  two are sent whole. Their document checklist is not shown; staff collect what
-  they need.
-- **Mobile credit-check identity** (the CRM's licence or SIN step): not built
-  in the storefront. The consent checkbox stays and its version is recorded.
+- **Plan-specific documents for internet and mobile** are collected by staff.
+  By default an advisor arranges mobile verification. Leave the server variable
+  `SITE_1_ONLINE_IDENTITY` unset until the revised consent and policies ship.
+  With that variable set to `true`, mobile customers can send a driver's licence or SIN for the credit check
+  after the CRM saves their order. A short-lived grant tied to the current
+  order cookie authorizes that step. The licence uses a signed upload and
+  checksum verification. The SIN is sent to the CRM's encrypted identity
+  store. Customers can finish and provide their ID through an advisor later.
+  The CRM needs identity storage and document storage configured for both
+  methods to work. The published terms and privacy policy currently describe
+  government-issued ID. Before releasing this flow, approve the wording for
+  optional SIN and date-of-birth collection and release the matching consent
+  version.
 - **"We need something from you" requests and their answers**, the order
   progress steps, payment state and "last updated" on `/track`: the CRM does
   not send them. `/track` shows the status in the CRM's words and lets the
@@ -88,6 +97,8 @@ storefront depends on. Covered:
 - **Resume**: a reload mid-draft restores the details; changing the plan.
 - **Internet and mobile orders**: nothing is sent before submit, then exactly
   one `POST /website/leads` with `submit: true` and an `Idempotency-Key`.
+  Mobile checkout then sends licence or SIN to the same lead, and a retry of
+  that step leaves the original order in place.
 - **When it goes wrong**: field errors, a plan withdrawn or repriced before
   submit, a lost answer retried under the same key (one order),
   `idempotency_conflict`, a 503, an expired, unknown, submitted or forged

@@ -273,6 +273,12 @@ a.cp-lp-card[data-featured='true']:hover {
   text-transform: uppercase;
   color: var(--cp-hd-muted);
 }
+@media (width < 48rem) {
+  .cp-lp-card-tag,
+  .cp-lp-card-eyebrow {
+    font-size: var(--cp-text-12);
+  }
+}
 .cp-lp-card-name {
   margin: 0;
   font-size: var(--cp-text-22);

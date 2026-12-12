@@ -1,106 +1,86 @@
-import { pageMetadata } from '@/lib/page-metadata';
-import { publicRobots } from '@/lib/seo';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpAsset, CpBreadcrumb } from '@canadian-plans/ui/canadian-plans';
-import { contactAssets, contactCopy } from '@content/contact';
+import { contactAssets, contactCopy as copy } from '@content/contact';
 import { siteChrome, siteFooter } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import {
-  ContactDirections,
-  ContactMessageAndHelp,
-  ContactOptionAction,
-  ContactTrackingForm,
-} from '@/components/contact/interactive';
-import { FinalArt } from '@/components/shared/final-art';
-import { finalArtwork } from '@content/final-artwork';
+import { ContactMessageForm } from '@/components/contact/interactive';
+import { pageMetadata } from '@/lib/page-metadata';
+import { publicRobots } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata('/contact', {
-  title: contactCopy.title,
-  description: contactCopy.description,
+  title: copy.title,
+  description: copy.description,
   robots: publicRobots('/contact'),
 });
 
-/** Electric Blue alignment (15 October 2026): site header/footer, breadcrumb; forms unchanged. */
 export default function ContactPage() {
   return (
     <>
       <SkipLink className="cp-contact-skip" href="#contact-main">
-        {contactCopy.skip}
+        {copy.skip}
       </SkipLink>
       <SiteHeader
         planHref="/pre-arrival-sim#plans"
         chatHref="#contact-options"
-        content={{
-          ...siteChrome,
-          contact: { ...siteChrome.contact, href: '#message-us' },
-          track: { ...siteChrome.track, href: '#track-order' },
-          promoLink: { ...siteChrome.promoLink, href: '/pre-arrival-sim#plans' },
-        }}
+        content={siteChrome}
       />
       <main id="contact-main" tabIndex={-1}>
-        <div className="cp-container cp-cat-page-breadcrumb">
-          <CpBreadcrumb
-            items={contactCopy.breadcrumb.items}
-            label={contactCopy.breadcrumb.label}
-            separator={contactCopy.breadcrumb.separator}
-          />
-        </div>
-        <section className="cp-contact-hero cp-container" aria-labelledby="contact-title">
-          <p className="cp-contact-eyebrow">{contactCopy.hero.eyebrow}</p>
-          <h1 id="contact-title">{contactCopy.hero.title}</h1>
-          <p className="cp-contact-hero-description">{contactCopy.hero.description}</p>
-          <p className="cp-contact-trust">
-            <CpAsset asset={contactAssets.trust} />
-            <span>{contactCopy.hero.trust}</span>
-          </p>
-        </section>
-        <div id="contact-options" className="cp-contact-options cp-container">
-          {contactCopy.options.map((option) => (
-            <article
-              key={option.id}
-              className="cp-contact-option cp-contact-panel"
-              data-tone={option.tone}
+        <div className="cp-contact-main cp-figma-container">
+          <section aria-labelledby="contact-title">
+            <p className="cp-contact-eyebrow">{copy.hero.eyebrow}</p>
+            <h1 id="contact-title">{copy.hero.title}</h1>
+            <p className="cp-contact-intro">{copy.hero.description}</p>
+            <section
+              id="contact-options"
+              className="cp-contact-channels"
+              aria-labelledby="contact-options-title"
             >
-              <p className="cp-contact-eyebrow">{option.label}</p>
-              <h2>{option.title}</h2>
-              <p className="cp-contact-option-description">{option.description}</p>
-              <ContactOptionAction id={option.id} label={option.action} tone={option.buttonTone} />
-            </article>
-          ))}
-        </div>
-        <div className="cp-contact-track-office cp-contact-columns cp-container">
-          <ContactTrackingForm />
-          <section
-            className="cp-contact-office cp-contact-panel"
-            aria-labelledby="contact-office-title"
-          >
-            <div className="cp-image-slot cp-final-art-slot cp-contact-office-image" data-art>
-              <FinalArt asset={finalArtwork.advisorDesk} sizes="(max-width: 768px) 100vw, 400px" />
-            </div>
-            <h2 id="contact-office-title">{contactCopy.office.title}</h2>
-            <address>
-              {contactCopy.office.address.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </address>
-            <ContactDirections />
-            <dl className="cp-contact-hours">
-              {contactCopy.office.hours.map((row) => (
-                <div key={row.day}>
-                  <dt>{row.day}</dt>
-                  <dd>{row.time}</dd>
-                </div>
-              ))}
-            </dl>
+              <h2 id="contact-options-title">{copy.channels.title}</h2>
+              <dl>
+                {copy.channels.items.map((channel) => (
+                  <div key={channel.id} className="cp-contact-channel">
+                    <dt>
+                      <span className="cp-contact-icon" aria-hidden="true">
+                        <Image {...contactAssets.channels[channel.id]} alt="" unoptimized />
+                      </span>
+                      {channel.label}
+                    </dt>
+                    <dd>
+                      {'href' in channel ? (
+                        <a href={channel.href}>{channel.value}</a>
+                      ) : (
+                        channel.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </section>
+          <ContactMessageForm />
         </div>
-        <div className="cp-contact-message-area cp-contact-columns cp-container">
-          <ContactMessageAndHelp />
-        </div>
+        <section className="cp-contact-support" aria-labelledby="contact-support-title">
+          <div className="cp-figma-container">
+            <p className="cp-contact-eyebrow">{copy.support.eyebrow}</p>
+            <h2 id="contact-support-title">{copy.support.title}</h2>
+            <div className="cp-contact-support-grid">
+              <article id="track-order">
+                <h3>{copy.support.active.title}</h3>
+                <p>{copy.support.active.description}</p>
+                <a href="/track">{copy.support.active.trackLabel}</a>
+              </article>
+              <article>
+                <h3>{copy.support.guides.title}</h3>
+                <p>{copy.support.guides.description}</p>
+                <a href={copy.support.guides.href}>{copy.support.guides.label}</a>
+              </article>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer brand="Canadian Plans" content={siteFooter} assets={contactAssets} brandHref="/" />
+      <Footer brand={siteChrome.brand} content={siteFooter} assets={contactAssets} brandHref="/" />
     </>
   );
 }

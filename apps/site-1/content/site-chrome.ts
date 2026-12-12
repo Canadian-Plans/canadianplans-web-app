@@ -84,12 +84,12 @@ export const siteFooter: FooterContent = {
   ],
 };
 
-/** Footer links exactly as on the Final Degsin frames. Privacy includes the cookie settings control. */
+/** Final Degsin footer with a direct link to live order tracking. */
 export const finalSiteFooter: FooterContent = {
   ...siteFooter,
   groups: siteFooter.groups.map((group) => ({
     ...group,
-    links: group.links.filter(({ href }) => !['/track', '/search', '/about'].includes(href)),
+    links: group.links.filter(({ href }) => !['/search', '/about'].includes(href)),
   })),
   legal: siteFooter.legal.filter(({ href }) => href !== '#cookie-settings'),
 };

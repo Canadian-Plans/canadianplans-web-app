@@ -2,6 +2,7 @@
 
 import type { WebsiteOffer } from '@/lib/offers';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useHumanChallenge } from '@/components/shared/human-challenge';
 import { OrderConfirmation } from '@/components/shared/order-confirmation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -22,10 +23,14 @@ import {
   FormField,
   NativeSelect,
   ReviewCard,
-  Stepper,
 } from '@canadian-plans/ui';
 
-import { orderFormContent } from '@content/order-forms';
+import {
+  MAX_LINES,
+  MIN_LINES,
+  orderFlowContent as flow,
+  orderFormContent,
+} from '@content/order-forms';
 import { campaignQueryParams, orderHref } from '@/lib/attribution';
 
 import { trackPlanSelected, trackRegionSelected } from '../../../lib/analytics';
@@ -41,17 +46,19 @@ import {
   type OrderCategory,
 } from './details';
 import { DocumentUploads } from './document-uploads';
-import { ArrivalFields, FIELD_IDS, InternetFields, MobileFields } from './fields';
+import {
+  ArrivalFields,
+  FIELD_IDS,
+  InternetFields,
+  MobileFields,
+  OrderDetailsFieldState,
+} from './fields';
 import type { ActionResult, OrderDetailsInput, OrderFieldErrors, PriceSummary } from './types';
 import { WaitlistForm } from './waitlist-form';
 
-const STEPS = [
-  { id: 'plan', label: 'Plan' },
-  { id: 'details', label: 'Details' },
-  { id: 'documents', label: 'Documents' },
-  { id: 'review', label: 'Review' },
-  { id: 'confirmation', label: 'Confirmation' },
-] as const;
+import { IdentityForm } from './identity-form';
+import { OrderProgress, OrderSummary, formatMoney } from './order-progress';
+import { PlanGuidance } from './plan-guidance';
 
 export interface OrderFormProps {
   offers: readonly WebsiteOffer[];
@@ -60,12 +67,12 @@ export interface OrderFormProps {
   province: ProvinceCode | undefined;
   /** The plan type chosen on the plan step, if any. */
   category: OrderCategory | undefined;
+  mode?: 'choose' | 'guide';
+  requestedLines?: string;
+  onlineIdentity: boolean;
+  pendingIdentity?: { grant: string; reference: string };
   attribution: RawAttribution;
   restoredDetails: OrderDetailsInput | undefined;
-}
-
-function formatMoney(amountMinor: number, currency: string): string {
-  return new Intl.NumberFormat('en-CA', { style: 'currency', currency }).format(amountMinor / 100);
 }
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -87,40 +94,41 @@ function needsDocuments(keys: readonly string[]): boolean {
   return keys.length > 0 && !keys.every((key) => key === 'none');
 }
 
-/** The provinces that have at least one internet plan, for the picker's hint. */
-function servedProvinces(offers: readonly WebsiteOffer[]): Set<ProvinceCode> {
-  const served = new Set<ProvinceCode>();
-  for (const offer of offers) {
-    if (offer.commercial.productType !== 'internet') continue;
-    for (const region of offer.commercial.regions) {
-      const province = provinceCodeSchema.safeParse(region);
-      if (province.success) served.add(province.data);
-    }
-  }
-  return served;
-}
-
 export function OrderForm({
   offers,
   selected,
   province,
   category,
+  mode,
+  requestedLines,
+  onlineIdentity,
+  pendingIdentity,
   attribution,
   restoredDetails,
 }: OrderFormProps) {
   const human = useHumanChallenge();
-  const [stepIndex, setStepIndexState] = useState(selected ? 1 : 0);
-  const [details, setDetails] = useState<OrderDetailsInput>(
-    () =>
+  const [stepIndex, setStepIndexState] = useState(pendingIdentity ? 5 : selected ? 1 : 0);
+  const [service, setService] = useState<OrderCategory>();
+  const [details, setDetails] = useState<OrderDetailsInput>(() => {
+    const initial =
       restoredDetails ??
-      initialDetails(selected?.commercial ?? { productType: 'sim', regions: ['CA'] }, province),
-  );
+      initialDetails(selected?.commercial ?? { productType: 'sim', regions: ['CA'] }, province);
+    const lines = Number(requestedLines);
+    return initial.category === 'mobile' &&
+      Number.isInteger(lines) &&
+      lines >= MIN_LINES &&
+      lines <= MAX_LINES
+      ? { ...initial, lines: String(lines) }
+      : initial;
+  });
   const [fieldErrors, setFieldErrors] = useState<OrderFieldErrors>({});
   const [acknowledged, setAcknowledged] = useState(false);
   const [quote, setQuote] = useState<PriceSummary | undefined>(undefined);
   const [quoteFailed, setQuoteFailed] = useState<string | undefined>(undefined);
   const [callbackRequested, setCallbackRequested] = useState(false);
-  const [reference, setReference] = useState<string | undefined>(undefined);
+  const [reference, setReference] = useState<string | undefined>(pendingIdentity?.reference);
+  const [identityGrant, setIdentityGrant] = useState<string | undefined>(pendingIdentity?.grant);
+  const [identitySent, setIdentitySent] = useState(false);
   const [orderError, setOrderError] = useState<{ code: string; message: string } | undefined>(
     undefined,
   );
@@ -130,6 +138,10 @@ export function OrderForm({
   const stepRef = useRef<HTMLDivElement>(null);
 
   const selectedProductId = selected?.productId;
+  const active =
+    category ?? selected?.commercial.productType ?? (province ? 'internet' : undefined);
+  const serviceHref = orderHref({ service: 'change' }, attribution);
+  const progress = stepIndex === 0 ? (active ? 1 : 0) : stepIndex < 3 ? 2 : 3;
 
   // One `plan_selected` per chosen plan. The conversion events are server-side
   // only, so the browser never double-counts an order.
@@ -148,8 +160,8 @@ export function OrderForm({
   // One `region_selected` per province looked at, served or not: the count of
   // unserved provinces is what decides where to expand next.
   useEffect(() => {
-    if (province) trackRegionSelected(province, provinceServed);
-  }, [province, provinceServed]);
+    if (province && active === 'internet') trackRegionSelected(province, provinceServed);
+  }, [active, province, provinceServed]);
 
   /** Moves to a step and focuses its content, so keyboard users follow the flow. */
   function goToStep(index: number): void {
@@ -298,7 +310,8 @@ export function OrderForm({
     if (result.ok) {
       // The only path to the confirmation step: a server-issued reference.
       setReference(result.data.reference);
-      goToStep(4);
+      setIdentityGrant(result.data.identityGrant);
+      goToStep(result.data.identityGrant ? 5 : 4);
       return;
     }
     if (result.code === 'validation_error' && result.fieldErrors) {
@@ -339,16 +352,20 @@ export function OrderForm({
     return message === undefined ? [] : [{ field, message }];
   });
   const showSummary = summaryItems.length > 0 || orderError !== undefined;
+  const reviewCopy = flow.review;
+  const reviewedDetails = stepIndex === 3 ? reviewRows(details) : [];
 
-  function renderOfferCard(offer: WebsiteOffer) {
+  function renderOfferCard(offer: WebsiteOffer, planProvince = province, lines?: string) {
     const { commercial } = offer;
-    const period = orderFormContent.planStep.perPeriod[commercial.billingPeriod ?? 'month'];
+    const period = commercial.billingPeriod
+      ? orderFormContent.planStep.perPeriod[commercial.billingPeriod]
+      : '';
     return (
       <li key={offer.productId}>
-        <Card>
+        <Card className="cp-order-offer">
           <CardHeader>
             <CardTitle>
-              <h4 className="text-lg">{commercial.offerName}</h4>
+              <h2 className="text-xl">{commercial.offerName}</h2>
             </CardTitle>
             <CardDescription>
               {commercial.presentation?.bestFor ?? commercial.productTitle}
@@ -362,7 +379,7 @@ export function OrderForm({
               </span>
             </p>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="cp-order-offer-body">
             {commercial.promotion ? (
               <p className="text-sm font-medium">{commercial.promotion.headline}</p>
             ) : null}
@@ -373,16 +390,23 @@ export function OrderForm({
                 ))}
               </ul>
             ) : null}
-            <Button asChild className="w-full sm:w-auto">
+            <Button asChild className="w-full mt-auto">
               <Link
                 href={orderHref(
                   {
                     plan: offer.productId,
-                    province:
-                      commercial.productType === 'internet' && province ? province : undefined,
+                    category: commercial.productType,
+                    province: planProvince,
+                    lines,
                   },
                   attribution,
                 )}
+                onNavigate={(event) => {
+                  if (offer.productId !== selectedProductId) return;
+                  // Choosing the same plan again keeps the form and its entered details.
+                  event.preventDefault();
+                  goToStep(1);
+                }}
               >
                 {orderFormContent.planStep.select}
                 <span className="sr-only">: {commercial.offerName}</span>
@@ -394,181 +418,245 @@ export function OrderForm({
     );
   }
 
-  function renderOfferGroup(title: string, group: readonly WebsiteOffer[]) {
-    if (group.length === 0) return null;
+  function renderProvincePicker() {
+    const copy = orderFormContent.planStep;
     return (
-      <section className="space-y-3" aria-labelledby={`plans-${title}`}>
-        <h3 id={`plans-${title}`} className="text-lg font-semibold">
-          {title}
-        </h3>
-        <ul className="space-y-3">{group.map((offer) => renderOfferCard(offer))}</ul>
-      </section>
+      <Card>
+        <CardContent>
+          <form method="get" action="/order" className="flex flex-wrap items-end gap-4">
+            <input type="hidden" name="category" value="internet" />
+            <div className="min-w-0 basis-64 grow">
+              <FormField
+                id="order-province-picker"
+                label={copy.provinceLabel}
+                hint={copy.provincePrompt}
+              >
+                <NativeSelect name="province" required key={province} defaultValue={province ?? ''}>
+                  <option value="">{orderFormContent.fields.province.placeholder}</option>
+                  {provinceCodeSchema.options.map((code) => (
+                    <option key={code} value={code}>
+                      {provinceNames[code]}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </FormField>
+            </div>
+            {campaignQueryParams(attribution).map(([key, value]) => (
+              <input key={key} type="hidden" name={key} value={value} />
+            ))}
+            <Button type="submit">{copy.provinceApply}</Button>
+          </form>
+        </CardContent>
+      </Card>
     );
   }
 
-  /** Internet and TV are priced by province, so the visitor names theirs first. */
-  function renderInternetGroup() {
-    const copy = orderFormContent.planStep;
-    const served = servedProvinces(offers);
-    if (served.size === 0) return null;
-    const internet = province
-      ? offers.filter(
-          (offer) =>
-            offer.commercial.productType === 'internet' &&
-            isOfferSoldIn(offer.commercial.regions, province),
-        )
-      : [];
+  function renderServiceStep() {
+    const present = (['sim', 'mobile', 'internet'] as const).filter((type) =>
+      offers.some((offer) => offer.commercial.productType === type),
+    );
     return (
-      <section className="space-y-3" aria-labelledby="plans-internet">
-        <h3 id="plans-internet" className="text-lg font-semibold">
-          {copy.categories.internet}
-        </h3>
-        <form method="get" action="/order" className="flex flex-wrap items-end gap-4">
-          <div className="min-w-[14rem] flex-1">
-            <FormField
-              id="order-province-picker"
-              label={copy.provinceLabel}
-              hint={copy.provincePrompt}
-            >
-              <NativeSelect name="province" defaultValue={province ?? ''}>
-                <option value="">{orderFormContent.fields.province.placeholder}</option>
-                {provinceCodeSchema.options.map((code) => (
-                  <option key={code} value={code}>
-                    {provinceNames[code]}
-                  </option>
-                ))}
-              </NativeSelect>
-            </FormField>
-          </div>
-          {campaignQueryParams(attribution).map(([key, value]) => (
-            <input key={key} type="hidden" name={key} value={value} />
-          ))}
-          <Button type="submit" variant="outline">
-            {copy.provinceApply}
+      <div className="space-y-6">
+        <header>
+          <h1>{flow.serviceTitle}</h1>
+          <p>{flow.serviceDescription}</p>
+        </header>
+        <fieldset className="cp-order-services" aria-label={flow.steps[0]}>
+          {present.map((type) => {
+            const lowest = offers
+              .filter((offer) => offer.commercial.productType === type)
+              .reduce<WebsiteOffer | undefined>(
+                (best, offer) =>
+                  !best ||
+                  offer.commercial.recurringChargeAmountMinor <
+                    best.commercial.recurringChargeAmountMinor
+                    ? offer
+                    : best,
+                undefined,
+              )?.commercial;
+            return (
+              <label key={type} className="cp-order-service">
+                <span className="cp-order-service-top">
+                  <span className="cp-order-icon">
+                    <Image
+                      src={flow.services[type].icon}
+                      width={24}
+                      height={24}
+                      alt=""
+                      unoptimized
+                    />
+                  </span>
+                  <input
+                    type="radio"
+                    name="service"
+                    value={type}
+                    checked={service === type}
+                    onChange={() => setService(type)}
+                  />
+                </span>
+                <strong>{flow.services[type].title}</strong>
+                <span className="cp-order-service-description">
+                  {flow.services[type].description}
+                </span>
+                {lowest ? (
+                  <span className="cp-order-starting-price">
+                    {flow.startingPrice(
+                      formatMoney(lowest.recurringChargeAmountMinor, lowest.currency),
+                      lowest.billingPeriod
+                        ? orderFormContent.planStep.perPeriod[lowest.billingPeriod]
+                        : '',
+                    )}
+                  </span>
+                ) : null}
+              </label>
+            );
+          })}
+        </fieldset>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Button asChild variant="outline">
+            <Link href="/">{flow.back}</Link>
           </Button>
-        </form>
-        {province && internet.length === 0 ? (
-          <div className="space-y-3">
-            <p>{copy.noInternetInProvince}</p>
-            <WaitlistForm key={province} province={province} />
-          </div>
-        ) : null}
-        {internet.length > 0 ? (
-          <ul className="space-y-3">{internet.map((offer) => renderOfferCard(offer))}</ul>
-        ) : null}
-      </section>
-    );
-  }
-
-  /** One card per plan type, so the visitor chooses what they want before any list. */
-  function renderCategoryChooser(present: readonly OrderCategory[]) {
-    const copy = orderFormContent.planStep;
-    return (
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold">{copy.chooseTitle}</h3>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {present.map((type) => (
-            <li key={type}>
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle>
-                    <h4 className="text-lg">{copy.categories[type]}</h4>
-                  </CardTitle>
-                  <CardDescription>{copy.categoryDescriptions[type]}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button asChild>
-                    <Link href={orderHref({ category: type }, attribution)}>
-                      {copy.seePlans}
-                      <span className="sr-only"> for {copy.categories[type]}</span>
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </li>
-          ))}
-        </ul>
+          {service ? (
+            <Button asChild>
+              <Link href={orderHref({ category: service, mode: 'choose' }, attribution)}>
+                {flow.next}
+              </Link>
+            </Button>
+          ) : (
+            <Button disabled>{flow.next}</Button>
+          )}
+        </div>
+        <Link href="/contact" className="cp-order-inline-help cp-order-text-action">
+          {flow.summary.help}
+        </Link>
       </div>
     );
   }
 
   function renderPlanStep() {
     const copy = orderFormContent.planStep;
-    const byType = (type: OrderCategory) =>
-      offers.filter((offer) => offer.commercial.productType === type);
-    const present = (['internet', 'mobile', 'sim'] as const).filter(
-      (type) => byType(type).length > 0,
-    );
-    // A province only means something for internet; one plan type needs no chooser.
-    const active: OrderCategory | undefined = province
-      ? 'internet'
-      : (category ??
-        selected?.commercial.productType ??
-        (present.length === 1 ? present[0] : undefined));
+    if (offers.length === 0) {
+      return (
+        <div className="space-y-4">
+          <h1>{copy.title}</h1>
+          <p>{copy.empty}</p>
+          <Button asChild variant="outline">
+            <Link href="/contact">{copy.emptyContact}</Link>
+          </Button>
+        </div>
+      );
+    }
+    if (!active) return renderServiceStep();
+
+    const categoryOffers = offers.filter((offer) => offer.commercial.productType === active);
+    const visibleOffers = province
+      ? categoryOffers.filter((offer) => isOfferSoldIn(offer.commercial.regions, province))
+      : categoryOffers;
+    const chooserHref = orderHref({ category: active, mode: 'choose' }, attribution);
+    const browseHref = (region?: ProvinceCode) =>
+      orderHref({ category: active, province: region, service: 'selected' }, attribution);
+
+    if (mode === 'choose' && !selected) {
+      return (
+        <div className="space-y-6">
+          <header>
+            <h1>{flow.choose.title}</h1>
+            <p>{flow.choose.description}</p>
+          </header>
+          <div className="cp-order-options">
+            <Link href={browseHref()} className="cp-order-choice cp-order-method">
+              <span className="cp-order-icon">
+                <Image
+                  src="/design/final/icon-document.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                  unoptimized
+                />
+              </span>
+              <strong>{flow.choose.browse}</strong>
+              <span>{flow.choose.browseDescription}</span>
+              <span className="cp-order-method-arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+            <Link
+              href={orderHref({ category: active, mode: 'guide' }, attribution)}
+              className="cp-order-choice cp-order-method"
+            >
+              <span className="cp-order-icon">
+                <Image
+                  src="/design/plan-finder/291-62-imgIconSparkle.svg"
+                  width={24}
+                  height={24}
+                  alt=""
+                  unoptimized
+                />
+              </span>
+              <strong>{flow.choose.guide}</strong>
+              <span>{flow.choose.guideDescription}</span>
+              <span className="cp-order-method-arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          </div>
+          <Button asChild variant="outline">
+            <Link href={serviceHref}>{flow.back}</Link>
+          </Button>
+        </div>
+      );
+    }
+    if (mode === 'guide' && !selected) {
+      return (
+        <PlanGuidance
+          category={active}
+          offers={categoryOffers}
+          chooserHref={chooserHref}
+          browseHref={browseHref}
+          renderOffer={renderOfferCard}
+        />
+      );
+    }
+
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-xl">{copy.title}</h2>
-          </CardTitle>
-          <CardDescription>{copy.description}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-8">
-          {offers.length === 0 ? (
-            <div className="space-y-4">
-              <p>{copy.empty}</p>
-              <Button asChild variant="outline">
-                <a href="/contact">{copy.emptyContact}</a>
-              </Button>
-            </div>
-          ) : (
-            <>
-              {active && present.length > 1 ? (
-                <Link
-                  href={orderHref({}, attribution)}
-                  className="inline-flex min-h-11 items-center text-sm underline"
-                >
-                  ← {copy.allCategories}
-                </Link>
-              ) : null}
-              {active === undefined ? renderCategoryChooser(present) : null}
-              {active === 'mobile'
-                ? renderOfferGroup(copy.categories.mobile, byType('mobile'))
-                : null}
-              {active === 'sim' ? renderOfferGroup(copy.categories.sim, byType('sim')) : null}
-              {active === 'internet' ? renderInternetGroup() : null}
-            </>
-          )}
-        </CardContent>
-      </Card>
+      <div className="space-y-6">
+        <header>
+          <h1>{copy.title}</h1>
+          <p>{copy.description}</p>
+        </header>
+        <Link href={chooserHref} className="cp-order-text-action">
+          ← {flow.back}
+        </Link>
+        {active === 'internet' && categoryOffers.length > 0 ? renderProvincePicker() : null}
+        {visibleOffers.length === 0 && active === 'internet' && province ? (
+          <div className="space-y-4">
+            <p>{copy.noInternetInProvince}</p>
+            <WaitlistForm key={province} province={province} />
+          </div>
+        ) : null}
+        {visibleOffers.length === 0 && !(active === 'internet' && province) ? (
+          <p>{copy.empty}</p>
+        ) : null}
+        {active !== 'internet' || province ? (
+          <ul className="cp-order-plans">{visibleOffers.map((offer) => renderOfferCard(offer))}</ul>
+        ) : null}
+      </div>
     );
   }
 
   function renderDetailsStep() {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="text-xl">Your details</h2>
-          </CardTitle>
-          <CardDescription>
-            {selected ? (
-              <span className="mb-1 block font-medium text-foreground">
-                {selected.commercial.offerName} ·{' '}
-                {formatMoney(
-                  selected.commercial.recurringChargeAmountMinor,
-                  selected.commercial.currency,
-                )}{' '}
-                {orderFormContent.planStep.perPeriod[selected.commercial.billingPeriod ?? 'month']}
-              </span>
-            ) : null}
+      <div className="space-y-6">
+        <header>
+          <h1>{flow.detailsTitle}</h1>
+          <p>
             {details.category === 'sim'
               ? orderFormContent.detailsStep.savedDraft
               : orderFormContent.detailsStep.sentOnSubmit}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form className="space-y-4" onSubmit={handleDetails} noValidate>
+          </p>
+        </header>
+        <form className="space-y-6" onSubmit={handleDetails} noValidate>
+          <OrderDetailsFieldState details={details}>
             {details.category === 'sim' ? (
               <ArrivalFields details={details} errors={fieldErrors} onChange={patchArrival} />
             ) : null}
@@ -585,20 +673,20 @@ export function OrderForm({
             {details.category === 'mobile' ? (
               <MobileFields details={details} errors={fieldErrors} onChange={patchMobile} />
             ) : null}
-            {restoredDetails ? (
-              <p className="text-sm">We found your saved details and will update them.</p>
-            ) : null}
-            <div className="flex flex-wrap gap-4">
-              <Button type="submit" disabled={busy}>
-                {busy ? 'Saving…' : 'Continue'}
-              </Button>
-              <Button type="button" variant="outline" onClick={() => goToStep(0)}>
-                Back
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+          </OrderDetailsFieldState>
+          {restoredDetails ? (
+            <p className="text-sm">We found your saved details and will update them.</p>
+          ) : null}
+          <div className="flex flex-wrap justify-between gap-4">
+            <Button type="button" variant="outline" onClick={() => goToStep(0)}>
+              {flow.back}
+            </Button>
+            <Button type="submit" disabled={busy}>
+              {busy ? 'Saving…' : flow.next}
+            </Button>
+          </div>
+        </form>
+      </div>
     );
   }
 
@@ -607,6 +695,7 @@ export function OrderForm({
       <Card>
         <CardHeader>
           <CardTitle>
+            <h1>{flow.detailsTitle}</h1>
             <h2 className="text-xl">Documents</h2>
           </CardTitle>
           <CardDescription>
@@ -655,7 +744,7 @@ export function OrderForm({
         <Card>
           <CardHeader>
             <CardTitle>
-              <h2 className="text-xl">Callback requested</h2>
+              <h1>Callback requested</h1>
             </CardTitle>
             <CardDescription>
               We&apos;ve saved your details. Our team will contact you with the current price. No
@@ -669,7 +758,7 @@ export function OrderForm({
       <Card>
         <CardHeader>
           <CardTitle>
-            <h2 className="text-xl">We couldn&apos;t confirm the price</h2>
+            <h1>We couldn&apos;t confirm the price</h1>
           </CardTitle>
           <CardDescription>{quoteFailed}</CardDescription>
         </CardHeader>
@@ -685,28 +774,62 @@ export function OrderForm({
     );
   }
 
+  function renderReviewRows(rows: typeof reviewedDetails) {
+    return (
+      <dl className="cp-order-field-grid">
+        {rows.map((row) => (
+          <div key={row.label}>
+            <dt className="text-sm text-muted-foreground">{row.label}</dt>
+            <dd className="font-medium break-words">{reviewValue(row.value)}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+
   function renderReviewStep() {
     if (!quote) return renderQuoteFailure();
     return (
       <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-        <h2 className="text-xl">Review and confirm</h2>
-        <ReviewCard title="Plan" onEdit={() => goToStep(0)} editLabel="Change plan">
+        <header>
+          <h1>{flow.reviewTitle}</h1>
+          <p>{orderFormContent.reviewStep.reassurance}</p>
+        </header>
+        <h2 className="sr-only">{reviewCopy.sectionTitle}</h2>
+        <ReviewCard
+          title={reviewCopy.plan}
+          onEdit={() => goToStep(0)}
+          editLabel={reviewCopy.changePlan}
+        >
           <p className="font-medium">{selected?.commercial.offerName}</p>
           {selected && selected.commercial.productTitle !== selected.commercial.offerName ? (
             <p className="text-sm text-muted-foreground">{selected.commercial.productTitle}</p>
           ) : null}
         </ReviewCard>
-        <ReviewCard title="Your details" onEdit={() => goToStep(1)}>
-          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-y-2">
-            {reviewRows(details).map((row) => (
-              <div key={row.label} className="sm:contents">
-                <dt className="text-sm text-muted-foreground">{row.label}</dt>
-                <dd className="font-medium break-words">{reviewValue(row.value)}</dd>
-              </div>
-            ))}
-          </dl>
+        <ReviewCard
+          title={reviewCopy.contact}
+          onEdit={() => goToStep(1)}
+          editLabel={reviewCopy.editContact}
+        >
+          {renderReviewRows(reviewedDetails.slice(0, 3))}
         </ReviewCard>
-        <ReviewCard title="Price">
+        <ReviewCard
+          title={reviewCopy.product[details.category]}
+          onEdit={() => goToStep(1)}
+          editLabel={reviewCopy.editDetails}
+        >
+          {renderReviewRows(reviewedDetails.slice(3))}
+        </ReviewCard>
+        {documentsRequired ? (
+          <ReviewCard
+            title={reviewCopy.documents}
+            onEdit={() => goToStep(2)}
+            editLabel={reviewCopy.editDocuments}
+          >
+            <p>{reviewCopy.documentSummary}</p>
+          </ReviewCard>
+        ) : null}
+        <ReviewCard title={reviewCopy.price}>
           <ul className="space-y-1">
             {quote.lines.map((line) => (
               <li key={line.label} className="flex justify-between gap-4">
@@ -715,12 +838,15 @@ export function OrderForm({
               </li>
             ))}
             <li className="flex justify-between gap-4 font-medium">
-              <span>Total</span>
+              <span>{reviewCopy.total}</span>
               <span>{formatMoney(quote.totalMinor, quote.currency)}</span>
             </li>
           </ul>
+          {details.category === 'mobile' && Number(details.lines) > 1 ? (
+            <p className="mt-3 text-sm text-muted-foreground">{reviewCopy.linePricing}</p>
+          ) : null}
         </ReviewCard>
-        <div className="space-y-3">
+        <div className="cp-order-consent space-y-3">
           <div className="flex items-start gap-3">
             <input
               id="order-terms"
@@ -737,15 +863,19 @@ export function OrderForm({
                 terms
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              , version {quote.termsVersion}.
+              .
             </label>
           </div>
+          {details.category === 'mobile' ? (
+            <p className="text-sm text-muted-foreground">
+              {onlineIdentity ? reviewCopy.mobileId : reviewCopy.advisorId}
+            </p>
+          ) : null}
           {fieldErrors.terms ? (
             <p id="order-terms-error" role="alert" className="text-sm text-destructive">
               {fieldErrors.terms}
             </p>
           ) : null}
-          <p className="text-sm text-muted-foreground">{orderFormContent.reviewStep.reassurance}</p>
         </div>
         {orderError ? (
           <div role="alert" className="space-y-2 text-destructive">
@@ -759,7 +889,7 @@ export function OrderForm({
         ) : null}
         <div className="flex flex-wrap gap-4">
           <Button type="submit" disabled={busy}>
-            {busy ? 'Placing your order…' : 'Place order'}
+            {busy ? reviewCopy.submitting : reviewCopy.submit}
           </Button>
           <Button
             type="button"
@@ -775,50 +905,80 @@ export function OrderForm({
 
   function renderConfirmation() {
     return reference ? (
-      <OrderConfirmation kind="saved" reference={reference} email={details.email} />
+      <OrderConfirmation
+        kind="saved"
+        reference={reference}
+        email={details.email || undefined}
+        identitySent={identitySent}
+      />
     ) : (
       <OrderConfirmation kind="missing" />
     );
   }
 
-  return (
-    <div className="space-y-8">
-      {human.challenge}
-      <Stepper
-        steps={STEPS.filter((step) => step.id !== 'documents' || documentsRequired)}
-        currentStepId={STEPS[stepIndex]?.id ?? 'plan'}
-      />
-      {showSummary && stepIndex !== 4 ? (
-        <div
-          ref={summaryRef}
-          role="alert"
-          tabIndex={-1}
-          aria-labelledby="order-error-summary-title"
-          className="rounded-2xl border border-destructive p-4"
-        >
-          <h2 id="order-error-summary-title" className="font-medium">
-            There is a problem
-          </h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {summaryItems.map((item) => (
-              <li key={item.field}>
-                <a href={`#${FIELD_IDS[item.field]}`} className="underline">
-                  {item.message}
-                </a>
-              </li>
-            ))}
-            {orderError ? <li key="order">{orderError.message}</li> : null}
-          </ul>
-        </div>
-      ) : null}
-
-      <div ref={stepRef} tabIndex={-1} className="outline-none">
-        {stepIndex === 0 ? renderPlanStep() : null}
-        {stepIndex === 1 ? renderDetailsStep() : null}
-        {stepIndex === 2 ? renderDocumentsStep() : null}
-        {stepIndex === 3 ? renderReviewStep() : null}
-        {stepIndex === 4 ? renderConfirmation() : null}
+  if (stepIndex === 4 || stepIndex === 5) {
+    return (
+      <div ref={stepRef} tabIndex={-1}>
+        {stepIndex === 5 && identityGrant ? (
+          <IdentityForm
+            grant={identityGrant}
+            onComplete={(sent) => {
+              setIdentitySent(sent);
+              setIdentityGrant(undefined);
+              goToStep(4);
+            }}
+          />
+        ) : (
+          renderConfirmation()
+        )}
       </div>
+    );
+  }
+
+  return (
+    <div className="cp-order-grid" data-service-step={progress === 0}>
+      <OrderProgress current={progress} />
+      <div className="cp-order-main space-y-6">
+        <div className="cp-order-human">{human.challenge}</div>
+        {showSummary ? (
+          <div
+            ref={summaryRef}
+            role="alert"
+            tabIndex={-1}
+            aria-labelledby="order-error-summary-title"
+            className="rounded-2xl border border-destructive p-4"
+          >
+            <h2 id="order-error-summary-title" className="font-medium">
+              There is a problem
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {summaryItems.map((item) => (
+                <li key={item.field}>
+                  <a href={`#${FIELD_IDS[item.field]}`} className="underline">
+                    {item.message}
+                  </a>
+                </li>
+              ))}
+              {orderError ? <li key="order">{orderError.message}</li> : null}
+            </ul>
+          </div>
+        ) : null}
+
+        <div ref={stepRef} tabIndex={-1} className="outline-none">
+          {stepIndex === 0 ? renderPlanStep() : null}
+          {stepIndex === 1 ? renderDetailsStep() : null}
+          {stepIndex === 2 ? renderDocumentsStep() : null}
+          {stepIndex === 3 ? renderReviewStep() : null}
+        </div>
+      </div>
+      <OrderSummary
+        key={stepIndex}
+        selected={stepIndex > 0 ? selected : undefined}
+        quote={stepIndex === 3 ? quote : undefined}
+        category={active}
+        serviceHref={serviceHref}
+        onChange={() => goToStep(0)}
+      />
     </div>
   );
 }

@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackendError, type WebsitePlan } from '@canadian-plans/crm-contracts';
 
 vi.mock('server-only', () => ({}));
+vi.mock('@/backend.config', () => ({
+  getBackendConfig: () => ({ serviceCredential: 'synthetic-secret-for-order-tests' }),
+}));
 
 /** Minimal in-memory stand-in for the httpOnly draft cookie. */
 const jar = new Map<string, string>();
@@ -50,7 +53,7 @@ const LEAD_B = '22222222-2222-4222-8222-222222222222';
 const PRODUCT_ID = '33333333-3333-4333-8333-333333333333';
 const TERMS = 'terms-2026-10-v2';
 const CONSENT = 'privacy-2026-11-v5';
-const CREDIT_CHECK = 'TEST-credit-check-v1';
+const CREDIT_CHECK = 'credit-check-2026-11-v1';
 const FIRST_CONSENT_AT = '2026-10-20T12:00:00.000Z';
 
 /** A plan as the CRM returns it for the storefront. */
@@ -1001,14 +1004,30 @@ describe('submitOrder for an internet or mobile order', () => {
     });
   });
 
+  it('saves a mobile order without an online ID grant by default', async () => {
+    vi.stubEnv('SITE_1_ONLINE_IDENTITY', undefined);
+    await startOneShotOrder('mobile');
+    plansList.mockResolvedValue({ plans: [plan('mobility')] });
+    leadsCreate.mockResolvedValue({ lead: { id: LEAD_B, externalRef: null } });
+    expect(await submitOrder(submitInput(mobileDetails))).toEqual({
+      ok: true,
+      data: { reference: LEAD_B, orderId: LEAD_B },
+    });
+    expect(cookie()['pendingIdentity']).toBeUndefined();
+  });
+
   it('creates the mobility lead and adds the credit-check consent version', async () => {
+    vi.stubEnv('SITE_1_ONLINE_IDENTITY', 'true');
     await startOneShotOrder('mobile');
     plansList.mockResolvedValue({ plans: [plan('mobility')] });
     leadsCreate.mockResolvedValue({ lead: { id: LEAD_B, externalRef: null } });
 
     const result = await submitOrder(submitInput(mobileDetails));
 
-    expect(result).toEqual({ ok: true, data: { reference: LEAD_B, orderId: LEAD_B } });
+    expect(result).toEqual({
+      ok: true,
+      data: { reference: LEAD_B, orderId: LEAD_B, identityGrant: expect.any(String) },
+    });
     expect(plansList).toHaveBeenCalledWith({ leadType: 'mobility' });
     expect(leadsCreate.mock.calls[0]?.[0]).toMatchObject({
       leadType: 'mobility',

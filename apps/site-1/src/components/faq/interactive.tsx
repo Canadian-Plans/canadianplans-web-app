@@ -2,8 +2,8 @@
 
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { Input } from '@canadian-plans/ui';
-import { CpAsset, CpButton, CpFaqAccordion, CpLinkPill } from '@canadian-plans/ui/canadian-plans';
-import { faqAssets, faqCopy, faqGroups, type HelpFaqGroup } from '@content/faq';
+import { CpButton, CpFaqAccordion } from '@canadian-plans/ui/canadian-plans';
+import { faqCopy, faqGroups, type HelpFaqGroup } from '@content/faq';
 import { filterFaqGroup, normalizeFaqSearch } from '@/lib/faq-content';
 
 interface SearchContext {
@@ -29,9 +29,16 @@ export function FaqSearchControls() {
   );
   const searching = Boolean(normalizeFaqSearch(query));
   return (
-    <>
-      <div className="cp-faq-page-search" role="search" aria-label={faqCopy.controls.searchLabel}>
-        <CpAsset asset={faqAssets.faqSearch} />
+    <div className="cp-faq-page-search-area">
+      <form
+        className="cp-faq-page-search"
+        role="search"
+        aria-label={faqCopy.controls.searchLabel}
+        onSubmit={(event) => {
+          event.preventDefault();
+          document.getElementById('faq-results')?.focus();
+        }}
+      >
         <Input
           id="faq-page-search"
           ref={input}
@@ -44,29 +51,8 @@ export function FaqSearchControls() {
           maxLength={160}
           autoComplete="off"
         />
-      </div>
-      <nav className="cp-faq-page-topics" aria-label={faqCopy.controls.topicsLabel}>
-        {faqGroups.map((group) => (
-          <CpLinkPill
-            key={group.id}
-            href={`#${group.id}`}
-            onClick={() => {
-              setQuery('');
-              requestAnimationFrame(() => {
-                const target = document.getElementById(group.id);
-                target?.scrollIntoView({
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? 'instant'
-                    : 'smooth',
-                });
-                target?.focus({ preventScroll: true });
-              });
-            }}
-          >
-            {group.topic}
-          </CpLinkPill>
-        ))}
-      </nav>
+        <CpButton type="submit">{faqCopy.controls.searchAction}</CpButton>
+      </form>
       <div className={searching ? 'cp-faq-page-search-feedback' : 'sr-only'}>
         <p role="status">
           {count} {count === 1 ? faqCopy.controls.resultsSingular : faqCopy.controls.resultsPlural}
@@ -83,36 +69,64 @@ export function FaqSearchControls() {
           </CpButton>
         ) : null}
       </div>
-    </>
+    </div>
+  );
+}
+export function FaqTopicNavigation() {
+  const { setQuery } = useFaqSearch();
+  return (
+    <nav className="cp-faq-page-topics" aria-labelledby="faq-topics-title">
+      <h2 id="faq-topics-title">{faqCopy.controls.topicsTitle}</h2>
+      <ul>
+        {faqGroups.map((group) => (
+          <li key={group.id}>
+            <a
+              href={`#${group.id}`}
+              onClick={() => {
+                setQuery('');
+                requestAnimationFrame(() => {
+                  const target = document.getElementById(group.id);
+                  target?.scrollIntoView();
+                  target?.focus({ preventScroll: true });
+                });
+              }}
+            >
+              {group.topic}
+              <span aria-hidden="true">{group.items.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 export function FaqFilteredGroup({
   group,
-  children,
+  initiallyOpen,
 }: {
   group: HelpFaqGroup;
-  children: ReactNode;
+  initiallyOpen: boolean;
 }) {
   const { query } = useFaqSearch();
   const filtered = filterFaqGroup(group, query);
+  const search = normalizeFaqSearch(query);
   if (!filtered.items.length) return null;
   return (
     <section
       id={group.id}
       className="cp-faq-page-group"
       tabIndex={-1}
-      aria-label={group.heading.title.join(' ')}
+      aria-labelledby={`${group.id}-title`}
     >
-      <div className="cp-faq-page-group-inner cp-container">
-        <div className="cp-faq-page-sidebar">{children}</div>
-        <CpFaqAccordion
-          key={normalizeFaqSearch(query)}
-          items={filtered.items}
-          name={group.id}
-          defaultOpenId={filtered.items[0]?.id}
-          symbols={faqCopy.controls}
-        />
-      </div>
+      <h2 id={`${group.id}-title`}>{group.heading.title.join(' ')}</h2>
+      {group.heading.description ? <p>{group.heading.description}</p> : null}
+      <CpFaqAccordion
+        key={search}
+        items={filtered.items}
+        name={group.id}
+        defaultOpenId={initiallyOpen || search ? filtered.items[0]?.id : undefined}
+        symbols={faqCopy.controls}
+      />
     </section>
   );
 }

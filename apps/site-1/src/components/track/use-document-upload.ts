@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { MAX_DOCUMENT_BYTES, type DocumentMediaType } from '@canadian-plans/crm-contracts';
 import { trackCopy } from '@content/track';
+import { sha256Hex } from '@/lib/file-checksum';
 import type { useHumanChallenge } from '@/components/shared/human-challenge';
 import type { UploadDocumentType } from '@/lib/tracking-view';
 import { createTrackingUpload, finalizeTrackingUpload } from '@/app/(track-order)/track/actions';
@@ -13,11 +14,6 @@ const ALLOWED: Readonly<Record<string, DocumentMediaType>> = {
   'image/jpeg': 'image/jpeg',
   'image/png': 'image/png',
 };
-
-async function sha256Hex(file: File): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 export type UploadState =
   | { status: 'idle' }
