@@ -5,7 +5,7 @@ const pages = [
   ['/', 'Phone and internet plans that match your needs.'],
   ['/plans', 'Plans'],
   ['/plans/test-plan', 'Plan details'],
-  ['/order', 'Order a plan'],
+  ['/order', 'Choose a service'],
   ['/track', 'Track your order'],
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
