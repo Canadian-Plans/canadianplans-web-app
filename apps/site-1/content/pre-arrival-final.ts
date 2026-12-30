@@ -8,10 +8,10 @@ const { hero, faq } = preArrivalLandingPage;
 const shared = preArrivalLandingShared;
 
 export const preArrivalFinalHero = {
-  eyebrow: 'Pre-arrival eSIM · Rogers, Fido and Chatr',
-  title: 'Land in Canada with your number already working',
+  eyebrow: 'Pre-arrival SIM and eSIM · Rogers, Fido and Chatr',
+  title: 'Arrange your Canadian number before you fly',
   description:
-    'Order from any country 1 to 3 weeks before your flight. An advisor sets up your Canadian number and emails your eSIM, so your phone works the moment you land.',
+    'An advisor confirms your plan, SIM format and activation date. We email eSIM setup instructions. Ordering from Bangladesh? You can also choose a physical SIM.',
   primary: plans,
   secondary: { label: 'Check my phone', href: '#compatibility' },
   points: [
@@ -33,7 +33,13 @@ export const preArrivalFinal = {
     eyebrow: 'Plans and prices',
     title: 'Pick the plan for your stay',
     lead: 'Monthly plans for students, workers and new permanent residents staying more than 90 days. Prepaid plans for shorter visits.',
-    date: 'Prices in Canadian dollars, before tax. Nothing is paid on this website. Your provider bills you after your service is activated.',
+    ordering: {
+      form: 'The online order form is for eSIM only.',
+      physical: 'Ordering from Bangladesh and need a physical SIM?',
+      advisor,
+      confirmation: 'to confirm your options before ordering.',
+    },
+    date: 'Prices in Canadian dollars, before tax. Nothing is paid on this website. For monthly plans, billing starts on the day your line activates.',
     action: 'Get plan',
     details: 'See full details',
     catalogLabel: 'Compare all pre-arrival plans',
@@ -64,12 +70,12 @@ export const preArrivalFinal = {
       body: 'Share your data with a laptop for study or work.',
     },
     esim: {
-      title: 'eSIM by email',
-      label: 'On every plan',
+      title: 'How you get your SIM',
+      label: 'SIM format',
       points: [
-        'QR code sent to your inbox',
-        'Install it at home before you fly',
-        'Keep your home SIM for codes',
+        'Setup instructions emailed for eSIM orders',
+        'Physical SIM also available for orders from Bangladesh',
+        'Check that your phone supports your SIM format',
       ],
     },
     usa: {
@@ -86,28 +92,28 @@ export const preArrivalFinal = {
   },
   how: {
     title: 'How to get your Canadian number before you fly',
-    lead: 'Ordered at home, working at arrivals. Nothing to pay until your line is active.',
+    lead: 'Your advisor confirms the SIM format, setup steps and activation date before you travel.',
     label: 'Step',
     actions: [plans, advisor],
     steps: [
       {
-        title: 'Order from any country',
-        body: '1 to 3 weeks before your flight, choose a plan and send your details and arrival date. No payment and no documents to upload.',
+        title: 'Choose how to start',
+        body: 'For eSIM, choose a plan and send your details and arrival date through the online form. No payment and no documents to upload. For a physical SIM in Bangladesh, ask an advisor to confirm your options before ordering.',
       },
       {
-        title: 'We confirm and email your eSIM',
-        body: 'An advisor confirms eligibility, assigns your Canadian number and emails your eSIM QR code. Install it at home before you fly.',
+        title: 'Confirm your SIM and setup',
+        body: 'Your advisor confirms eligibility and explains how to get and set up your eSIM or, for orders from Bangladesh, your physical SIM.',
       },
       {
-        title: 'Switch it on at arrivals',
-        body: 'Turn on your Canadian line when you land. Your provider starts billing once the service is active, and your advisor stays your contact.',
+        title: 'Check your activation date',
+        body: 'We usually activate your line around departure, before your flight. If you choose a monthly plan, billing starts that day, even if you wait until you land to use it.',
       },
     ],
   },
   phone: {
     eyebrow: 'Before you order',
-    title: 'Check that your phone works with eSIM',
-    lead: 'Most phones from the last few years support eSIM. Your phone needs two things:',
+    title: 'Check that your phone supports your SIM',
+    lead: 'Use an unlocked phone. For eSIM, check eSIM support below. If you choose a physical SIM in Bangladesh, check for a compatible SIM slot.',
     checks: [
       {
         icon: 'unlocked' as const,
@@ -116,7 +122,7 @@ export const preArrivalFinal = {
       },
       {
         icon: 'esim' as const,
-        title: 'It supports eSIM',
+        title: 'For eSIM: check for support',
         body: 'Dial *#06# on your phone. If you see an EID number, it supports eSIM.',
       },
     ],
@@ -141,11 +147,11 @@ export const preArrivalFinal = {
     items: [
       {
         label: 'Stay in touch',
-        title: 'Call your family the moment you land.',
+        title: 'Get your phone ready before your flight.',
         points: [
           'Moving to a new country is a big step.',
-          'Set up your eSIM before you fly.',
-          'Connect when you land. Your advisor confirms activation timing.',
+          'Follow the setup instructions for your SIM or eSIM.',
+          'Confirm your activation date and check coverage at your destination.',
         ],
       },
       {
@@ -163,7 +169,7 @@ export const preArrivalFinal = {
         points: [
           `Pre-arrival plans from ${hero.price}/mo, taxes extra.`,
           'This pricing is for pre-arrival orders only. Nothing is payable to Canadian Plans when you order.',
-          'Your provider bills you after activation.',
+          'For monthly plans, billing starts on the day your line activates.',
         ],
       },
     ],
@@ -185,7 +191,11 @@ export const preArrivalFinal = {
       { label: 'Canadian number before you fly', values: [true, false, false] },
       {
         label: 'Phone works as soon as you land',
-        values: [true, 'After you buy at the kiosk', 'After you visit a store'],
+        values: [
+          'If your line is active, your phone is set up and coverage is available',
+          'After you buy at the kiosk',
+          'After you visit a store',
+        ],
       },
       { label: 'Paid when ordering', values: ['$0', 'Pay at the counter', 'Pay in store'] },
       { label: 'Exact monthly price shown before you order', values: [true, 'Varies', true] },
@@ -214,12 +224,12 @@ export const preArrivalFinal = {
       },
       {
         title: 'New permanent residents',
-        body: 'Land with your number working, then add home internet once you have an address.',
+        body: 'Arrange your number before you fly, then add home internet once you have an address.',
         action: { label: 'Plans for new PRs', href: '/pre-arrival-sim/new-immigrants' },
       },
       {
         title: 'Visitors and Super Visa',
-        body: 'Prepaid plans for 30 or 90 days, ready when your flight lands.',
+        body: 'Prepaid plans for 30 or 90 days. Confirm timing with your advisor.',
         action: { label: 'Visitor plans', href: '/pre-arrival-sim/visitors' },
       },
     ],
@@ -236,7 +246,7 @@ export const preArrivalFinal = {
             ...item,
             question: 'Can I get a Canadian number before I arrive?',
             answer:
-              'Yes. Order 1 to 3 weeks before your flight from any country. An advisor confirms your order and emails your eSIM, and your line starts when you land.',
+              'Yes. Arrange your Canadian number before your flight. We email setup instructions for eSIM orders. If you order from Bangladesh, you can also choose a physical SIM. Ask your advisor to confirm your activation date.',
           }
         : item,
     ),

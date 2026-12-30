@@ -112,7 +112,7 @@ export const faqGroups: readonly HelpFaqGroup[] = [
       site(
         'before-arrival',
         'Can I order a Canadian SIM before I land in Canada?',
-        'Yes. Order your eSIM online 1 to 3 weeks before your flight, from any country. An advisor confirms the order, your Canadian number is assigned and your eSIM QR code arrives by email. Install it at home and the line starts when you land.',
+        'Yes. Arrange your Canadian number before your flight. We email setup instructions for eSIM orders. If you order from Bangladesh, you can also choose a physical SIM. Ask your advisor to confirm your activation date.',
         ['pre-arrival', 'esim', 'before you arrive'],
       ),
       site(
@@ -156,7 +156,7 @@ export const faqGroups: readonly HelpFaqGroup[] = [
       site(
         'esim-physical',
         'What is the difference between an eSIM and a physical SIM?',
-        'An eSIM is a digital SIM built into newer phones, so there is no card to ship or insert. You can order it from any country and switch it on the moment you land. A physical SIM is the small card that goes in the phone’s SIM tray. Plans you order before you arrive are eSIM only; mobile plans for people already in Canada can be either.',
+        'An eSIM is a digital SIM built into newer phones, so there is no card to ship or insert. A physical SIM is the small card that goes in the phone’s SIM tray. For pre-arrival orders from Bangladesh, you can choose an eSIM or a physical SIM. For other countries, the pre-arrival option is eSIM. Mobile plans for people already in Canada can use either format.',
         ['esim', 'physical sim'],
       ),
       site(
@@ -168,7 +168,7 @@ export const faqGroups: readonly HelpFaqGroup[] = [
       site(
         'activation-time',
         'How long does activation take?',
-        'After you order, an advisor confirms it with you, usually the same day. Your eSIM QR code then arrives by email within minutes. You install it at home on WiFi, and the line starts when you land. Chatr prepaid plans are activated 24 hours before your arrival date.',
+        'We usually activate your line around departure, before your flight. Ask your advisor to confirm timing for your plan and travel date. For monthly plans, billing starts on the day your line activates.',
         ['activation', 'how long'],
       ),
       site(
@@ -204,7 +204,7 @@ export const faqGroups: readonly HelpFaqGroup[] = [
       site(
         'payment-time',
         'When am I charged, and by whom?',
-        'Nothing is paid on this website, on any plan. Once your plan is active, the provider bills you directly for the monthly price plus tax. Your advisor explains the billing date before anything is charged. Canadian Plans charges no SIM, activation or shipping fee.',
+        'Nothing is paid on this website, on any plan. Your provider bills you directly. For monthly pre-arrival plans, billing starts on the day your line activates. Your advisor can explain what to expect on your first bill. Canadian Plans charges no SIM, activation or shipping fee.',
         ['payment', 'bill', 'charged'],
       ),
       site(

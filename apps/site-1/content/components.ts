@@ -123,7 +123,7 @@ export const chromeContent: ChromeContent = {
   searchResult: 'Search preview complete. No live search or order was created.',
   searchPending: 'Checking…',
   promo:
-    'Order your Canadian eSIM before you fly. It works from any country and is ready in minutes.',
+    'Arrange a Canadian number before you fly. Ordering from Bangladesh? You can choose eSIM or a physical SIM.',
   promoLink: { label: 'See SIM plans', href: '#plans' },
   promoMobileLabel: 'See SIM plans →',
 };

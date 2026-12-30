@@ -66,7 +66,7 @@ const faq: readonly LandingFaq[] = [
   {
     id: 'before-arrival',
     question: 'Can I get a Canadian phone number before I arrive?',
-    answer: `Yes. Order 1 to 3 weeks before your flight, from any country. We email your eSIM with your Canadian number right away, and the plan starts when you land. Monthly plans from $${lowestMonthly}/mo for students, workers and permanent residents; prepaid plans from $${lowestPrepaid} for 30 days for visitors. CAD, plus tax.`,
+    answer: `Yes. Arrange your Canadian number before your flight. We email setup instructions for eSIM orders. If you order from Bangladesh, you can also choose a physical SIM. Ask your advisor to confirm your activation date. Monthly plans from $${lowestMonthly}/mo for students, workers and permanent residents; prepaid plans from $${lowestPrepaid} for 30 days for visitors. CAD, plus tax.`,
   },
   {
     id: 'which',
@@ -84,7 +84,7 @@ const faq: readonly LandingFaq[] = [
     id: 'when-order',
     question: 'When should I order?',
     answer:
-      'Order 1 to 3 weeks before your flight. Your eSIM arrives by email minutes after we confirm, so your number is ready for bank and college forms right away, and billing only starts when you land.',
+      'We recommend ordering 1 to 3 weeks before your flight. Ask your advisor when you will receive your SIM or setup instructions and when your line will activate.',
   },
   {
     id: 'esim-ready',
@@ -96,7 +96,7 @@ const faq: readonly LandingFaq[] = [
     id: 'unlocked',
     question: 'Does my phone need to be unlocked?',
     answer:
-      'Yes. Your phone must be unlocked and support eSIM. If it is locked to a carrier at home, ask that carrier to unlock it before you order.',
+      'Yes. Use an unlocked phone that supports the SIM format you choose. If it is locked to a carrier at home, ask that carrier about unlocking it before you order.',
   },
   {
     id: 'home-sim',
@@ -108,7 +108,7 @@ const faq: readonly LandingFaq[] = [
     id: 'pay',
     question: 'When will I be charged for my plan?',
     answer:
-      'Nothing is paid on this website. Your first bill comes from Rogers, Fido or Chatr once your number is active, and an advisor walks you through the date before anything is billed.',
+      'Nothing is paid on this website. Your provider bills you directly. For monthly plans, billing starts on your activation date, not when you land or first use the line. Ask your advisor to confirm the timing for your plan.',
   },
   {
     id: 'documents',
@@ -120,7 +120,7 @@ const faq: readonly LandingFaq[] = [
     id: 'airport',
     question: 'Will it work at the airport?',
     answer:
-      'Yes. Install the eSIM before you fly, then turn it on when you land. You are online at arrivals, with your Canadian number working for calls, texts and maps.',
+      'You can connect at the airport if your line is active, your phone is set up and coverage is available.',
   },
   {
     id: 'change',
@@ -156,12 +156,12 @@ export const preArrivalLandingShared: LandingKitShared = {
 export const preArrivalLandingPage: LandingKitPage = {
   path: '/pre-arrival-sim',
   title: 'Pre-arrival SIM & eSIM for Canada from $35/mo | Canadian Plans',
-  description: `Get a Rogers, Fido or Chatr number before you fly, from $${lowestMonthly}/mo. eSIM by email, no credit check, works the minute you land. Monthly plans for students, workers and PRs; prepaid for visitors. Nothing to pay online.`,
+  description: `Get a Canadian number before you fly, from $${lowestMonthly}/mo. Ordering from Bangladesh? Choose eSIM or a physical SIM. Nothing to pay online.`,
   breadcrumb: [{ label: 'Home', href: '/' }, { label: 'Pre-arrival SIM' }],
   hero: {
     eyebrow: 'Pre-arrival SIM · eSIM · order from any country',
-    title: 'Land in Canada with your number already working.',
-    lead: 'Get a Rogers, Fido or Chatr number before you fly, ready for your bank, school and job forms. We email your eSIM; it switches on when you land. No Canadian credit history needed, and nothing to pay on this website.',
+    title: 'Arrange your Canadian number before you fly.',
+    lead: 'Get a Rogers, Fido or Chatr number before you fly. For pre-arrival orders from Bangladesh, you can choose an eSIM or a physical SIM. For other countries, the pre-arrival option is eSIM. Nothing to pay on this website.',
     bullets: [],
     primary: { label: 'See pre-arrival plans', href: '#plans' },
     secondary: { label: 'Is my phone eSIM-ready?', href: '#compatibility' },
@@ -172,13 +172,13 @@ export const preArrivalLandingPage: LandingKitPage = {
   plans: {
     eyebrow: 'Plans and prices',
     title: 'Pick the plan for your stay.',
-    lead: 'All pre-arrival plans are eSIM, with exact prices and no contract. Monthly Rogers and Fido plans for stays over 90 days; prepaid Chatr plans for visitors under 90 days. Taxes are extra.',
+    lead: 'For pre-arrival orders from Bangladesh, you can choose an eSIM or a physical SIM. For other countries, the pre-arrival option is eSIM. Plans have exact prices and no contract. Monthly Rogers and Fido plans for stays over 90 days; prepaid Chatr plans for visitors under 90 days. Taxes are extra.',
     date: 'Prices as of October 2026 · CAD · taxes extra',
     cardsLabel: 'Pre-arrival plans',
     includesTitle: 'Every plan includes',
     includes: [
       'Canadian number before you fly',
-      'eSIM by email in minutes',
+      'Setup instructions emailed for eSIM orders',
       'No Canadian credit history needed',
       'Activation help by phone or email',
       'Nothing to pay online',
