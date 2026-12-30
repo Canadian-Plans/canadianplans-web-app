@@ -87,6 +87,11 @@ export const mobileLandingPage = {
     eyebrow: 'FAQ',
     title: ['Mobile plan', 'questions'],
     lead: 'Find answers about switching, billing and using your plan abroad.',
+    creditCheckGuide: {
+      prompt: 'New to Canada? Read our',
+      label: 'guide to phone plan credit checks',
+      href: '/guides/credit-check-phone-plan-canada',
+    },
     helpTitle: 'Still have questions?',
     helpBody: 'Ask an advisor about your phone, number transfer or plan details.',
     action: advisor,
