@@ -6,6 +6,7 @@ import { googleSansFlex } from '../lib/fonts';
 import { Analytics } from '@/components/analytics';
 import { PlanFinderProvider } from '@/components/shared/plan-finder-provider';
 import { CookieConsentProvider } from '@/components/shared/cookie-consent';
+import { MahimChat } from '@/components/shared/mahim-chat';
 import { metadataCopy } from '@content/metadata';
 import { cookieBootstrapScript } from '@/lib/cookie-bootstrap';
 import {
@@ -59,6 +60,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PlanFinderProvider>{children}</PlanFinderProvider>
           {/* Once for every route; it skips the Studio and dev previews itself. */}
           <Analytics />
+          {/* Website chat assistant; renders only when NEXT_PUBLIC_CHAT_URL is set. */}
+          <MahimChat />
         </CookieConsentProvider>
       </body>
     </html>
