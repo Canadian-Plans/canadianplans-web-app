@@ -12,6 +12,7 @@ export const preArrivalPlansPage = {
   description:
     'Compare monthly Rogers and Fido plans and prepaid Chatr plans for your stay in Canada.',
   lead: 'Choose your Canadian phone plan before you fly. Compare prices, data, calling and roaming.',
+  ordering: plans.ordering,
   finePrint: plans.date,
   compareLink: 'Compare pre-arrival plans side by side',
   planCard: {
@@ -42,7 +43,7 @@ export const preArrivalPlansPage = {
         title: 'Student, PR or work permit',
         points: [
           'Staying more than 90 days',
-          'Monthly billing after activation',
+          'Monthly billing starts on your activation date',
           'Your advisor confirms the documents you need',
         ],
         action: 'See postpaid plans',
@@ -71,12 +72,13 @@ export const preArrivalPlansPage = {
       },
       {
         title: 'You prefer monthly billing',
-        description: 'Compare prices in CAD before tax. Your provider bills after activation.',
+        description:
+          'Compare prices in CAD before tax. For monthly plans, billing starts on the day your line activates.',
       },
       {
         title: 'You want to arrange your SIM before you fly',
         description:
-          'Order ahead so you can confirm eSIM delivery and activation for your arrival.',
+          'Confirm your SIM format, setup steps and activation date with your advisor before you fly.',
       },
     ],
     shortStay: {
@@ -99,19 +101,19 @@ export const preArrivalPlansPage = {
         id: 'payment',
         question: 'Do I pay when I order?',
         answer:
-          'You pay Canadian Plans nothing when you submit your order. The provider bills you after activation.',
+          'You pay Canadian Plans nothing when you submit your order. The provider bills you directly. For monthly plans, billing starts on the day your line activates.',
       },
       {
         id: 'sim-format',
         question: 'Should I choose eSIM or a physical SIM?',
         answer:
-          'Pre-arrival plans on this page use eSIM. Your phone must be unlocked and support eSIM. If you need a physical SIM, ask an advisor about your options.',
+          'The online order form is for eSIM only. If you’re ordering from Bangladesh and want a physical SIM, ask an advisor to confirm your options before ordering. In other countries the pre-arrival option is eSIM. Use an unlocked phone that supports your SIM format.',
       },
       {
         id: 'activation',
         question: 'When will my line activate?',
         answer:
-          'Confirm the timing and setup steps for your selected plan and arrival date with your advisor.',
+          'We usually activate your line around departure, before your flight. Ask your advisor to confirm the timing for your plan. For monthly plans, billing starts on the day your line activates.',
       },
       {
         id: 'roaming',

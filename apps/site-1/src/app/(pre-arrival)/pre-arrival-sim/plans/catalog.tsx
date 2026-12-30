@@ -213,6 +213,13 @@ export function PlanSelection() {
             <p className="cp-catalog-eyebrow">{copy.eyebrow}</p>
             <h1 id="catalog-title">{copy.heading}</h1>
             <p>{copy.lead}</p>
+            <p>
+              {copy.ordering.form} {copy.ordering.physical}{' '}
+              <a className="underline" href={copy.ordering.advisor.href}>
+                {copy.ordering.advisor.label}
+              </a>{' '}
+              {copy.ordering.confirmation}
+            </p>
           </div>
           <PlanSwitch id="catalog-cards-tab" kind={kind} setKind={selectKind} />
           <div

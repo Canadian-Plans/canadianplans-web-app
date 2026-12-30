@@ -17,10 +17,11 @@ export function FinalPreArrivalPlans({
     'eyebrow' | 'title' | 'lead' | 'date' | 'action' | 'details'
   > & {
     readonly browseLabel?: string;
+    readonly ordering?: typeof copy.plans.ordering;
   };
   afterLinks?: ReactNode;
 } = {}) {
-  const { action, details, date, browseLabel, eyebrow, title, lead } = content;
+  const { action, details, date, browseLabel, eyebrow, title, lead, ordering } = content;
   const { groupLabels } = copy.plans;
   const catalogHref = `${preArrivalPlansPage.path}#plans`;
   const tabLabels = Object.fromEntries(
@@ -93,6 +94,15 @@ export function FinalPreArrivalPlans({
     >
       <div className="cp-figma-container cp-arrival-stack">
         <SectionHead id="plans" eyebrow={eyebrow} title={title} lead={lead} align="center" />
+        {ordering ? (
+          <p className="cp-arrival-note">
+            {ordering.form} {ordering.physical}{' '}
+            <a className="cp-arrival-link" href={ordering.advisor.href}>
+              {ordering.advisor.label}
+            </a>{' '}
+            {ordering.confirmation}
+          </p>
+        ) : null}
         <PlanTabs
           groups={preArrivalPlanGroups}
           label={page.plans.cardsLabel}
