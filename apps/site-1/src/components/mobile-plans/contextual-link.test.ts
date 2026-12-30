@@ -11,6 +11,8 @@ it('renders one credit-check guide link beside the mobile FAQ without changing t
   const guideHref = '/guides/credit-check-phone-plan-canada';
   const faq = html.split('<section id="faq"')[1]?.split('</section>')[0];
   expect(html.split(`href="${guideHref}"`)).toHaveLength(2);
-  expect(faq).toContain(`href="${guideHref}" class="underline">guide to phone plan credit checks</a>.`);
+  expect(faq).toContain(
+    `href="${guideHref}" class="underline">guide to phone plan credit checks</a>.`,
+  );
   expect(faq).toContain('Is a credit check required?');
 });
