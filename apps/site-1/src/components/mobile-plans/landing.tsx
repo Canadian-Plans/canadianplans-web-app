@@ -220,7 +220,13 @@ function MobileFaq() {
             <br />
             {f.title[1]}
           </h2>
-          <p>{f.lead}</p>
+          <p>
+            {f.lead} {f.creditCheckGuide.prompt}{' '}
+            <a href={f.creditCheckGuide.href} className="underline">
+              {f.creditCheckGuide.label}
+            </a>
+            .
+          </p>
           <div className="cp-mobile-frame-faq-help">
             <h3>{f.helpTitle}</h3>
             <p>{f.helpBody}</p>
