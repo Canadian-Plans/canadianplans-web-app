@@ -37,16 +37,11 @@ or clicks.
 - ☐ Bing Webmaster Tools: **Import from Google Search Console**.
 - Done when both show the sitemap as read without errors.
 
-### 3. Credit-check consent text _(Both, 15 min)_
+### 3. Credit-check consent text _(Done)_
 
-Mobile orders still record the placeholder version `TEST-credit-check-v1`
-(`apps/site-1/src/site.config.ts`, `legal.creditCheckConsentVersion`).
-
-- ☐ Claude shows the owner the consent text the mobile form displays (the copy
-  lives in `apps/site-1/content/order-forms.ts`).
-- ☐ The owner approves it as written or gives new wording.
-- ☐ Claude sets a real version (for example `credit-check-2026-11-v1`), updates
-  the tests that name the version, runs unit and browser tests, opens a PR.
+The owner approved the wording on 28 November 2026. Mobile orders record
+`credit-check-2026-11-v1` (`legal.creditCheckConsentVersion` in
+`apps/site-1/src/site.config.ts`). The order action tests expect that version.
 
 ### 4. Resend delivery reports _(Both, 15 min)_
 
