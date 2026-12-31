@@ -246,6 +246,11 @@ const arrivalSchema = z.object({
   arrivalDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, e.arrivalDate),
 });
 
+function postalCodeMatchesProvince(postal: string, province: ProvinceCode): boolean {
+  const fromPostal = provinceFromPostalCode(postal);
+  return !fromPostal || fromPostal === province;
+}
+
 function internetSchema(now: Date) {
   return z
     .object({
@@ -263,8 +268,7 @@ function internetSchema(now: Date) {
       // A postal code that clearly belongs to another province would price the
       // wrong plan, so it is refused. `X` is shared by two territories and the
       // letter alone cannot decide, so it is not checked.
-      const fromPostal = provinceFromPostalCode(value.postalCode);
-      if (fromPostal && fromPostal !== value.province) {
+      if (!postalCodeMatchesProvince(value.postalCode, value.province)) {
         ctx.addIssue({ code: 'custom', path: ['postalCode'], message: e.postalCodeProvince });
       }
     });
@@ -471,6 +475,25 @@ export function parseOrderDetails(input: unknown, now: Date = new Date()): Parse
       };
     }
   }
+}
+
+/** A blue field has a non-empty value that passes the checkout rules. */
+export function validOrderDetailFields(details: OrderDetailsInput): readonly OrderDetailField[] {
+  const checked = parseOrderDetails(details);
+  const values: Partial<Record<OrderDetailField, unknown>> = details;
+  const canValidatePostalCode =
+    details.category !== 'internet' ||
+    (!!details.province && postalCodeMatchesProvince(details.postalCode, details.province));
+
+  return ORDER_DETAIL_FIELDS.filter((field) => {
+    const value = values[field];
+    return (
+      typeof value === 'string' &&
+      value.trim() !== '' &&
+      (checked.ok || checked.errors[field] === undefined) &&
+      (field !== 'postalCode' || canValidatePostalCode)
+    );
+  });
 }
 
 /** What `buildOrderForm` needs to know about the chosen plan. */

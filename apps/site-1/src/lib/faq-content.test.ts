@@ -24,7 +24,10 @@ describe('FAQ search and structured content', () => {
   });
   it('normalizes Unicode, case and repeated whitespace', () => {
     expect(normalizeFaqSearch(' ＥＳＩＭ  PHYSICAL ')).toBe('esim physical');
-    expect(matches(' ＥＳＩＭ  PHYSICAL ').map((item) => item.id)).toEqual(['esim-physical']);
+    expect(matches(' ＥＳＩＭ  PHYSICAL ').map((item) => item.id)).toEqual([
+      'before-arrival',
+      'esim-physical',
+    ]);
   });
   it('searches supplied answer text as well as questions', () => {
     expect(matches('ship insert').map((item) => item.id)).toEqual(['esim-physical']);

@@ -4,33 +4,29 @@ import { useState } from 'react';
 import type { ChromeContent } from '@content/components';
 import { componentAssets } from '@content/components';
 import { Navigation } from './component-lab-client';
-import { PromoStrip, UtilityBar } from './chrome';
 
 /**
- * Site-wide header for redesigned pages (15 October 2026): utility bar, navigation and
- * promo strip from one content source. The chat button goes to the contact page.
+ * Shared storefront navigation: the Final Degsin site header on every page. The old
+ * utility bar and promo strip are retired; support links live in the footer and menu.
  */
 export function SiteHeader({
   content,
   planHref,
   chatHref = content.contact.href,
-  promo = true,
 }: {
   content: ChromeContent;
   planHref: string;
   /** Where the mobile chat button goes; the contact page points it at its own options. */
   chatHref?: string;
-  /** The home page has no promo strip (final homepage design, 16 October 2026). */
-  promo?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <>
-      <UtilityBar content={content} assets={componentAssets} planHref={planHref} />
+    <div className="cp-site-header" data-final-frame>
       <Navigation
         content={content}
         assets={componentAssets}
         brandHref="/"
+        compactDesktop
         menuOpen={menuOpen}
         onMenuOpenChange={setMenuOpen}
         onAction={() => {
@@ -39,7 +35,6 @@ export function SiteHeader({
         }}
         onContact={() => window.location.assign(chatHref)}
       />
-      {promo ? <PromoStrip content={content} /> : null}
-    </>
+    </div>
   );
 }

@@ -233,16 +233,6 @@
   line-height: var(--cp-space-20);
   white-space: normal;
 }
-.cp-legal-cookie-dialog {
-  color: var(--cp-color-ink);
-  border-color: var(--cp-color-control-border);
-  font-size: var(--cp-text-16);
-  line-height: var(--cp-space-24);
-}
-.cp-legal-cookie-dialog .cp-button {
-  width: 100%;
-  white-space: normal;
-}
 .cp-legal-published .cp-legal-article > div {
   display: flex;
   flex-direction: column;

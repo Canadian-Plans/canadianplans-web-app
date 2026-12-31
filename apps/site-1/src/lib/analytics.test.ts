@@ -23,18 +23,18 @@ describe('trackPlanSelected', () => {
     });
   });
 
-  it('does not emit before opt-in or after withdrawal', () => {
+  it('emits before any cookie choice, keeps emitting with analytics on, stops after rejection', () => {
     const track = vi.fn();
     let choice: string | null = null;
     vi.stubGlobal('window', { umami: { track }, localStorage: { getItem: () => choice } });
     trackPlanSelected('plan-x');
-    expect(track).not.toHaveBeenCalled();
+    expect(track).toHaveBeenCalledTimes(1);
     choice = JSON.stringify({ version: 1, analytics: true, marketing: false });
     trackPlanSelected('plan-x');
-    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledTimes(2);
     choice = JSON.stringify({ version: 1, analytics: false, marketing: false });
     trackPlanSelected('plan-x');
-    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledTimes(2);
   });
 
   it('is a no-op when Umami is not configured', () => {
@@ -65,9 +65,21 @@ describe('trackRegionSelected', () => {
     expect(track).toHaveBeenCalledWith('region_selected', { province: 'NS', served: false });
   });
 
-  it('does not emit without analytics consent', () => {
+  it('emits before any cookie choice', () => {
     const track = vi.fn();
     vi.stubGlobal('window', { umami: { track }, localStorage: { getItem: () => null } });
+    trackRegionSelected('NS', false);
+    expect(track).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not emit once analytics is rejected', () => {
+    const track = vi.fn();
+    vi.stubGlobal('window', {
+      umami: { track },
+      localStorage: {
+        getItem: () => JSON.stringify({ version: 1, analytics: false, marketing: true }),
+      },
+    });
     trackRegionSelected('NS', false);
     expect(track).not.toHaveBeenCalled();
   });

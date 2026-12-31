@@ -71,6 +71,20 @@ export const eSimCheck = {
   ],
 } as const;
 
+export const preArrivalCompatibility = {
+  kind: 'cards',
+  id: 'compatibility',
+  eyebrow: 'Phone compatibility',
+  title: 'Will your phone work in Canada?',
+  description: eSimCheck.body,
+  columns: 3,
+  items: eSimCheck.rows.map(({ label, value }) => ({
+    id: label,
+    title: label,
+    body: value,
+  })),
+} as const;
+
 /** The documents checklist every pre-arrival page shows; the permit line varies by audience. */
 export const preArrivalDocuments = (
   id: string,

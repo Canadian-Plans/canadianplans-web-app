@@ -129,6 +129,8 @@ const PUBLIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // Server Action arguments can include contact messages and credit-check identity information.
+  logging: { serverFunctions: false },
   // Do not advertise the framework in an `X-Powered-By` response header.
   poweredByHeader: false,
   transpilePackages: ['@canadian-plans/ui'],
@@ -138,6 +140,12 @@ const config: NextConfig = {
     // optimised copies are kept for a month instead of the default four hours.
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2_592_000,
+    // Guide covers uploaded in the Studio (src/lib/guides), from this site's project only.
+    remotePatterns: [
+      new URL(
+        `https://cdn.sanity.io/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim() || 'unset'}/**`,
+      ),
+    ],
   },
   async headers() {
     return [

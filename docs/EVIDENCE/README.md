@@ -17,7 +17,9 @@ run, when, and what it showed; evidence never authorizes a production action by 
 - `T2-screenshots/`, `A2-screenshots/` — browser captures the admin and site-1 e2e suites
   refresh when `CAPTURE_SCREENSHOTS=1` is set.
 
-## Per-page design verification
+## Historical per-page design verification
+
+These records describe the frames used on the date of each check. Use the [storefront design system](../../apps/site-1/docs/DESIGN_SYSTEM.md) to select a frame for current work.
 
 One folder per storefront page or page group (`home`, `pre-arrival`, `mobile-plans`,
 `home-internet`, `plan-finder`, `pre-arrival-order`, `internet-order`, `track-order`,

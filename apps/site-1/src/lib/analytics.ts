@@ -4,7 +4,7 @@
  * backend outbox, so the browser never double-counts a submission.
  */
 
-import { hasAnalyticsConsent } from './cookie-consent';
+import { analyticsPermitted } from './cookie-consent';
 export interface UmamiTracker {
   track: (name?: string, data?: Record<string, unknown>) => void;
 }
@@ -21,10 +21,10 @@ declare global {
  * which provinces to add next (ADR 0005, D5).
  */
 export function trackRegionSelected(province: string, served: boolean): void {
-  if (hasAnalyticsConsent()) window.umami?.track?.('region_selected', { province, served });
+  if (analyticsPermitted()) window.umami?.track?.('region_selected', { province, served });
 }
 
 /** Records a plan selection. The value is the opaque product id — never contact data. */
 export function trackPlanSelected(productId: string): void {
-  if (hasAnalyticsConsent()) window.umami?.track?.('plan_selected', { plan: productId });
+  if (analyticsPermitted()) window.umami?.track?.('plan_selected', { plan: productId });
 }

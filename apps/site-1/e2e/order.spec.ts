@@ -9,6 +9,7 @@ import {
   chooseSimPlan,
   continueFromDetails,
   continueFromDocuments,
+  browseService,
   declineCookies,
   fillSimDetails,
   formReady,
@@ -44,13 +45,32 @@ test.beforeEach(async ({ page }) => {
   await declineCookies(page);
 });
 
+test('the guided SIM flow recommends an available plan and skips to its details', async ({
+  page,
+}) => {
+  await visit(page, '/order');
+  await page.getByRole('radio', { name: /^Pre-arrival SIM/ }).check();
+  await page.getByRole('link', { name: 'Continue', exact: true }).click();
+  await page.getByRole('link', { name: /^Help me choose/ }).click();
+  await page.getByRole('radio', { name: 'Visitor or tourist' }).check();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('radio', { name: 'Less than a month' }).check();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Your best match' })).toBeVisible();
+  await selectPlan(page, 'E2E Simple Plan');
+  await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'Order summary' })).toContainText(
+    'E2E Simple Plan',
+  );
+});
+
 test.describe('pre-arrival SIM order', () => {
   test('plan, details, documents, review and confirmation; the CRM receives a sim_order', async ({
     page,
   }) => {
     // Plan: the category chooser, then the plan list.
     await visit(page, '/order');
-    await page.getByRole('link', { name: 'See plans for Pre-arrival eSIM' }).click();
+    await browseService(page, 'Pre-arrival SIM');
     await expect(page.getByText('Students arriving this term')).toBeVisible();
     await expect(page.getByText('50 GB data')).toBeVisible();
     await selectPlan(page, 'E2E Passport Plan');
@@ -86,9 +106,9 @@ test.describe('pre-arrival SIM order', () => {
     await continueFromDocuments(page);
 
     // Review: the plan's price, read from the CRM.
-    await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
     await expect(page.getByText('E2E Passport Plan, per 30 days')).toBeVisible();
-    await expect(page.getByText('$45.00')).toHaveCount(2);
+    await expect(page.locator('form').getByText('$45.00', { exact: true })).toHaveCount(2);
     await expect(page.getByText(CUSTOMER.email)).toBeVisible();
     // Values read as a person writes them: a long date, and the phone with its country code.
     await expect(page.getByText('January 15, 2027', { exact: true })).toBeVisible();
@@ -105,7 +125,7 @@ test.describe('pre-arrival SIM order', () => {
     const reference = await orderReference(page);
     expect(reference).toMatch(/^MS-\d+$/);
     await expect(
-      page.getByText(`We've emailed a confirmation to ${CUSTOMER.email}.`),
+      page.getByText(`We’ll use ${CUSTOMER.email} to contact you about your order.`),
     ).toBeVisible();
     // The confirmation offers the next step.
     await expect(page.getByRole('link', { name: 'Track this order' })).toHaveAttribute(
@@ -215,7 +235,7 @@ test.describe('pre-arrival SIM order', () => {
       page,
       '/order?utm_source=whatsapp&utm_medium=social&utm_campaign=launch&ref=AGENT7',
     );
-    await page.getByRole('link', { name: /^See plans\s*for Pre-arrival eSIM$/ }).click();
+    await browseService(page, 'Pre-arrival SIM');
     await expect(page).toHaveURL(/category=sim/);
     await expect(page).toHaveURL(/utm_campaign=launch/);
     await formReady(page);
@@ -313,7 +333,7 @@ test.describe('pre-arrival SIM order', () => {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     // Back returns to the plan type being ordered, not to the type chooser.
     await expect(page.getByRole('heading', { name: 'Choose a plan' })).toBeVisible();
-    await expect(page.getByText('What are you looking for?')).toHaveCount(0);
+    await expect(page.getByText('Choose a service')).toHaveCount(0);
     await selectPlan(page, 'E2E Simple Plan');
     await expect(page).toHaveURL(new RegExp(`plan=${SEED_PLAN_IDS.simSimple}`));
     await expect(page.getByLabel(/^Full name/)).toHaveValue('');
@@ -324,7 +344,7 @@ test.describe('pre-arrival SIM order', () => {
     // A plan with no document checklist has no Documents step: details go straight to the review.
     await continueFromDetails(page, { documents: false });
     await expect(page.getByText('E2E Simple Plan, per 30 days')).toBeVisible();
-    await expect(page.getByText('$25.00')).toHaveCount(2);
+    await expect(page.locator('form').getByText('$25.00', { exact: true })).toHaveCount(2);
     await acceptTermsAndPlaceOrder(page);
     await orderReference(page);
 
@@ -379,7 +399,7 @@ test.describe('pre-arrival SIM order', () => {
 
   test('the order cannot be placed without accepting the terms', async ({ page }) => {
     await reachSimReview(page);
-    await page.getByRole('button', { name: 'Place order' }).click();
+    await page.getByRole('button', { name: 'Send order' }).click();
     const summary = page.getByRole('alert').filter({ hasText: 'There is a problem' });
     await expect(summary).toBeFocused();
     await expect(summary).toContainText('Please accept the terms to place the order.');
@@ -401,8 +421,8 @@ test.describe('pre-arrival SIM order', () => {
     ).toBeVisible();
     await expect(page.getByText("We couldn't load the current price for this plan.")).toBeVisible();
     await page.getByRole('button', { name: 'Try the price again' }).click();
-    await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
-    await expect(page.getByText('$45.00')).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
+    await expect(page.locator('form').getByText('$45.00', { exact: true })).toHaveCount(2);
   });
 
   test('"Request a callback" saves a contact message and creates no order', async ({ page }) => {
@@ -473,7 +493,7 @@ test.describe('pre-arrival SIM order', () => {
 test.describe('internet order', () => {
   async function chooseInternetPlan(page: Page): Promise<void> {
     await visit(page, '/order');
-    await page.getByRole('link', { name: 'See plans for Internet and TV' }).click();
+    await browseService(page, 'Home internet');
     await page.getByLabel('Your province').selectOption({ label: 'Alberta' });
     await page.getByRole('button', { name: 'Show plans' }).click();
     await expect(page).toHaveURL(/province=AB/);
@@ -512,7 +532,7 @@ test.describe('internet order', () => {
     // An order sent whole has no draft to attach a document to, so it has no Documents step.
     await continueFromDetails(page, { documents: false });
     await expect(page.getByText('E2E Internet 1 Gig, per month')).toBeVisible();
-    await expect(page.getByText('$85.00')).toHaveCount(2);
+    await expect(page.locator('form').getByText('$85.00', { exact: true })).toHaveCount(2);
     await expect(page.getByText('4B – 123 Main Street, Calgary, t2p1j9')).toBeVisible();
 
     // Up to here the CRM was only asked for its plans.
@@ -606,24 +626,7 @@ test.describe('internet order', () => {
 });
 
 test.describe('mobile order', () => {
-  test('plan, details and review; nothing reaches the CRM before the one submit', async ({
-    page,
-  }) => {
-    await visit(page, '/order');
-    await page
-      .getByRole('link', { name: 'See plans for Mobile plans, bring your own phone' })
-      .click();
-    await selectPlan(page, 'E2E Mobile 50 GB');
-    await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible();
-
-    // The answers with no default must be given.
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    const summary = page.getByRole('alert').filter({ hasText: 'There is a problem' });
-    await expect(summary).toBeFocused();
-    await expect(summary).toContainText('Choose whether to keep your number.');
-    await expect(summary).toContainText('Choose an eSIM or a physical SIM.');
-    await expect(summary).toContainText('Please confirm we can use your ID for the credit check.');
-
+  async function fillMobileDetails(page: Page) {
     await page.getByLabel(/^How many lines/).fill('2');
     await page.getByLabel(/^Full name/).fill('Mobile Test Customer');
     await page.getByLabel(/^Email/).fill('mobile@example.test');
@@ -635,13 +638,42 @@ test.describe('mobile order', () => {
     await page.getByLabel(/^City/).fill('Toronto');
     await page.getByLabel(/^Postal code/).fill('M5V 2T6');
     await page.getByLabel(/^I agree that my ID can be used/).check();
+  }
+
+  test('plan, details and review; nothing reaches the CRM before the one submit', async ({
+    page,
+  }) => {
+    await visit(page, '/order?plan=e2e-mobile-50');
+    await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: 'Order summary' })).toContainText(
+      'E2E Mobile 50 GB',
+    );
+
+    await page.getByLabel(/^Full name/).fill('Mobile Test Customer');
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await selectPlan(page, 'E2E Mobile 50 GB');
+    await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible();
+    await expect(page.getByLabel(/^Full name/)).toHaveValue('Mobile Test Customer');
+
+    // The answers with no default must be given.
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    const summary = page.getByRole('alert').filter({ hasText: 'There is a problem' });
+    await expect(summary).toBeFocused();
+    await expect(summary).toContainText('Choose whether to keep your number.');
+    await expect(summary).toContainText('Choose an eSIM or a physical SIM.');
+    await expect(summary).toContainText('Please confirm we can use your ID for the credit check.');
+
+    await fillMobileDetails(page);
     // A mobile order has no Documents step: the details go straight to the review.
     await continueFromDetails(page, { documents: false });
     await expect(page.getByText('E2E Mobile 50 GB, per month')).toBeVisible();
-    await expect(page.getByText('$40.00')).toHaveCount(2);
+    await expect(page.locator('form').getByText('$40.00', { exact: true })).toHaveCount(2);
 
     expect(await stub.leadWrites()).toEqual([]);
     await acceptTermsAndPlaceOrder(page);
+    await expect(page.getByRole('heading', { name: 'Identity and credit check' })).toBeVisible();
+    await expect(page.getByRole('radio', { name: /Social Insurance Number/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Finish without sending ID now' }).click();
     const reference = await orderReference(page);
 
     const writes = await stub.leadWrites();
@@ -680,6 +712,57 @@ test.describe('mobile order', () => {
       consentVersions: [`${consentVersion};${termsVersion};${creditCheckConsentVersion}`],
     });
   });
+  for (const method of ['licence', 'SIN'] as const) {
+    test(`sends ${method} to the same submitted mobile order`, async ({ page }) => {
+      await visit(page, '/order?plan=e2e-mobile-50');
+      await expect(
+        page.getByRole('list', { name: 'Order progress' }).locator('[aria-current=step]'),
+      ).toHaveText('Details');
+      await fillMobileDetails(page);
+      await continueFromDetails(page, { documents: false });
+      await acceptTermsAndPlaceOrder(page);
+      await expect(page.getByRole('heading', { name: 'Identity and credit check' })).toBeVisible();
+      if (method === 'licence') {
+        await page.reload();
+        await expect(
+          page.getByRole('heading', { name: 'Identity and credit check' }),
+        ).toBeVisible();
+        await page.locator('#order-licence').setInputFiles(PNG_FILE);
+      } else {
+        await page.getByRole('radio', { name: /Social Insurance Number/ }).check();
+        await page.locator('#order-sin').fill('046454286');
+        await page.getByLabel('Date of birth').fill('1995-04-22');
+      }
+      const submitted = (await stub.leads())[0];
+      expect(submitted?.leadType).toBe('mobility');
+      const identityPath = `${LEADS_PATH}/${submitted?.id}/identity`;
+      await stub.failNext({
+        method: 'POST',
+        pathPrefix: identityPath,
+        mode: { kind: 'error', status: 503, code: 'persistence_unavailable' },
+      });
+      await page.getByRole('button', { name: 'Send ID securely' }).click();
+      await expect(page.getByRole('main').getByRole('alert')).toContainText(
+        'We couldn’t save your ID.',
+      );
+      await page.getByRole('button', { name: 'Send ID securely' }).click();
+      await expect(
+        page.getByText('Your identity information was received for the credit check.'),
+      ).toBeVisible();
+      await expect(page.getByTestId('order-reference')).toBeVisible();
+      expect(await stub.leadWrites()).toHaveLength(1);
+      expect(await stub.requests()).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            path: identityPath,
+            botAction: 'identity-submit',
+            status: 201,
+            body: null,
+          }),
+        ]),
+      );
+    });
+  }
 });
 
 test.describe('when the CRM cannot be reached', () => {
@@ -705,7 +788,7 @@ test.describe('when the CRM cannot be reached', () => {
       );
 
       await page.reload();
-      await expect(page.getByRole('heading', { name: 'Choose a plan' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Choose a service' })).toBeVisible();
     });
   }
 });

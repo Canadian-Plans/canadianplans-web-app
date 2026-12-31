@@ -19,3 +19,10 @@ export {
   type ServiceValue,
   type AudienceValue,
 } from './schema-types';
+export {
+  GUIDE_BLOCK_TYPES,
+  GUIDE_TOPIC_VALUES,
+  guideDocumentTypes,
+  guideObjectTypes,
+  type GuideTopicValue,
+} from './guide-schema-types';

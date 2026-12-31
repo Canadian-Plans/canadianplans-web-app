@@ -18,6 +18,19 @@ import {
   phoneCompatibilityGuide,
 } from './guides-newcomer';
 import {
+  areaCodesGuide,
+  callHomeGuide,
+  coopWorkTermGuide,
+  decemberGuides,
+  emergencyNumbersGuide,
+  getOnlineBeforeInstallGuide,
+  keepNumberSwitchingGuide,
+  leavingCanadaGuide,
+  phoneScamsStudentsGuide,
+  residenceInternetGuide,
+  wirelessCodeGuide,
+} from './guides-dec-2026';
+import {
   activateCanadianEsimGuide,
   airportSimVsOrderingAheadGuide,
   documentsForPhonePlanGuide,
@@ -37,7 +50,6 @@ export const guideCopy = {
   breadcrumb: 'Breadcrumb',
   separator: '/',
   imageLabel: 'Image',
-  home: 'Home',
   guides: 'Guides',
   quick: 'Quick answer',
   contents: 'On this page',
@@ -51,36 +63,22 @@ export const guideCopy = {
   popularStar: ' ★',
   inStore: ' in store',
   promotion: {
-    title: 'Get your Canadian number before you fly',
-    from: 'from',
-    price: '$35',
-    unit: '/mo + tax',
-    button: 'See eSIM plans',
-    detail: 'No credit check · Nothing paid online',
+    title: 'Ready to compare plans?',
+    detail: 'Check your phone before you choose a SIM or eSIM.',
+    button: 'See pre-arrival plans',
   },
-  share: {
-    title: 'Share this guide',
-    whatsapp: 'WhatsApp',
-    copy: 'Copy link',
-    copied: 'Link copied',
-    failed: 'Copy failed. Select and copy the address from your browser.',
-  },
-  helpful: {
-    label: 'Was this guide helpful?',
-    yes: 'Yes',
-    no: 'No',
-    feedback: 'Thanks for your feedback. Your choice stays in this preview.',
-  },
+  share: 'Share on WhatsApp',
   relatedTitle: 'Keep reading',
+  readGuide: 'Read guide',
   final: {
-    title: 'Your Canadian number, ready before your flight.',
-    description: 'Choose a plan in about 2 minutes. An advisor confirms it, usually the same day.',
-    primary: 'See eSIM plans →',
+    title: 'Get your Canadian SIM ready before you fly',
+    description: 'Compare pre-arrival plans or ask an advisor to check your phone.',
+    primary: 'Compare Canada SIM plans',
     secondary: 'Talk to an advisor',
-    note: 'Plans from $35/mo + tax · Nothing paid online',
   },
   destinations: {
     plans: '/pre-arrival-sim#plans',
+    catalog: '/pre-arrival-sim/plans',
     advisor: '/contact#message-us',
     contact: '/contact#contact-options',
   },
@@ -89,16 +87,22 @@ export const guideCopy = {
 export const studentIndiaGuide: GuideArticle = {
   previewOnly: true,
   slug: 'best-sim-for-students-from-india',
-  title: 'Best SIM for students from India moving to Canada (2026)',
+  title: 'Best SIM card for students from India moving to Canada',
   breadcrumbTitle: 'Best SIM for students from India',
   category: 'Phones & SIMs',
   description:
-    'Which Canadian plan to pick, how much data you really need, how to keep your Indian number for OTPs, and how to get your Canadian number before you leave home.',
+    'Which Rogers or Fido eSIM plan suits students from India, how much data you need, how to keep your Indian number for OTPs and how to order before you fly.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '8 min read · Prices as of October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '8 min read · Prices checked 2 December 2026',
+  related: [
+    'student-sim',
+    'call-home-from-canada-cheap',
+    'keep-your-home-number-in-canada',
+    'how-to-get-canadian-phone-number-before-arriving',
+  ],
   imageCaption: 'Student from India at airport arrivals, phone in hand',
   quickAnswer:
     'Most students from India do well with a 75 to 100 GB monthly eSIM plan, ordered 1 to 3 weeks before the flight so the Canadian number is ready for bank and college forms.',
@@ -168,7 +172,7 @@ export const studentIndiaGuide: GuideArticle = {
           mobileDescription: '120 GB · Heavy streaming and US trips',
         },
       ],
-      note: 'Prices in CAD, before tax, as of October 2026. ★ Most popular with students.',
+      note: 'Prices in CAD, before tax, as published on 2 December 2026. ★ Most popular with students.',
     },
     {
       kind: 'plan-cta',
@@ -237,7 +241,7 @@ export const studentIndiaGuide: GuideArticle = {
           id: 'switch',
           question: 'Can I switch plans after I arrive?',
           answer:
-            'Yes. You can change your plan after the first month if you use more or less data than expected. The plans are month to month with no contract.',
+            'Ask your advisor. The plans are month to month with no contract, so you can move to a bigger or smaller plan if your data use turns out different. Your advisor explains how and when the change starts.',
         },
         {
           id: 'phone',
@@ -261,22 +265,27 @@ export const studentIndiaGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Rogers, Fido and Chatr plan pages, checked 5 October 2026; plan terms from the Canadian Plans catalogue, 20 October 2026.',
+    'Sources: Canadian Plans pre-arrival plan page (prices and inclusions, checked 2 December 2026); plan terms from the Canadian Plans catalogue (owner-confirmed 20 October 2026); Rogers and Fido plan pages. Plans, prices and promotions change; the plan page is the final word.',
 };
 
 export const esimGuide: GuideArticle = {
   previewOnly: true,
   slug: 'esim-vs-physical-sim-canada',
-  title: 'eSIM vs physical SIM in Canada: which should newcomers choose? (2026)',
+  title: 'eSIM vs physical SIM in Canada: which for newcomers?',
   breadcrumbTitle: 'eSIM vs physical SIM',
   category: 'Phones & SIMs',
   description:
-    'What an eSIM is, how it differs from a SIM card, how to check your phone supports it, and why newcomers who order before they fly almost always choose eSIM.',
+    'How an eSIM differs from a SIM card, how to check your phone supports it in 30 seconds, and why newcomers who order before they fly choose eSIM.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '6 min read · Checked October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '6 min read · Checked 2 December 2026',
+  related: [
+    'how-to-activate-canadian-esim',
+    'canadian-esim-locked-phone-check',
+    'will-my-phone-work-in-canada',
+  ],
   imageCaption: 'Phone showing an eSIM QR code next to a passport and boarding pass',
   quickAnswer:
     'An eSIM is a SIM built into your phone that you install by scanning a QR code; a physical SIM is the small card you put in the SIM tray. If you are ordering a Canadian plan before you fly, choose eSIM.',
@@ -404,22 +413,27 @@ export const esimGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Apple and Samsung eSIM support pages and Rogers, Fido and Chatr device pages, checked 23 October 2026.',
+    'Sources: Apple support, eSIM and Dual SIM (checked 2 December 2026); Samsung and Google Pixel eSIM setup help and Rogers, Fido and Chatr device pages (checked 23 October 2026).',
 };
 
 export const creditCheckGuide: GuideArticle = {
   previewOnly: true,
   slug: 'credit-check-phone-plan-canada',
-  title: 'Do you need a credit check for a phone plan in Canada? A newcomer’s guide (2026)',
+  title: 'Credit check for a phone plan in Canada: newcomer guide',
   breadcrumbTitle: 'Credit checks and phone plans',
   category: 'Money & credit',
   description:
-    'Which Canadian phone plans need a credit check, what happens if you have no Canadian credit history, and how to get a monthly plan before you arrive without one.',
+    'Which Canadian phone plans need a credit check, what happens with no Canadian credit history, and how to get a monthly plan before you arrive without one.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '7 min read · Checked October 2026',
+  updated: '2026-12-02',
+  updatedLabel: 'Updated 2 Dec 2026',
+  readingLabel: '7 min read · Checked 2 December 2026',
+  related: [
+    'documents-for-phone-plan-canada',
+    'prepaid-vs-postpaid-plans-canada',
+    'how-to-get-canadian-phone-number-before-arriving',
+  ],
   imageCaption: 'Passport and study permit on a desk next to a phone showing an order confirmation',
   quickAnswer:
     'Usually, yes: postpaid phone plans bought in a Canadian store or online from a carrier include an identity and credit check. Prepaid plans need none.',
@@ -480,7 +494,15 @@ export const creditCheckGuide: GuideArticle = {
       kind: 'section',
       id: 'later',
       title: 'Switching to a regular plan once you have Canadian ID',
-      text: 'After a few months you may want a plan with more data, Mexico coverage or a bigger hotspot. The bring-your-own-phone mobile plans do include a credit check with a government ID, and your advisor can move your number over so you keep it. Until then, the eSIM plan you arrived with is month to month and can be changed after the first month.',
+      text: 'After a few months you may want a plan with more data, Mexico coverage or a bigger hotspot. The bring-your-own-phone mobile plans (100 GB for $55, 175 GB for $60 as a limited-time offer, or unlimited 5G+ for $90, CAD plus tax, with the $10 pre-authorized payment discount included) do include a credit check with a government ID, and your advisor can move your number over so you keep it. Until then, the eSIM plan you arrived with is month to month with no contract; ask your advisor if you want to change it.',
+    },
+    {
+      kind: 'plan-cta',
+      eyebrow: 'Already in Canada with ID',
+      text: 'Bring-your-own-phone plans from $55/mo + tax, with the $10 pre-authorized payment discount',
+      mobileLines: ['Bring-your-own-phone plans', 'from $55/mo + tax'],
+      label: 'See mobile plans →',
+      href: '/mobile-plans',
     },
     {
       kind: 'tip',
@@ -520,28 +542,33 @@ export const creditCheckGuide: GuideArticle = {
           id: 'internet',
           question: 'Does home internet need a credit check?',
           answer:
-            'Not always. Many newcomers sign up with a passport and permit. If the provider needs a deposit or a different plan, your advisor tells you before the install is booked.',
+            'Canadian Plans asks for no documents to send an internet request, and nothing is paid online. Your advisor confirms availability at your address and tells you about any requirement from the provider before the install is booked.',
         },
       ],
     },
   ],
   sources:
-    'Sources: Canadian Plans plan terms (20–22 October 2026) and Rogers, Fido and Chatr plan pages, checked October 2026. Carrier store policies vary and change; confirm before you sign.',
+    'Sources: Canadian Plans pre-arrival and mobile plan pages (checked 2 December 2026); Canadian Plans plan terms (owner-confirmed 20–22 October 2026). Carrier store policies vary and change; confirm before you sign.',
 };
 
 export const internetCostGuide: GuideArticle = {
   previewOnly: true,
   slug: 'home-internet-cost-canada-by-province',
-  title: 'How much does home internet cost in Canada? Prices by province (2026)',
+  title: 'How much is home internet in Canada? Prices by province',
   breadcrumbTitle: 'Home internet cost by province',
   category: 'Home internet',
   description:
-    'Monthly home internet prices in British Columbia, Alberta, Manitoba and Saskatchewan, what is included, how installation works, and what newcomers need to sign up.',
+    'Monthly home internet prices in BC, Alberta, Manitoba and Saskatchewan, what is included, how free installation works and what newcomers need to sign up.',
   author: teamAuthor,
   reviewer: teamReviewer,
-  updated: '2026-10-23',
-  updatedLabel: 'Updated 23 Oct 2026',
-  readingLabel: '6 min read · Prices as of October 2026',
+  updated: '2026-12-03',
+  updatedLabel: 'Updated 3 Dec 2026',
+  readingLabel: '6 min read · Prices checked 3 December 2026',
+  related: [
+    'internet-speed-for-working-from-home-canada',
+    'get-online-before-home-internet-installed',
+    'student-residence-internet-canada',
+  ],
   imageCaption: 'Technician connecting a WiFi modem in a newly rented apartment',
   quickAnswer:
     'Through Canadian Plans, unlimited home internet costs from $50 a month in Saskatchewan, $70 in British Columbia and Alberta, and $90 in Manitoba (CAD, plus tax).',
@@ -568,7 +595,8 @@ export const internetCostGuide: GuideArticle = {
       kind: 'table',
       id: 'price-table',
       title: 'Monthly internet prices by province',
-      caption: 'Home internet plans sold through Canadian Plans, October 2026, CAD before tax',
+      caption:
+        'Home internet plans sold through Canadian Plans, checked 2 December 2026, CAD before tax',
       columns: ['Province', 'Plans and speeds', 'Internet only', 'Internet + TV'],
       rows: [
         {
@@ -599,6 +627,14 @@ export const internetCostGuide: GuideArticle = {
       note: 'Every plan: unlimited data, WiFi router and modem included, free professional installation, no upfront payment. Saskatchewan: first two months free. BC, Alberta and Manitoba: 2-year price lock, 15-day trial, first bill 15 days after install. Taxes and government fees are extra and billed by the provider.',
     },
     {
+      kind: 'plan-cta',
+      eyebrow: 'BC, Alberta, Manitoba, Saskatchewan',
+      text: 'Unlimited home internet from $50/mo + tax in Saskatchewan, $70 in BC and Alberta',
+      mobileLines: ['Unlimited home internet', 'from $50/mo + tax (SK)'],
+      label: 'See plans for my province →',
+      href: '/home-internet',
+    },
+    {
       kind: 'section',
       id: 'included',
       title: 'What is included in the price, and what is not',
@@ -625,7 +661,7 @@ export const internetCostGuide: GuideArticle = {
       kind: 'section',
       id: 'credit',
       title: 'Do newcomers need a credit history for home internet?',
-      text: 'Not always. Many newcomers sign up with a passport and permit. If the provider needs a deposit or a different plan at your address, your advisor tells you before anything is booked, so there are no surprises when the technician arrives.',
+      text: 'Canadian Plans asks for no documents to send an internet request, and nothing is paid online. Your advisor confirms availability at your address and tells you about any requirement from the provider, such as a deposit or a different plan, before anything is booked, so there are no surprises when the technician arrives.',
     },
     {
       kind: 'section',
@@ -643,6 +679,12 @@ export const internetCostGuide: GuideArticle = {
       id: 'guide-faq',
       title: 'FAQ',
       items: [
+        {
+          id: 'move-out',
+          question: 'What if I move out before the 2-year price lock ends?',
+          answer:
+            'Tell your advisor before you move. If your new address is in a province we serve, they check whether the service can move with you. Ask about the agreement’s cancellation terms before you book: the CCTS says early cancellation fees on fixed-term internet contracts can still apply under the 2026 fee rules.',
+        },
         {
           id: 'cheapest',
           question: 'What is the cheapest home internet in Canada through Canadian Plans?',
@@ -677,7 +719,7 @@ export const internetCostGuide: GuideArticle = {
     },
   ],
   sources:
-    'Sources: Canadian Plans internet and TV plan catalogue, confirmed by the owner on 20 October 2026. Availability depends on the exact address; your advisor confirms it before installation.',
+    'Sources: Canadian Plans home internet page (prices, offers and inclusions, checked 2 December 2026); internet and TV plan catalogue, confirmed by the owner on 20 October 2026. Availability depends on the exact address; your advisor confirms it before installation.',
 };
 
 /** Only supplied complete articles resolve; unknown slugs must return 404. */
@@ -689,6 +731,7 @@ export const guideArticles: readonly GuideArticle[] = [
   workFromHomeSpeedGuide,
   ...newcomerGuides,
   ...seoPackGuides,
+  ...decemberGuides,
 ];
 export const guideAssets = {
   ...componentAssets,
@@ -715,6 +758,14 @@ export interface GuideListEntry {
   readonly description?: string;
   readonly keywords?: readonly string[];
 }
+/** "December 2026" from an ISO date such as 2026-12-02. */
+function updatedMonth(isoDate: string): string {
+  return new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-CA', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 /** Index card for a full guide article; reading time and copy come from the article itself. */
 function articleEntry(
   article: GuideArticle,
@@ -727,7 +778,7 @@ function articleEntry(
     topic,
     category: article.category,
     title: article.title,
-    detail: `${article.readingLabel.split(' · ')[0]} · Updated October 2026`,
+    detail: `${article.readingLabel.split(' · ')[0]} · Updated ${updatedMonth(article.updated)}`,
     caption: article.imageCaption,
     href: `/guides/${article.slug}`,
     description: article.description,
@@ -746,7 +797,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'phones',
     category: studentIndiaGuide.category,
     title: studentIndiaGuide.title,
-    detail: '8 min read · Updated October 2026',
+    detail: '8 min read · Updated December 2026',
     caption: 'Student checking her phone at airport arrivals',
     href: `/guides/${studentIndiaGuide.slug}`,
     featured: true,
@@ -828,7 +879,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'phones',
     category: esimGuide.category,
     title: esimGuide.title,
-    detail: '6 min read · Updated October 2026',
+    detail: '6 min read · Updated December 2026',
     caption: 'Phone showing an eSIM QR code next to a passport',
     href: `/guides/${esimGuide.slug}`,
     description: esimGuide.description,
@@ -840,7 +891,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'credit',
     category: creditCheckGuide.category,
     title: creditCheckGuide.title,
-    detail: '7 min read · Updated October 2026',
+    detail: '7 min read · Updated December 2026',
     caption: 'Passport and permit on a desk next to a phone',
     href: `/guides/${creditCheckGuide.slug}`,
     description: creditCheckGuide.description,
@@ -852,7 +903,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'internet',
     category: internetCostGuide.category,
     title: internetCostGuide.title,
-    detail: '6 min read · Updated October 2026',
+    detail: '6 min read · Updated December 2026',
     caption: 'Technician connecting a WiFi modem in a new apartment',
     href: `/guides/${internetCostGuide.slug}`,
     description: internetCostGuide.description,
@@ -864,7 +915,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'internet',
     category: workFromHomeSpeedGuide.category,
     title: workFromHomeSpeedGuide.title,
-    detail: '8 min read · Updated October 2026',
+    detail: '8 min read · Updated December 2026',
     caption: 'Person on a video call at a home desk next to a WiFi router',
     href: `/guides/${workFromHomeSpeedGuide.slug}`,
     description: workFromHomeSpeedGuide.description,
@@ -886,7 +937,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'moving',
     category: numberBeforeArrivalGuide.category,
     title: numberBeforeArrivalGuide.title,
-    detail: '7 min read · Updated October 2026',
+    detail: '7 min read · Updated December 2026',
     caption: 'Boarding pass, passport and a phone showing a new +1 number',
     href: `/guides/${numberBeforeArrivalGuide.slug}`,
     description: numberBeforeArrivalGuide.description,
@@ -898,7 +949,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'phones',
     category: carrierPickerGuide.category,
     title: carrierPickerGuide.title,
-    detail: '6 min read · Updated October 2026',
+    detail: '6 min read · Updated December 2026',
     caption: 'Three phones side by side showing Rogers, Fido and Chatr plan screens',
     href: `/guides/${carrierPickerGuide.slug}`,
     description: carrierPickerGuide.description,
@@ -910,7 +961,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'moving',
     category: firstWeekGuide.category,
     title: firstWeekGuide.title,
-    detail: '9 min read · Updated October 2026',
+    detail: '9 min read · Updated December 2026',
     caption: 'Newcomer at a kitchen table with passport, permit and a checklist',
     href: `/guides/${firstWeekGuide.slug}`,
     description: firstWeekGuide.description,
@@ -922,7 +973,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'phones',
     category: phoneCompatibilityGuide.category,
     title: phoneCompatibilityGuide.title,
-    detail: '9 min read · Updated October 2026',
+    detail: '9 min read · Updated December 2026',
     caption: 'Phone settings screen showing the IMEI and network bands',
     href: `/guides/${phoneCompatibilityGuide.slug}`,
     description: phoneCompatibilityGuide.description,
@@ -943,7 +994,7 @@ export const guideList: readonly GuideListEntry[] = [
     topic: 'moving',
     category: homeNumberGuide.category,
     title: homeNumberGuide.title,
-    detail: '8 min read · Updated October 2026',
+    detail: '8 min read · Updated December 2026',
     caption: 'Dual-SIM phone showing a home number and a Canadian number',
     href: `/guides/${homeNumberGuide.slug}`,
     description: homeNumberGuide.description,
@@ -958,6 +1009,84 @@ export const guideList: readonly GuideListEntry[] = [
       'whatsapp',
     ],
   },
+  articleEntry(phoneScamsStudentsGuide, 'moving', [
+    'scam',
+    'fraud',
+    'fake ircc call',
+    'cra',
+    'phishing',
+    'international students',
+  ]),
+  articleEntry(emergencyNumbersGuide, 'moving', [
+    '911',
+    '811',
+    '211',
+    '988',
+    'emergency',
+    'health line',
+    'alert ready',
+  ]),
+  articleEntry(keepNumberSwitchingGuide, 'phones', [
+    'port number',
+    'number transfer',
+    'switch carrier',
+    'keep my number',
+    'porting',
+  ]),
+  articleEntry(wirelessCodeGuide, 'credit', [
+    'wireless code',
+    'crtc',
+    'ccts',
+    'complaint',
+    'roaming cap',
+    'trial period',
+  ]),
+  articleEntry(areaCodesGuide, 'moving', [
+    'area code',
+    '604',
+    '403',
+    '204',
+    '306',
+    '+1',
+    'ten-digit dialling',
+  ]),
+  articleEntry(coopWorkTermGuide, 'moving', [
+    'co-op',
+    'co-op work permit',
+    'work placement',
+    'internship',
+    'sin',
+    'work term',
+  ]),
+  articleEntry(residenceInternetGuide, 'internet', [
+    'residence',
+    'dorm',
+    'eduroam',
+    'campus wifi',
+    'router',
+    'rental',
+  ]),
+  articleEntry(callHomeGuide, 'phones', [
+    'calling home',
+    'whatsapp',
+    'international minutes',
+    'country code',
+    'time difference',
+  ]),
+  articleEntry(leavingCanadaGuide, 'credit', [
+    'cancel',
+    'leaving canada',
+    'final bill',
+    'modem return',
+    'contract',
+  ]),
+  articleEntry(getOnlineBeforeInstallGuide, 'internet', [
+    'hotspot',
+    'before install',
+    'move-in',
+    'library wifi',
+    'data use',
+  ]),
   {
     id: 'student-sim',
     previewOnly: true,
@@ -1051,11 +1180,16 @@ export const guidesIndexCopy = {
   title: 'Newcomer Guides: SIM Cards, Phone Plans & Internet in Canada | Canadian Plans',
   skip: 'Skip to guides',
   eyebrow: 'Newcomer guides',
-  heading: 'Plain answers about phones, SIM cards and internet in Canada',
+  heading: 'Phone and internet guides for Canada',
+  heroDescription:
+    'Plain answers about phones, SIM cards and internet in Canada, for anyone moving, visiting or living here.',
+  browseHeading: 'Explore the guides',
+  readGuide: 'Read guide',
+  readFeatured: 'Read the guide',
   description:
     'Guides to Canadian SIM cards, eSIM, phone plans, credit checks and home internet for international students, workers, new permanent residents and visitors. Written in plain English by the Canadian Plans team and checked against the carriers’ plan pages.',
   searchLabel: 'Search guides',
-  searchPlaceholder: 'Search guides, e.g. eSIM',
+  searchPlaceholder: 'Search guides',
   searchButton: 'Search',
   topicsLabel: 'Guide topics',
   topics: [
@@ -1066,15 +1200,19 @@ export const guidesIndexCopy = {
     { id: 'credit', label: 'Money & credit' },
   ] satisfies readonly { id: GuideTopic; label: string }[],
   featuredPrefix: 'Featured · ',
+  featuredBy: 'By the Canadian Plans team · ',
   listLabel: 'Guides',
   more: 'Show more guides',
-  initialCount: 6,
+  initialCount: 12,
   pageSize: 6,
   emptyTitle: 'No matching guides',
   emptyDescription: 'Try another topic or search term.',
   clear: 'Clear filters',
   results: (count: number) => `${count} ${count === 1 ? 'guide' : 'guides'} found`,
-  peopleHeading: 'People also ask',
+  count: (count: number) => `${count} ${count === 1 ? 'guide' : 'guides'}`,
+  peopleEyebrow: 'Start with a question',
+  peopleHeading: 'People also ask.',
+  peopleDescription: 'Find a practical answer to your next step.',
   arrow: '→',
   imageLabel: 'Image',
   questions: [
@@ -1107,7 +1245,7 @@ export const guidesIndexCopy = {
     {
       id: 'number',
       text: 'Can I keep my number if I change carriers?',
-      href: '/mobile-plans#faq',
+      href: `/guides/${keepNumberSwitchingGuide.slug}`,
     },
     {
       id: 'phone-work',
@@ -1119,7 +1257,19 @@ export const guidesIndexCopy = {
       text: 'How do I keep getting OTPs on my home number?',
       href: `/guides/${homeNumberGuide.slug}`,
     },
+    {
+      id: 'activate-esim',
+      text: 'How do I activate a Canadian eSIM?',
+      href: `/guides/${activateCanadianEsimGuide.slug}`,
+    },
   ],
+  closing: {
+    eyebrow: 'Next step',
+    title: 'Ready for your next step?',
+    subtitle: 'Explore pre-arrival SIM plans or ask an advisor to help you choose.',
+    primary: { label: 'See pre-arrival plans', href: '/pre-arrival-sim/plans' },
+    secondary: { label: 'Talk to an advisor', href: '/contact' },
+  },
   final: {
     title: 'Ready when you land',
     subtitle: 'Choose a plan in about 2 minutes. An advisor confirms it, usually the same day.',

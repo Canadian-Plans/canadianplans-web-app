@@ -80,5 +80,4 @@ Do not invent business decisions or deploy to production.
 For site-1 Figma foundation or page implementation, also follow
 [the storefront design instructions](apps/site-1/AGENTS.md). They define page
 scope, desktop/mobile context, token/content ownership and visual verification.
-The storefront design notes, design-to-code plan and CMS reference live in
-`apps/site-1/docs/`.
+Start page work from the [storefront design system](apps/site-1/docs/DESIGN_SYSTEM.md).

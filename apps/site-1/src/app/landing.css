@@ -43,29 +43,6 @@
 }
 
 /* Hero highlights: a quiet row of proof points under the banner */
-.cp-landing-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cp-space-8) var(--cp-space-24);
-  margin: 0;
-  padding: 0 var(--cp-space-8);
-  list-style: none;
-  font-size: var(--cp-text-15);
-  font-weight: var(--cp-weight-bold);
-  color: var(--cp-color-ink);
-}
-.cp-landing-highlights li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cp-space-8);
-}
-.cp-landing-highlights li::before {
-  content: '';
-  width: var(--cp-space-8);
-  height: var(--cp-space-8);
-  border-radius: var(--cp-radius-999);
-  background: var(--cp-color-mint);
-}
 .cp-cat-quick .cp-landing-byline {
   font-size: var(--cp-text-13);
   font-weight: var(--cp-weight-bold);
@@ -512,13 +489,262 @@
   }
 }
 
-/* Region pages: address check keeps its own layout, landing spacing only */
-.cp-landing-address {
-  margin-top: var(--cp-landing-section-gap);
-  scroll-margin-top: var(--cp-space-24);
+/* Audience and country templates from Final Degsin. */
+.cp-landing .cp-container {
+  width: min(calc(100% - var(--cp-figma-gutter) * 2), var(--cp-figma-content));
 }
-.cp-landing-address {
-  @variant cp-redesign-stack {
-    margin-top: var(--cp-landing-section-gap-stacked);
+
+.cp-landing .cp-cat-banner {
+  padding: var(--cp-space-40) var(--cp-space-32);
+  background: linear-gradient(var(--cp-figma-hero-surface), var(--cp-color-white));
+  border-radius: var(--cp-figma-radius-36);
+  color: var(--cp-color-ink);
+}
+
+.cp-landing .cp-cat-banner-title {
+  font-size: var(--cp-figma-heading-fluid);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cp-landing .cp-cat-banner-eyebrow {
+  align-self: start;
+  padding: var(--cp-space-6) var(--cp-space-14);
+  border-radius: var(--cp-radius-999);
+  background: var(--cp-color-mint);
+  color: var(--cp-color-mint-ink);
+  font-weight: 500;
+}
+
+.cp-landing .cp-cat-banner-description {
+  color: var(--cp-color-muted);
+}
+
+.cp-landing .cp-cat-banner-actions .cp-button {
+  min-height: var(--cp-space-56);
+  background: var(--cp-color-blue);
+  color: var(--cp-color-white);
+}
+
+.cp-landing .cp-cat-banner-media {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--cp-figma-radius-36);
+  background: var(--cp-color-sky);
+  color: var(--cp-color-navy);
+  overflow: hidden;
+}
+
+.cp-landing .cp-cat-banner-media img {
+  object-fit: cover;
+}
+
+.cp-landing :is(.cp-landing-heading, .cp-cat-quick h2, .cp-rd-faq h2) {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-landing .cp-landing-related-grid > div {
+  background: var(--cp-color-grey);
+}
+
+@variant cp-hd-sm {
+  .cp-landing .cp-cat-banner {
+    padding: var(--cp-space-24);
   }
+}
+
+/*
+ * Final design skin for the audience, city and About pages (Figma "Final Degsin" rules):
+ * blue tone, regular-weight headings, sentence-case blue eyebrows, 24–28px radii and the
+ * Figma text scale. The hero and closing callout are the shared final components.
+ */
+.cp-landing[data-final-frame] {
+  --cp-landing-section-gap: var(--cp-space-96);
+  --cp-landing-section-gap-stacked: var(--cp-space-64);
+}
+
+.cp-landing[data-final-frame]
+  :is(.cp-steps, .cp-feature-card, .cp-feature-row, .cp-landing-checklist, .cp-landing-proscons) {
+  --cp-tone: var(--cp-color-blue);
+  --cp-tone-ink: var(--cp-color-white);
+  --cp-tone-text: var(--cp-color-blue);
+}
+
+.cp-landing[data-final-frame] .cp-rd-eyebrow {
+  color: var(--cp-color-blue);
+  font-size: var(--text-cp-figma-label-large);
+  line-height: var(--text-cp-figma-label-large--line-height);
+  font-weight: var(--text-cp-figma-label-large--font-weight);
+  letter-spacing: var(--text-cp-figma-label-large--letter-spacing);
+  text-transform: none;
+}
+
+.cp-landing[data-final-frame] :is(.cp-landing-heading, .cp-section-heading h2, .cp-cat-quick h2) {
+  font-size: var(--text-cp-figma-headline-large);
+  line-height: var(--text-cp-figma-headline-large--line-height);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cp-landing[data-final-frame] :is(.cp-rd-lead, .cp-section-description) {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+}
+
+.cp-landing[data-final-frame]
+  :is(
+    h3,
+    .cp-step-title,
+    .cp-feature-card strong,
+    .cp-landing-checklist-list strong,
+    .cp-landing-toc a,
+    .cp-landing-toc strong,
+    .cp-landing-related h3,
+    .cp-landing-byline,
+    .cp-arrival-controls legend,
+    .cp-arrival-phone strong,
+    .cp-arrival-includes strong
+  ) {
+  font-weight: 500;
+}
+
+.cp-landing[data-final-frame] .cp-landing-article-part h3 {
+  font-size: var(--text-cp-figma-title-large);
+  line-height: var(--text-cp-figma-title-large--line-height);
+}
+
+/* Quick answer: a tinted card, no side rule. */
+.cp-landing[data-final-frame] .cp-cat-quick {
+  padding: var(--cp-space-32);
+  border: var(--cp-border-thin) solid var(--cp-figma-tint-blue-line);
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-figma-tint-blue);
+}
+
+.cp-landing[data-final-frame] .cp-cat-quick::before {
+  content: none;
+}
+
+.cp-landing[data-final-frame] .cp-cat-quick p {
+  color: var(--cp-system-body);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+}
+
+.cp-landing[data-final-frame] .cp-cat-quick .cp-landing-byline {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-small);
+}
+
+/* Fact tiles: Figma label + title, white cards on a light line. */
+.cp-landing[data-final-frame] .cp-landing-facts dl > div {
+  border-color: var(--cp-color-line);
+  border-radius: var(--cp-radius-24);
+}
+
+.cp-landing[data-final-frame] .cp-landing-facts dt {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-label-medium);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cp-landing[data-final-frame] .cp-landing-facts dd strong {
+  font-size: var(--text-cp-figma-title-large);
+  font-weight: 500;
+}
+
+/* Steps: blue markers on the Figma grey surface. */
+.cp-landing[data-final-frame] .cp-step {
+  border-radius: var(--cp-radius-24);
+}
+
+.cp-landing[data-final-frame] .cp-step:not(:last-child)::after {
+  border-top-style: solid;
+  border-top-color: var(--cp-figma-tint-blue-line);
+}
+
+.cp-landing[data-final-frame] .cp-step[data-done='true'] .cp-step-marker {
+  background: var(--cp-color-blue);
+}
+
+.cp-landing[data-final-frame] .cp-feature-card {
+  border-radius: var(--cp-radius-24);
+}
+
+/* Checklist and article asides. */
+.cp-landing[data-final-frame] :is(.cp-landing-checklist-list, .cp-landing-checklist-aside) {
+  border-radius: var(--cp-radius-28);
+}
+
+.cp-landing[data-final-frame] .cp-landing-checklist-aside h3 {
+  font-size: var(--text-cp-figma-title-large);
+}
+
+.cp-landing[data-final-frame] .cp-landing-checklist-aside dt {
+  font-weight: 500;
+}
+
+/* Plan picker slot: Figma plan cards (blue tint, ink featured) and headings. */
+.cp-landing[data-final-frame] .cp-arrival-picker {
+  padding-block: var(--cp-space-96);
+}
+
+.cp-landing[data-final-frame] .cp-arrival-picker .cp-section-heading h2 {
+  font-size: var(--cp-figma-heading-fluid);
+  line-height: 1.09;
+  font-weight: 400;
+}
+
+.cp-landing[data-final-frame] .cp-plan-card {
+  border-color: var(--cp-figma-tint-blue-line);
+  border-radius: var(--cp-radius-28);
+  background: var(--cp-figma-tint-blue);
+  box-shadow: none;
+}
+
+.cp-landing[data-final-frame] .cp-plan-allowance {
+  font-weight: 500;
+}
+
+.cp-landing[data-final-frame] .cp-plan-select {
+  font-weight: 500;
+}
+
+/* Related links. */
+.cp-landing[data-final-frame] .cp-landing-related-grid > div {
+  border-radius: var(--cp-radius-24);
+}
+
+@media (width < 48rem) {
+  .cp-landing[data-final-frame] .cp-cat-quick {
+    padding: var(--cp-space-24);
+  }
+
+  .cp-landing[data-final-frame] .cp-arrival-picker {
+    padding-block: var(--cp-space-64);
+  }
+}
+
+.cp-landing[data-final-frame] .cp-cat-quick p.cp-rd-eyebrow {
+  color: var(--cp-color-blue);
+  font-size: var(--text-cp-figma-label-large);
+}
+
+/* FAQ rows at the Figma size: 16px medium questions, 16px answers. */
+.cp-landing[data-final-frame] .cp-faq-question {
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
+  font-weight: 500;
+}
+
+.cp-landing[data-final-frame] .cp-faq-answer {
+  color: var(--cp-color-muted);
+  font-size: var(--text-cp-figma-body-large);
+  line-height: var(--text-cp-figma-body-large--line-height);
 }

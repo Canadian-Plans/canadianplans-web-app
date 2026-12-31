@@ -1,10 +1,6 @@
 # Canadian Plans storefront (site-1)
 
-Next.js App Router storefront for Canadian Plans, the first brand. Public routes:
-`/`, `/plans`, `/plans/[slug]`, `/order`, `/track`, `/privacy` and `/terms`.
-Home is a Figma design preview; catalogue pages are placeholders. Order, tracking and legal-content
-flows are present in code. Live operation still requires approved content,
-configuration and the project's launch evidence.
+Canadian Plans uses the Next.js App Router for its storefront, catalogue, order and tracking flows.
 
 Pre-arrival preview files are local to the browser, with a 24-hour restore window
 from the last file change. Opening preview storage removes expired or undated legacy
@@ -27,79 +23,9 @@ deployment resources. The storefront domain is `canadianplans.com`
 build time, so changing it needs a new site-1 build; a plain redeploy of the same commit is
 skipped by the `affected-builds` ignore step.
 
-The owner supplied the Figma design on 12 October 2026. See the
-[design-to-code plan](docs/DESIGN_TO_CODE_PLAN.md) for the desktop/mobile
-frame map, CMS rendering approach, implementation order and review gates.
-The Home design preview and shared component gallery are implemented.
+## Storefront design system
 
-The Figma foundation is ready: [design instructions](AGENTS.md),
-[tokens and ambiguities](docs/DESIGN_NOTES.md), a scoped Tailwind theme exported by
-`@canadian-plans/ui/canadian-plans.css`, Google Sans Flex via `next/font` and
-typed app-root `content/` files using `@content/*`. Existing ESLint/Prettier
-configuration and shadcn primitives are reused. New designs opt into `.cp-design`
-per named page. Home is implemented at `/` and shared pieces can be inspected
-at `/dev/components`; other storefront pages retain their existing compositions.
-
-## Home design preview
-
-Home follows desktop `60:3` and mobile `195:2`, with its own `(home)` route-group
-layout. The remaining `(storefront)` routes retain their existing layout.
-Static sections render on the server; client islands own tabs, carousels,
-navigation/contact UI and the postal-code preview. All Home copy/assets live in
-`content/home.ts`; plan and FAQ/testimonial fixtures reuse `content/components.ts`.
-
-Popular-plan tabs support click, arrow keys, Home and End. The arrival tab shows
-the source sample cards; the mobile tab exposes sample mobile comparison, while
-the internet tab explains the later-launch scope and links to the postal preview.
-Selections never enter real checkout. Desktop journey controls rotate the four
-visible cards; mobile supports native swipe/scroll, keyboard arrows and dots.
-The FAQ uses the existing native, single-open disclosure component. Reviews can
-also be scrolled with keyboard/dots on mobile.
-
-Postal codes validate in the browser and submit to a typed no-op server action.
-Input is retained, and the result explicitly says availability was not checked.
-Advisor controls open a preview dialog and send no messages. The Home preview
-is noindex until the illustrative business copy and commercial data are approved
-and integrated; this does not change indexing policy for other routes.
-
-Run `pnpm --filter site-1 exec node scripts/verify-home.mjs` against the current
-server on port 3127, or set `HOME_TEST_URL`. Screenshots, source references and
-interaction/asset evidence are in [Home evidence](../../docs/EVIDENCE/home/README.md).
-
-## Shared component gallery
-
-Open `/dev/components` after starting site-1. The gallery is available in local
-development and Vercel preview, returns 404 in production, and is noindex.
-For the current running session use `http://127.0.0.1:3127/dev/components`.
-
-New shared UI exports under `@canadian-plans/ui/canadian-plans`:
-`CpButton` (seven tones and three scales), `CpChip`, `CpBadge`, `CpLinkPill`,
-`CpPlanCard`, `CpSectionHeading`, `CpFaqAccordion`, `CpReviewCard` (testimonial),
-`CpPriceCircle`, `CpBreadcrumb`, `CpImageSlot`, and `CpStickyCta`.
-`CpAsset` preserves exported asset dimensions; `CpComponentGroup` wraps gallery
-sections. The existing order-summary `ReviewCard` remains a separate component.
-`SheetTrigger` and `SheetClose` complete the existing shadcn Sheet exports.
-
-App shared compositions are `UtilityBar`, `Navigation`, `PromoStrip` and `Footer`.
-Navigation exposes controlled menu/action props; its gallery wrapper connects
-them to the preview provider. Search uses a validated, no-op server action.
-Gallery adapters (`ButtonExamples`, `ChipExamples`, `PlanExamples`, `MainAction`,
-`StickyExamples`, `NavigationExample`, `ComponentLabProvider`) own demo state.
-
-Consumers import `canadian-plans.css` and `canadian-plans-components.css` into
-their Tailwind CSS entry and opt into `.cp-design`. Copy and marked preview
-fixtures live in `content/components.ts`; exact SVG exports live in
-`public/design/components/`. Links stay within the gallery. Plan selection never
-creates an order. The floating mobile CTA is enabled with the gallery checkbox;
-its inline specimens include Figma's home indicator, while the floating version
-uses the device safe area. Pass `suppressed` when a cookie banner or overlay is open.
-
-Run `pnpm --filter site-1 exec node scripts/verify-components.mjs` with site-1
-running on port 3127, or set `COMPONENTS_TEST_URL` to another local/preview origin.
-It captures 390/1440 screenshots, checks asset dimensions, browser errors,
-accessibility, keyboard/menu/disclosure/selection/sticky/search behavior and
-overflow at five widths. Evidence is in
-[`docs/EVIDENCE/shared-components`](../../docs/EVIDENCE/shared-components/).
+Use the [design system](docs/DESIGN_SYSTEM.md) to find a route’s final Figma frame, theme tokens, components and responsive checks. The development sandbox at `/dev/components` exercises individual UI primitives. The routes listed in the design system show their current storefront compositions.
 
 `src/backend.config.ts` is server-only. It reads `SITE_1_BACKEND_URL` (an HTTPS
 origin, or HTTP localhost for development) and `SITE_1_SERVICE_CREDENTIAL` lazily.
@@ -210,23 +136,3 @@ pnpm --filter site-1 emails:verify
 The second command checks previews against the running server on port 3127.
 See `docs/EVIDENCE/emails/README.md` for source frames, renderer tests, screenshots
 and remaining inbox/asset/business-copy review.
-
-### Category design previews
-
-The category routes are `/pre-arrival-sim/students`, `/pre-arrival-sim/workers`,
-`/pre-arrival-sim/new-immigrants`, `/pre-arrival-sim/visitors`,
-`/pre-arrival-sim/from-india`, `/pre-arrival-sim/toronto-pearson`,
-`/mobile-plans/rogers`, `/compare/rogers-vs-fido`,
-`/home-internet/vancouver` and `/home-internet/ontario`. The workers, new-immigrants
-and visitors pages were added in the 23 October 2026 SEO content rewrite
-(`docs/marketing/seo-content-research-2026-10-23.md`).
-Each has desktop/mobile Figma references and typed preview content. All are
-noindex and excluded from the sitemap. Address checks and plan selections use
-local fixtures; these pages create no provider request or real order.
-
-Run `scripts/verify-category-sim.mjs`, `verify-category-airport-compare.mjs`,
-`verify-category-rogers.mjs`, `verify-category-internet.mjs` and
-`verify-category-handoffs.mjs` against the local preview server, using
-`AUDIT_ORIGIN` to override port 3127. Source screenshots, rendered comparisons,
-asset maps and check results are linked in
-[`docs/EVIDENCE/category-review/README.md`](../../docs/EVIDENCE/category-review/README.md).

@@ -1,3 +1,4 @@
+import { finalArtwork } from '../final-artwork';
 import {
   advisorHours,
   landingBreadcrumb,
@@ -42,6 +43,7 @@ export const visitorsLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/30 days',
     photo: 'PHOTO · grandparents at arrivals video-calling family, phone held up',
+    image: finalArtwork.callHomeTall,
     highlights: ['Prepaid, no contract', 'Active 24 hours before you land', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',

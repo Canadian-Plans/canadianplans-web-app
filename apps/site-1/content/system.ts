@@ -6,7 +6,7 @@ export const systemCopy = {
   accessibilityLabel: 'Accessibility',
 } as const;
 export const missingCopy = {
-  eyebrow: 'ERROR 404',
+  eyebrow: 'Error 404',
   title: 'This page lost its signal.',
   intro:
     'The link may be old, or the page has moved. Try searching, or pick where you want to go below.',
@@ -181,7 +181,7 @@ export const searchItems: readonly SearchItem[] = [
   },
 ];
 export const accessibilityCopy = {
-  eyebrow: 'ACCESSIBILITY',
+  eyebrow: 'Accessibility',
   title: 'Accessibility at Canadian Plans',
   intro:
     'Our website should be easy for everyone to use. Here is what we do, what we are still working on, and how to reach us if something gets in your way.',
@@ -229,7 +229,7 @@ export const accessibilityCopy = {
 export const cookieCopy = {
   title: 'We use cookies',
   description:
-    'Some cookies keep the site working. With your OK, we also use them to count visits and measure our ads. We never sell your data.',
+    'Some cookies keep the site working. We count visits without cookies to improve the site, and with your OK we measure our ads. Reject non-essential to opt out. We never sell your data.',
   privacy: 'Read our Privacy Policy',
   accept: 'Accept all',
   reject: 'Reject non-essential',

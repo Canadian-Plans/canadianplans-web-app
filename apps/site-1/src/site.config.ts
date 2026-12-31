@@ -16,7 +16,7 @@ export const siteConfig = {
      * Disclosure/consent version recorded when a draft lead is saved (REQ 17).
      * Identifies the current published privacy policy.
      */
-    consentVersion: 'privacy-2026-11-v3',
+    consentVersion: 'privacy-2026-11-v5',
     /**
      * The terms a customer accepts with an order: version 2 of
      * `content/legal-published.ts` (effective 21 October 2026). Change both together.
@@ -24,16 +24,13 @@ export const siteConfig = {
     termsVersion: 'terms-2026-10-v2',
     /**
      * Version of the credit-check consent a mobile customer accepts, recorded with
-     * the order (invariant 11): `fields.creditCheckConsent` in
-     * `content/order-forms.ts`, approved by the owner on 28 November 2026. Change
-     * both together. The three versions of a mobile order are joined into one
-     * field of at most 64 characters (`consentVersionSchema`).
+     * the order (invariant 11). Advisor verification wording approved 28 November 2026.
      */
     creditCheckConsentVersion: 'credit-check-2026-11-v1',
     /**
      * Version of the notice shown with the region wish list, recorded with the
      * address (ADR 0005, D5). TEST placeholder until the owner approves the text.
      */
-    waitlistConsentVersion: 'privacy-2026-11-v3',
+    waitlistConsentVersion: 'privacy-2026-11-v5',
   },
 };

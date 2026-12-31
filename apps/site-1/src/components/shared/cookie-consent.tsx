@@ -27,6 +27,8 @@ import {
 import './cookie-consent.css';
 const Context = createContext<{
   analytics: boolean;
+  /** Umami may run: no choice made yet, or analytics left on. */
+  analyticsPermitted: boolean;
   marketing: boolean;
   openSettings: () => void;
 } | null>(null);
@@ -79,7 +81,11 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   function openSettings() {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     openedFromBanner.current = Boolean(trigger.current?.closest('.cp-cookie-banner'));
-    setDraft({ analytics: choice?.analytics ?? false, marketing: choice?.marketing ?? false });
+    // Analytics runs until a choice is made, so the switch starts on.
+    setDraft({
+      analytics: choice ? choice.analytics : true,
+      marketing: choice?.marketing ?? false,
+    });
     setOpen(true);
   }
   function save(analytics: boolean, marketing: boolean) {
@@ -104,6 +110,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     <Context.Provider
       value={{
         analytics: hydrated && (choice?.analytics ?? false),
+        analyticsPermitted: hydrated && (choice ? choice.analytics : true),
         marketing: hydrated && (choice?.marketing ?? false),
         openSettings,
       }}

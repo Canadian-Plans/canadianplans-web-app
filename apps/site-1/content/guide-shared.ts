@@ -76,6 +76,7 @@ export interface GuideArticle {
   readonly previewOnly: true;
   readonly slug: string;
   readonly title: string;
+  readonly heading?: string;
   readonly breadcrumbTitle: string;
   readonly category: string;
   readonly description: string;
@@ -116,6 +117,6 @@ export const teamAuthor = {
 export const teamReviewer = {
   name: 'Canadian Plans',
   label: 'Checked against carrier plan pages',
-  detail: 'October 2026',
+  detail: 'December 2026',
   avatar: { src: '/design/guides/0-imgEllipse2.svg', width: 44, height: 44, nodeId: '133:52' },
 } as const;

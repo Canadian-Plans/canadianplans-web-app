@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SkipLink } from '@canadian-plans/ui';
 import { aboutPage as page } from '@content/about';
 import { componentAssets } from '@content/components';
-import { siteChromeWithPromo, siteFooter } from '@content/site-chrome';
+import { siteFooter, siteChrome } from '@content/site-chrome';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
 import { LandingPage } from '@/components/landing/landing-page';
@@ -22,13 +22,7 @@ export default function AboutPage() {
       <SkipLink href={`#${page.mainId}`} className="cp-landing-skip">
         {page.skip}
       </SkipLink>
-      <SiteHeader
-        planHref="/pre-arrival-sim#plans"
-        content={siteChromeWithPromo(
-          'Order your Canadian eSIM before you fly. It works from any country.',
-          { label: 'See SIM plans →', href: '/pre-arrival-sim#plans' },
-        )}
-      />
+      <SiteHeader planHref="/pre-arrival-sim#plans" content={siteChrome} />
       <LandingPage content={page} />
       <Footer brand="Canadian Plans" content={siteFooter} assets={componentAssets} brandHref="/" />
     </>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { guideArticles } from '@content/guides';
+import { getGuideLibrary } from '../lib/guides/sanity-source';
 
 import { INDEXABLE_PATHS, STOREFRONT_INDEXING_OPEN, isIndexable, siteBaseUrl } from '../lib/seo';
 import { getLegalPage, type LegalSlug } from '../lib/legal';
@@ -11,13 +11,20 @@ import { getLegalPage, type LegalSlug } from '../lib/legal';
  * deployments so previews are not advertised for indexing.
  */
 // Private order/lookup pages are never listed; commercial pages join once 6.1 opens indexing.
-const publicRoutes: readonly string[] = STOREFRONT_INDEXING_OPEN
-  ? [...INDEXABLE_PATHS, ...guideArticles.map((article) => `/guides/${article.slug}`)]
+const staticRoutes: readonly string[] = STOREFRONT_INDEXING_OPEN
+  ? INDEXABLE_PATHS
   : ['/accessibility'];
+
+/** Guides can be added in Sanity, so the list refreshes with the guide pages. */
+export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isIndexable()) return [];
   const base = siteBaseUrl();
+  const { articles: guideArticles } = await getGuideLibrary();
+  const publicRoutes = STOREFRONT_INDEXING_OPEN
+    ? [...staticRoutes, ...guideArticles.map((article) => `/guides/${article.slug}`)]
+    : staticRoutes;
   const legalSlugs: readonly LegalSlug[] = ['privacy', 'terms'];
   const legal = await Promise.all(
     legalSlugs.map(async (slug) => {

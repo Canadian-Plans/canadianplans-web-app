@@ -59,10 +59,7 @@ research that the storefront copy rewrite is based on.
 
 The Canadian Plans storefront keeps its own docs in `apps/site-1/docs/`:
 
-- [DESIGN_NOTES.md](../apps/site-1/docs/DESIGN_NOTES.md) — design tokens, per-page notes
-  and the redesign log (the reference for any page work).
-- [DESIGN_TO_CODE_PLAN.md](../apps/site-1/docs/DESIGN_TO_CODE_PLAN.md) — the 12 October
-  2026 Figma-to-code plan, kept as planning context.
+- [Storefront design system](../apps/site-1/docs/DESIGN_SYSTEM.md) — final Figma frames, shared tokens, components and responsive checks.
 - [CMS.md](../apps/site-1/docs/CMS.md) — the Sanity schema, draft preview, test fixtures and
   the paused Sanity-storefront handoff.
 - [apps/site-1/AGENTS.md](../apps/site-1/AGENTS.md) — rules for Figma foundation and page

@@ -138,13 +138,7 @@ The owner requires request-only deletion of retained customer records and accept
 - The owner confirmed **Canadian Plans** as website 1's public brand as well as
   the umbrella brand. Its technical app/package/workspace identifier remains
   `site-1`; this does not choose a storefront domain or legal billing identity.
-- The owner supplied the [Canadian Plans Figma design](https://www.figma.com/design/6zUS2WZbQn6NUhyjesA584/Canadian-Plans?node-id=60-2)
-  and requested a design-to-code plan before visual implementation. This
-  supersedes the previous no-Figma choice for this storefront; shadcn primitives,
-  the existing stack and the §4 invariants still apply.
-- See [the design-to-code plan](apps/site-1/docs/DESIGN_TO_CODE_PLAN.md). Broader service scope
-  and business behavior shown in the design require explicit decisions; supplying
-  a visual reference does not resolve those inputs.
+- Use the [storefront design system](apps/site-1/docs/DESIGN_SYSTEM.md) for the current Canadian Plans visual reference. Business inputs and commercial terms follow the platform contracts.
 - The owner reconfirmed **mobility first; internet and TV later** on the same
   date. The Figma internet/TV screens remain future design references.
 - Superseded on 20 October 2026: the owner decided to launch with all Canada Wide

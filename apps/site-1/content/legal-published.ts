@@ -173,10 +173,10 @@ const privacyBody: readonly LegalBlock[] = [
     'Wish list: if we do not yet serve your province, your email address and the plans you are interested in, if you choose to leave them.',
   ),
   paragraph(
-    'We also record the date, time and version of the terms and consents you accepted, so we can show the basis on which we contacted you.',
+    'We also record the date, time and version of the terms and consents you accepted, so we can show the basis on which we contacted you. When you place an order, we also record the IP address it was placed from and the country that address is in, and keep them with your order, to help us detect and prevent fraudulent orders. Only staff who handle orders can see them.',
   ),
   paragraph(
-    'Information collected automatically. Our website may collect standard technical information such as IP address, browser type and the pages you visit. We use privacy-friendly analytics that count visits and the provinces and plans people look at, without recording personal details. We use a bot-protection check on forms.',
+    'Information collected automatically. Like most websites, our site and hosting provider receive standard technical information such as IP address, browser type and the pages you visit. We also count visits with privacy-friendly analytics (Umami): the page viewed, the site that referred you, your screen size, language and country, and the provinces and plans people look at. It does not use cookies, does not keep your IP address and does not follow you to other websites, so it is not used to identify you. You can turn it off at any time (section 7). We use a bot-protection check on forms.',
   ),
   paragraph(
     'Where you came from. If you arrive through a link that names a campaign or a partner (for example a link in one of our social media posts, or from a partner or agent who refers you), we remember that campaign, the partner code and the page you arrived on in an essential cookie for the rest of your visit, and record them with any order or enquiry you submit. This tells us which posts and partners bring customers, and lets us credit a partner for a referral. The cookie holds no personal details and is deleted when you close your browser.',
@@ -188,7 +188,8 @@ const privacyBody: readonly LegalBlock[] = [
     'check availability and pricing at your address, and, for mobile plans, carry out the identity and credit check;',
   ),
   bullet('arrange installation, activation or delivery of your service if you choose to proceed;'),
-  bullet('decide which provinces and plans to add next; and'),
+  bullet('decide which provinces and plans to add next;'),
+  bullet('detect and prevent fraudulent orders; and'),
   bullet('meet our legal, regulatory and record-keeping obligations.'),
   paragraph(
     'We do not sell your personal information, and we do not use it for unrelated marketing without your consent.',
@@ -240,7 +241,7 @@ const privacyBody: readonly LegalBlock[] = [
   ),
   heading('7. Cookies'),
   paragraph(
-    'We use essential cookies to make the site work, including the one that remembers the campaign or partner link you arrived through (section 1). With your consent, we use analytics cookies to count visits. If you agree to marketing cookies, advertising platforms may set cookies to measure our advertising. You can change your choice at any time in Cookie settings, and through your browser settings; disabling cookies may affect how parts of the site work.',
+    'We use essential cookies to make the site work, including the one that remembers the campaign or partner link you arrived through (section 1). Our visit counting (section 1) starts when you open the site and sets no cookies. To turn it off, choose “Reject non-essential” or switch Analytics off in Cookie settings, and we stop counting your visits on this browser; if your browser sends a Do Not Track signal, we do not count them at all. If you agree to marketing cookies, advertising platforms may set cookies to measure our advertising. You can change your choices at any time in Cookie settings, and through your browser settings; disabling cookies may affect how parts of the site work.',
   ),
   heading('8. Children'),
   paragraph(
@@ -265,8 +266,8 @@ export const publishedLegal: Record<LegalSlug, PublishedLegal> = {
   },
   privacy: {
     title: 'Privacy Policy',
-    version: 3,
-    effectiveDate: '2026-11-26',
+    version: 5,
+    effectiveDate: '2026-11-30',
     body: privacyBody,
   },
 };

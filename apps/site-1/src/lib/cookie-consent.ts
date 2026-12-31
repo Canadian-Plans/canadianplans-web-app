@@ -93,3 +93,13 @@ export function subscribeCookieChoice(notify: () => void): () => void {
 export function hasAnalyticsConsent(): boolean {
   return parseCookieChoice(cookieSnapshot())?.analytics === true;
 }
+
+/**
+ * Whether Umami may measure this visit (owner decision, 30 November 2026):
+ * yes until the visitor makes a choice, then only if they left analytics on.
+ * An explicit "Reject non-essential" or analytics switched off stops it.
+ */
+export function analyticsPermitted(): boolean {
+  const choice = parseCookieChoice(cookieSnapshot());
+  return choice ? choice.analytics : true;
+}

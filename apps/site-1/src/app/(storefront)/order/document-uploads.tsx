@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
+import { sha256Hex } from '@/lib/file-checksum';
 import { useHumanChallenge } from '@/components/shared/human-challenge';
 
 import { createDocumentIntent, finalizeDocument } from './actions';
@@ -18,11 +19,6 @@ type UploadState =
   | { status: 'uploading' }
   | { status: 'uploaded'; fileName: string }
   | { status: 'error'; message: string };
-
-async function sha256Hex(file: File): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
 
 export interface DocumentUploadsProps {
   documentKeys: readonly string[];

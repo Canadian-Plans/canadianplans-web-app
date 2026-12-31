@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { LandingPlanCard } from '@content/landing-kit';
 import { PlanCards } from './plan-cards';
 
@@ -15,7 +15,21 @@ export interface PlanTabGroup {
  * A centred pill toggle over the plan cards: one tab per group (owner's reference,
  * 24 October 2026). Arrow keys move between tabs; the panel shows that group's cards.
  */
-export function PlanTabs({ groups, label }: { groups: readonly PlanTabGroup[]; label: string }) {
+export function PlanTabs({
+  groups,
+  label,
+  comparisons,
+  cardPanels,
+  tabLabels,
+  showDescription = true,
+}: {
+  groups: readonly PlanTabGroup[];
+  label: string;
+  comparisons?: Readonly<Record<string, ReactNode>>;
+  cardPanels?: Readonly<Record<string, ReactNode>>;
+  tabLabels?: Readonly<Record<string, ReactNode>>;
+  showDescription?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
@@ -59,7 +73,7 @@ export function PlanTabs({ groups, label }: { groups: readonly PlanTabGroup[]; l
             onClick={() => setIndex(i)}
             onKeyDown={(event) => onKeyDown(event, i)}
           >
-            {group.title}
+            {tabLabels?.[group.id] ?? group.title}
           </button>
         ))}
       </div>
@@ -69,8 +83,9 @@ export function PlanTabs({ groups, label }: { groups: readonly PlanTabGroup[]; l
         aria-labelledby={`${base}-tab-${active.id}`}
         className="cp-lp-plan-tabpanel"
       >
-        <p className="cp-lp-plan-tabs-note">{active.description}</p>
-        <PlanCards cards={active.cards} label={active.title} />
+        {showDescription ? <p className="cp-lp-plan-tabs-note">{active.description}</p> : null}
+        {cardPanels?.[active.id] ?? <PlanCards cards={active.cards} label={active.title} />}
+        {comparisons?.[active.id]}
       </div>
     </div>
   );

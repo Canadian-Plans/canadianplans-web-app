@@ -6,7 +6,7 @@
 export const pageDescriptions: Readonly<Record<string, string>> = {
   '/': 'Canadian SIM, phone and home internet plans for newcomers. Get a Canadian number before you arrive, from $35/mo. Rogers, Fido and chatr. Nothing paid online.',
   '/pre-arrival-sim':
-    'Order a Rogers, Fido or chatr eSIM before you arrive in Canada. Your number is ready before you fly. From $35/mo, no credit check, nothing paid online.',
+    'Arrange a Canadian number before you fly. Ordering from Bangladesh? Choose eSIM or a physical SIM. From $35/mo, no credit check, nothing paid online.',
   '/home-internet':
     'Home internet in BC, Alberta, Manitoba and Saskatchewan from $50/mo. Unlimited data, free professional install, router included, nothing to pay up front.',
   '/mobile-plans':

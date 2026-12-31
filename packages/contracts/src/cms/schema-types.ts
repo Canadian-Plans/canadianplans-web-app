@@ -3,6 +3,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import type { SchemaTypeDefinition } from 'sanity';
 import { commercialOfferSchema } from '../catalogue';
 import { regionCodeSchema } from '../regions';
+import { guideDocumentTypes, guideObjectTypes } from './guide-schema-types';
 
 /** Keep optional Studio commercial fields within the same API snapshot bounds. */
 function validateCommercialField(
@@ -1376,6 +1377,7 @@ export const documentTypes = [
   offer,
   redirect,
   legalPage,
+  ...guideDocumentTypes,
 ] satisfies SchemaTypeDefinition[];
 
 /** Full schema type list for `sanity.config.ts`'s `schema.types`. */
@@ -1383,6 +1385,7 @@ export const schemaTypes = [
   ...documentTypes,
   ...pageSectionTypes,
   ...objectTypes,
+  ...guideObjectTypes,
 ] satisfies SchemaTypeDefinition[];
 
 /** Singleton document type names — Studio structure should offer exactly one instance. */

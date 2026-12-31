@@ -1,9 +1,11 @@
 import { pageMetadata } from '@/lib/page-metadata';
 import type { Metadata } from 'next';
-import { CpAsset, CpButton, CpImageSlot } from '@canadian-plans/ui/canadian-plans';
+import { CpAsset, CpButton } from '@canadian-plans/ui/canadian-plans';
 import { accessibilityCopy as copy, systemAssets as assets } from '@content/system';
 import { SystemShell } from '@/components/system/shell';
 import { SystemLinkCard } from '@/components/system/link-card';
+import { FinalArt } from '@/components/shared/final-art';
+import { finalArtwork } from '@content/final-artwork';
 export const metadata: Metadata = pageMetadata('/accessibility', { title: copy.title });
 export default function Page() {
   return (
@@ -48,12 +50,12 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-              <CpImageSlot
-                className="cp-system-advisor"
-                icon={assets.image}
-                label={copy.imageLabel}
-                caption={copy.caption}
-              />
+              <div className="cp-image-slot cp-final-art-slot cp-system-advisor" data-art>
+                <FinalArt
+                  asset={finalArtwork.advisorDesk}
+                  sizes="(max-width: 768px) 100vw, 280px"
+                />
+              </div>
             </section>
             <section>
               <h2>{copy.problemTitle}</h2>

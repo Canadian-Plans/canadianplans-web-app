@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   COOKIE_KEY,
+  analyticsPermitted,
   cookieSnapshot,
   hasAnalyticsConsent,
   parseCookieChoice,
@@ -8,6 +9,19 @@ import {
   subscribeCookieChoice,
 } from './cookie-consent';
 afterEach(() => vi.unstubAllGlobals());
+describe('analyticsPermitted', () => {
+  it('allows measurement until a choice is made, then follows the analytics choice', () => {
+    let stored: string | null = null;
+    vi.stubGlobal('window', { localStorage: { getItem: () => stored } });
+    expect(analyticsPermitted()).toBe(true);
+    stored = JSON.stringify({ version: 1, analytics: true, marketing: false });
+    expect(analyticsPermitted()).toBe(true);
+    stored = JSON.stringify({ version: 1, analytics: false, marketing: true });
+    expect(analyticsPermitted()).toBe(false);
+    stored = JSON.stringify({ version: 1, analytics: false, marketing: false });
+    expect(analyticsPermitted()).toBe(false);
+  });
+});
 describe('cookie choice boundary', () => {
   it('fails closed for missing, malformed and obsolete preferences', () => {
     for (const value of [

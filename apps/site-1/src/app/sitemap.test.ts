@@ -3,6 +3,8 @@ import sitemap from './sitemap';
 import { getLegalPage } from '../lib/legal';
 import { INDEXABLE_PATHS, STOREFRONT_INDEXING_OPEN, publicRobots } from '../lib/seo';
 vi.mock('../lib/legal', () => ({ getLegalPage: vi.fn() }));
+// Guides come from the repo here: no Sanity settings in tests (src/lib/guides).
+vi.mock('server-only', () => ({}));
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.clearAllMocks();

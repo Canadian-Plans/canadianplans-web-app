@@ -10,6 +10,7 @@ import type { ProvinceCode } from '@canadian-plans/contracts';
 import { z } from 'zod';
 
 import { getBackendClient } from '@/lib/backendClient';
+import { orderSubmittedFrom } from '@/lib/visitor';
 import {
   isDraftCategory,
   leadTypeByCategory,
@@ -27,6 +28,7 @@ import {
   writeOrderDraft,
   type OrderDraft,
 } from './draft';
+import { issueIdentityGrant, onlineIdentityEnabled, readIdentityGrant } from './identity-grant';
 import { verificationContent } from '@content/verification';
 import type {
   ActionResult,
@@ -517,12 +519,15 @@ export async function submitOrder(
     const offer = await findOffer(draft.productId, order.category, draft.province);
     if (!offer) return planNotAvailable(order);
     const form = formFor(order, offer, draft.consentedAt ?? new Date().toISOString());
+    // The CRM keeps it with the order; it leaves it out of the idempotency check.
+    const submittedFrom = await orderSubmittedFrom();
     const body = {
       contact: order.contact,
       form,
       order: { planId: draft.productId },
       consentVersion: acceptedVersions(order.category),
       submit: true,
+      ...(submittedFrom ? { submittedFrom } : {}),
     };
     const result = hasSavedLead(draft)
       ? await client.leads.update(draft.leadId, body, {
@@ -534,9 +539,22 @@ export async function submitOrder(
           { ...body, leadType: leadTypeByCategory[order.category], attribution: input.attribution },
           { idempotencyKey: draft.idempotencyKey, turnstileToken: input.turnstileToken },
         );
+    const reference = result.lead.externalRef ?? result.lead.id;
+    let identityGrant: string | undefined;
+    if (order.category === 'mobile' && onlineIdentityEnabled()) {
+      const existing =
+        draft.pendingIdentity && readIdentityGrant(draft.pendingIdentity, draft.idempotencyKey);
+      identityGrant =
+        existing && draft.pendingIdentity
+          ? draft.pendingIdentity
+          : issueIdentityGrant(result.lead.id, reference, draft.idempotencyKey);
+      if (identityGrant !== draft.pendingIdentity) {
+        await writeOrderDraft({ ...draft, pendingIdentity: identityGrant });
+      }
+    }
     return {
       ok: true,
-      data: { reference: result.lead.externalRef ?? result.lead.id, orderId: result.lead.id },
+      data: { reference, orderId: result.lead.id, ...(identityGrant ? { identityGrant } : {}) },
     };
   } catch (error) {
     if (!(error instanceof BackendError))

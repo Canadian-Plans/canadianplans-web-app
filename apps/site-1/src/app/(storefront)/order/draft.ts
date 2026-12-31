@@ -38,6 +38,8 @@ export const orderDraftSchema = z
     province: provinceCodeSchema.optional(),
     /** When the first submit attempt was made (ISO); see above. */
     consentedAt: z.iso.datetime().optional(),
+    /** An encrypted, expiring checkout grant for a submitted mobile order. */
+    pendingIdentity: z.string().max(512).optional(),
   })
   .refine((draft) => (draft.leadId === undefined) === (draft.draftGrant === undefined));
 export type OrderDraft = z.infer<typeof orderDraftSchema>;

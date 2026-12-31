@@ -26,7 +26,7 @@ For an AI tool that does not load AGENTS.md automatically, start with:
 
 | Path                     | What it is                                                                                                       |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `apps/site-1`            | Next.js storefront for Canadian Plans. [README](apps/site-1/README.md), design and CMS docs in `apps/site-1/docs/`. |
+| `apps/site-1`            | Next.js storefront for Canadian Plans. [README](apps/site-1/README.md), [design system](apps/site-1/docs/DESIGN_SYSTEM.md) and [CMS](apps/site-1/docs/CMS.md). |
 | `packages/contracts`     | Zod request/response schemas, typed API client, OpenAPI generator, browser-safe CMS schema types.                |
 | `packages/ui`            | Shared shadcn-based primitives and the Canadian Plans design tokens.                                            |
 | `packages/types`         | Shared domain TypeScript types.                                                                                   |

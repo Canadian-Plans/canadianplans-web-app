@@ -1,3 +1,4 @@
+import { finalArtwork } from './final-artwork';
 import { landingBreadcrumb, landingFaqIntro, landingSkip } from './landing/shared';
 import type { LandingPageContent } from './landing/types';
 
@@ -26,6 +27,7 @@ export const aboutPage: LandingPageContent = {
       'We are an authorized Rogers, Fido and Chatr reseller for the eSIM plans you order before you arrive in Canada, and an authorized sales agent for home internet and mobile plans. Based in Surrey, BC, we help newcomers by phone and email, in plain English, with nothing paid on the website.',
     action: { label: 'Talk to an advisor', href: '/contact' },
     photo: 'PHOTO · a Canadian Plans advisor on a call, Surrey, BC',
+    image: finalArtwork.advisorDesk,
     highlights: ['Authorized reseller', 'Real people, no bots', 'Nothing paid online'],
   },
   quick: {

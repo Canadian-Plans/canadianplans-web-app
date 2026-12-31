@@ -1,5 +1,11 @@
 import { guideList, type GuideListEntry, type GuideTopic } from '@content/guides';
 
+export function filterGuides(query: string, topic: GuideTopic): readonly GuideListEntry[];
+export function filterGuides<T extends GuideListEntry>(
+  query: string,
+  topic: GuideTopic,
+  entries: readonly T[],
+): readonly T[];
 export function filterGuides(
   query: string,
   topic: GuideTopic,

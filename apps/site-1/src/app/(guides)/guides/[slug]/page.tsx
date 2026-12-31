@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/page-metadata';
 import { notFound } from 'next/navigation';
 import { SkipLink } from '@canadian-plans/ui';
-import { CpAsset, CpBreadcrumb, CpCtaBand } from '@canadian-plans/ui/canadian-plans';
+import { CpBreadcrumb, CpButton } from '@canadian-plans/ui/canadian-plans';
 import { GuideCover } from '@/components/guides/cover';
-import { guideArticles, guideAssets, guideCopy, guideList, guidesIndexCopy } from '@content/guides';
-import { siteChrome, siteFooter } from '@content/site-chrome';
+import { guideAssets, guideCopy } from '@content/guides';
+import { finalSiteFooter, siteChrome } from '@content/site-chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { categoryAsset } from '@/components/category-redesign/support';
+import { findGuideIn } from '@/lib/guides/library';
+import { getGuideLibrary } from '@/lib/guides/sanity-source';
 import {
-  findGuide,
   guideContents,
   guideFaqSchema,
   serializeArticleSchema,
@@ -17,15 +17,18 @@ import {
 } from '@/lib/guide-content';
 import { publicRobots, siteBaseUrl } from '@/lib/seo';
 import { Footer } from '@/components/shared/chrome';
-import { GuideContents, GuideHelpful, GuideShare } from '@/components/guides/interactions';
+import { GuideContents, GuideShare } from '@/components/guides/interactions';
 import { ArticleBodyBlock, GuidePromotion, GuideText } from '@/components/guides/article-body';
 
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() {
-  return guideArticles.map((article) => ({ slug: article.slug }));
+/** Guides come from Sanity, falling back to the repo (src/lib/guides); refreshed every 5 minutes. */
+export const revalidate = 300;
+export async function generateStaticParams() {
+  const { articles } = await getGuideLibrary();
+  return articles.map((article) => ({ slug: article.slug }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = findGuide((await params).slug);
+  const article = findGuideIn(await getGuideLibrary(), (await params).slug);
   if (!article) notFound();
   return pageMetadata(`/guides/${article.slug}`, {
     title: article.title,
@@ -36,12 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 export default async function GuidePage({ params }: Props) {
-  const article = findGuide((await params).slug);
+  const library = await getGuideLibrary();
+  const article = findGuideIn(library, (await params).slug);
   if (!article) notFound();
   const contents = guideContents(article);
   const faqSchema = guideFaqSchema(article);
   // Keep reading: the article's own topical picks, else real pages from the index; never itself.
-  const others = guideList.filter((guide) => !guide.href.endsWith(`/${article.slug}`));
+  const others = library.cards.filter((guide) => !guide.href.endsWith(`/${article.slug}`));
   const picked = (article.related ?? []).flatMap((id) => others.filter((guide) => guide.id === id));
   const related = (picked.length > 0 ? picked : others).slice(0, 3);
   return (
@@ -64,39 +68,43 @@ export default async function GuidePage({ params }: Props) {
                 label={guideCopy.breadcrumb}
                 separator={guideCopy.separator}
                 items={[
-                  { label: guideCopy.home, href: '/' },
                   { label: guideCopy.guides, href: '/guides' },
                   { label: article.breadcrumbTitle },
                 ]}
               />
-              <p className="cp-guide-category">{article.category}</p>
-              <h1 id="guide-title">{article.title}</h1>
-              <p className="cp-guide-description">{article.description}</p>
-              <div className="cp-guide-byline">
-                {[article.author, article.reviewer].map((person) => (
-                  <div key={person.label} className="cp-guide-person">
-                    <CpAsset asset={person.avatar} />
-                    <div>
-                      <p>{person.label}</p>
-                      <p>{person.detail}</p>
-                    </div>
+              <div className="cp-guide-hero-layout">
+                <div className="cp-guide-hero-copy">
+                  <p className="cp-guide-category">{article.category}</p>
+                  <h1 id="guide-title">{article.heading ?? article.title}</h1>
+                  <p className="cp-guide-description">{article.description}</p>
+                  <div className="cp-guide-byline">
+                    <p>
+                      {article.author.label} · {article.reviewer.label}
+                    </p>
+                    <p>
+                      <time dateTime={article.updated}>{article.updatedLabel}</time> ·{' '}
+                      {article.readingLabel}
+                    </p>
                   </div>
-                ))}
-                <div className="cp-guide-date">
-                  <time dateTime={article.updated}>{article.updatedLabel}</time>
-                  <p>{article.readingLabel}</p>
                 </div>
+                <GuideCover
+                  cover={library.covers.get(article.slug)}
+                  className="cp-guide-header-image"
+                  caption={article.imageCaption}
+                  slug={article.slug}
+                />
               </div>
-              <GuideCover
-                guideId={article.slug}
-                className="cp-guide-header-image"
-                caption={article.imageCaption}
-              />
             </div>
           </header>
           <div className="cp-guide-body">
             <div className="cp-container cp-guide-body-grid">
-              <GuideContents items={contents} />
+              <div className="cp-guide-sidebar">
+                <GuideContents items={contents} />
+                <div className="cp-guide-aside">
+                  <GuidePromotion />
+                  <GuideShare />
+                </div>
+              </div>
               <div className="cp-guide-article">
                 <section className="cp-guide-quick">
                   <div>
@@ -121,24 +129,14 @@ export default async function GuidePage({ params }: Props) {
                   </div>
                 </section>
                 <GuidePromotion className="cp-guide-mobile-promotion" />
-                <GuideCover
-                  guideId={article.slug}
-                  className="cp-guide-mobile-image"
-                  caption={article.imageCaption}
-                />
                 <GuideContents items={contents} mobile />
                 {article.blocks.map((block) => (
                   <ArticleBodyBlock key={'id' in block ? block.id : block.kind} block={block} />
                 ))}
-                <GuideHelpful />
                 <p className="cp-guide-small">{article.sources}</p>
                 <div className="cp-guide-mobile-share">
                   <GuideShare />
                 </div>
-              </div>
-              <div className="cp-guide-aside">
-                <GuidePromotion />
-                <GuideShare />
               </div>
             </div>
           </div>
@@ -153,14 +151,16 @@ export default async function GuidePage({ params }: Props) {
                 <li key={guide.id}>
                   <a href={guide.href} className="cp-guide-related-card">
                     <GuideCover
-                      guideId={guide.id}
+                      cover={guide.cover}
                       className="cp-guide-related-image"
                       caption={guide.caption}
+                      slug={guide.id}
                     />
                     <div>
                       <p>{guide.category}</p>
                       <h3>{guide.title}</h3>
                       <p>{guide.detail}</p>
+                      <span className="cp-guide-related-action">{guideCopy.readGuide}</span>
                     </div>
                   </a>
                 </li>
@@ -168,15 +168,20 @@ export default async function GuidePage({ params }: Props) {
             </ul>
           </div>
         </section>
-        <div className="cp-container cp-guide-cta">
-          <CpCtaBand
-            tone="amber"
-            content={guidesIndexCopy.final}
-            icon={categoryAsset('cta-pre-arrival')}
-          />
-        </div>
+        <section className="cp-guide-cta" aria-labelledby="guide-cta-title">
+          <div className="cp-container">
+            <h2 id="guide-cta-title">{guideCopy.final.title}</h2>
+            <p>{guideCopy.final.description}</p>
+            <CpButton asChild tone="white">
+              <a href={guideCopy.destinations.catalog}>{guideCopy.final.primary}</a>
+            </CpButton>
+            <a className="cp-guide-cta-advisor" href={guideCopy.destinations.advisor}>
+              {guideCopy.final.secondary}
+            </a>
+          </div>
+        </section>
       </main>
-      <Footer brand="Canadian Plans" content={siteFooter} assets={guideAssets} brandHref="/" />
+      <Footer brand="Canadian Plans" content={finalSiteFooter} assets={guideAssets} brandHref="/" />
       <script
         id="guide-article-schema"
         type="application/ld+json"

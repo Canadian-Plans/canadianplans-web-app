@@ -4,9 +4,16 @@ import { Input } from '@canadian-plans/ui';
 import { CpButton, CpChip } from '@canadian-plans/ui/canadian-plans';
 import { guidesIndexCopy, type GuideTopic } from '@content/guides';
 import { filterGuides } from '@/lib/guide-list';
+import type { GuideCard } from '@/lib/guides/library';
 import { GuideIndexCard } from './guide-card';
 
-export function GuidesIndexList({ featured }: { featured: ReactNode }) {
+export function GuidesIndexList({
+  entries,
+  featured,
+}: {
+  entries: readonly GuideCard[];
+  featured: ReactNode;
+}) {
   const [draft, setDraft] = useState('');
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState<GuideTopic>('all');
@@ -14,7 +21,7 @@ export function GuidesIndexList({ featured }: { featured: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLUListElement>(null);
   const focusNew = useRef<number | null>(null);
-  const matches = filterGuides(query, topic);
+  const matches = filterGuides(query, topic, entries);
   const featuredEntry = matches.find((guide) => guide.featured);
   const rows = matches.filter((guide) => !guide.featured).slice(0, limit);
   const changed = query !== '' || topic !== 'all' || limit > guidesIndexCopy.initialCount;
@@ -39,26 +46,32 @@ export function GuidesIndexList({ featured }: { featured: ReactNode }) {
     <>
       <section className="cp-guides-hero" aria-labelledby="guides-title">
         <div className="cp-container cp-guides-hero-inner">
-          <p className="cp-guides-eyebrow">{guidesIndexCopy.eyebrow}</p>
-          <h1 id="guides-title">{guidesIndexCopy.heading}</h1>
-          <p className="cp-guides-intro">{guidesIndexCopy.description}</p>
-          <div role="search" className="cp-guides-search">
+          <div className="cp-guides-hero-copy">
+            <h1 id="guides-title">{guidesIndexCopy.heading}</h1>
+            <p className="cp-guides-intro">{guidesIndexCopy.heroDescription}</p>
+          </div>
+          <form
+            role="search"
+            className="cp-guides-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              search();
+            }}
+          >
             <Input
               ref={input}
               type="search"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault();
-                  search();
-                }
-              }}
               aria-label={guidesIndexCopy.searchLabel}
               placeholder={guidesIndexCopy.searchPlaceholder}
             />
-            <CpButton onClick={search}>{guidesIndexCopy.searchButton}</CpButton>
-          </div>
+            <CpButton type="submit">{guidesIndexCopy.searchButton}</CpButton>
+          </form>
+        </div>
+      </section>
+      <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>
+        <div className="cp-container cp-guides-results-inner">
           <div className="cp-guides-topics" role="group" aria-label={guidesIndexCopy.topicsLabel}>
             {guidesIndexCopy.topics.map((item) => (
               <CpChip
@@ -73,10 +86,6 @@ export function GuidesIndexList({ featured }: { featured: ReactNode }) {
               </CpChip>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="cp-guides-results" aria-label={guidesIndexCopy.listLabel}>
-        <div className="cp-container cp-guides-results-inner">
           <p role="status" className="sr-only">
             {changed ? guidesIndexCopy.results(matches.length) : ''}
           </p>
@@ -91,17 +100,22 @@ export function GuidesIndexList({ featured }: { featured: ReactNode }) {
             </div>
           ) : null}
           {rows.length ? (
-            <ul ref={grid} className="cp-guides-grid">
-              {rows.map((guide) => (
-                <li key={guide.id}>
-                  <GuideIndexCard guide={guide} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <div className="cp-guides-browse-head">
+                <h2>{guidesIndexCopy.browseHeading}</h2>
+                <span>{guidesIndexCopy.count(matches.length)}</span>
+              </div>
+              <ul ref={grid} className="cp-guides-grid">
+                {rows.map((guide) => (
+                  <li key={guide.id}>
+                    <GuideIndexCard guide={guide} />
+                  </li>
+                ))}
+              </ul>
+            </>
           ) : null}
           {matches.filter((guide) => !guide.featured).length > limit ? (
             <CpButton
-              tone="outline"
               className="cp-guides-more"
               onClick={() => {
                 focusNew.current = rows.length;

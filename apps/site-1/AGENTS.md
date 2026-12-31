@@ -2,29 +2,16 @@
 
 These instructions apply to Figma foundation and page implementation work in
 this app. Keep the repository architecture and tenant/security invariants from
-[PLATFORM_CONTEXT.md](../../PLATFORM_CONTEXT.md). For a named page, read
-[DESIGN_NOTES.md](docs/DESIGN_NOTES.md) before coding.
+[PLATFORM_CONTEXT.md](../../PLATFORM_CONTEXT.md). Use the
+[storefront design system](docs/DESIGN_SYSTEM.md) for frame IDs, shared styles,
+component ownership and visual checks.
 
-1. **Scope.** Build only the page named in the prompt. Leave every other page
-   implementation unchanged. Modify shared infrastructure only when that page
-   needs it; scope styles to that page and report affected shared files. A
-   foundation-only task creates no pages.
-2. **Figma first.** Call `get_design_context` on both the desktop and mobile
-   frame before coding the named page; load the Figma design-to-code skill and
-   include its required `skillNames`. Inspect both screenshots. Retrieve visible
-   child nodes if a response is sparse. For Home use `60:3` and `195:2` in
-   file `6zUS2WZbQn6NUhyjesA584`, Website page `60:2`. For another page, use its
-   verified frame pair rather than Home's frames.
-3. **Mobile first.** Match the 390 frame, then the 1440 frame. Use fluid layout
-   between them, and verify no horizontal document scroll, including narrower
-   screens. Keep intended carousels within their own accessible scroll regions.
-   Fix overflow at its cause; clipping the document is not verification.
-4. **Tokens.** Use the shared Canadian Plans token stylesheet and its `cp-*`
-   utilities. Numeric colour/length definitions belong only in that central
-   token file: no hardcoded colours or px values in JSX, inline styles or page
-   CSS. Add a named token when required by verified Figma context. Percentages,
-   intrinsic sizing and calculations from tokens can express fluid geometry.
-   Opt new designs into `.cp-design`; keep shared/admin defaults intact.
+1. Work on the routes requested. Use the corresponding final frame for each route.
+2. Retrieve the Figma frame and its screenshot using the design-to-code skill.
+   Inspect visible child frames when the parent context is sparse.
+3. Compare desktop at 1440 pixels. Check responsive behavior at 390 and 360 pixels.
+   Keep keyboard-accessible horizontal scrolling inside the relevant component.
+4. Reuse the storefront tokens and shared components documented in the design system.
 5. **Rendering.** Server components by default. Introduce client components
    only for browser state, events or forms; keep server-only data/credentials
    outside browser bundles.
@@ -46,7 +33,7 @@ this app. Keep the repository architecture and tenant/security invariants from
    change it. Real integration is a separate authorized task with server-side
    validation and the platform's existing contracts.
 9. **Completion.** For an implemented page, screenshot it at 390 and 1440,
-   compare against the corresponding Figma screenshots, fix every in-scope
+   compare desktop against its final frame and inspect mobile reflow, fix every in-scope
    visual/asset mismatch, then report any remaining ambiguity or blocker.
    Verify interaction states, keyboard use, contrast, asset geometry and no
    horizontal scroll. Run checks appropriate to the change. If screenshot

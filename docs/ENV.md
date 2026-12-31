@@ -123,6 +123,13 @@ challenge. Hostname/provider configuration and a live verification on each
 published domain must be checked before release; local emulation is not evidence
 of live Cloudflare configuration.
 
+## Website chat assistant (Mahim)
+
+- `NEXT_PUBLIC_CHAT_URL` — public n8n Chat Trigger URL of the "Canadian Plans website chat" workflow (`…/webhook/<id>/chat`). Compiled at build time. Unset hides the chat bubble entirely.
+- `NEXT_PUBLIC_CHAT_STATUS_URL` — optional public n8n webhook that returns the instant "Let me check…" line and loading label shown while the answer is prepared. Unset skips that preview.
+
+Both are public endpoints; the n8n side enforces message length, per-session, per-minute and daily limits, allowed origins, and has no write access to the site or CRM. A callback request from the chat goes through the normal contact action with the Turnstile check, never through n8n.
+
 ## Per-endpoint rate limits (REQ 37)
 
 The public write surface carries a tighter per-endpoint budget on top of the
@@ -140,8 +147,13 @@ of the existing per-email/per-visitor OTP limits, which are unchanged.
 
 ## Sanity
 
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`
-- `NEXT_PUBLIC_SANITY_DATASET`
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` — `rzso02w8` (project "Canadian Plans")
+- `NEXT_PUBLIC_SANITY_DATASET` — `production`
+
+With both set, the guides (`/guides`, `/guides/<slug>`, the sitemap) come from
+Sanity's published documents, refreshed every 5 minutes, and the Studio at
+`/studio` opens. Unset, the site shows the guides kept in the repo. See
+[the guides spec](superpowers/specs/2026-12-02-guides-in-sanity.md).
 
 - `SANITY_PROJECT_ID`
 - `SANITY_DATASET`

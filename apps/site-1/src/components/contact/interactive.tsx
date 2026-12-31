@@ -11,247 +11,156 @@ import {
   SelectValue,
   Textarea,
 } from '@canadian-plans/ui';
-import { CpButton, type CpButtonTone } from '@canadian-plans/ui/canadian-plans';
+import { CpButton } from '@canadian-plans/ui/canadian-plans';
 import { contactCopy, contactTopics } from '@content/contact';
+import { sendContactMessage } from '@/app/(contact)/actions';
 import {
-  contactMessageMailto,
   validateContactMessage,
   type ContactMessageInput,
   type ContactMessageErrors,
-} from '@/lib/contact-preview';
+} from '@/lib/contact-form';
+import { useHumanChallenge } from '@/components/shared/human-challenge';
 
-// BUG-15 (owner decision 22 Oct 2026): no WhatsApp until a business number
-// exists, so every contact option is a plain link: the message form, phone or email.
-const optionHrefs = {
-  message: '#message-us',
-  call: contactCopy.callHref,
-  email: `mailto:${contactCopy.emailAddress}`,
-} as const;
-export function ContactOptionAction({
-  id,
-  label,
-  tone,
-}: {
-  id: keyof typeof optionHrefs;
-  label: string;
-  tone: CpButtonTone;
-}) {
-  return (
-    <CpButton asChild tone={tone}>
-      <a href={optionHrefs[id]}>{label}</a>
-    </CpButton>
-  );
-}
-export function ContactDirections() {
-  return (
-    <a
-      className="cp-contact-directions"
-      href={contactCopy.office.directionsHref}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {contactCopy.office.directions}
-    </a>
-  );
-}
+const empty: ContactMessageInput = { name: '', email: '', topic: '', reference: '', message: '' };
 
-// REL-33 interim (owner decision 22 Oct 2026): the real lookup lives at /track,
-// so this panel links there instead of running a stub form.
-export function ContactTrackingForm() {
-  return (
-    <section
-      id="track-order"
-      className="cp-contact-tracking cp-contact-panel"
-      aria-labelledby="contact-track-title"
-    >
-      <h2 id="contact-track-title">{contactCopy.track.title}</h2>
-      <p className="cp-contact-track-description">{contactCopy.track.description}</p>
-      <CpButton asChild scale="large">
-        <a href={contactCopy.track.href}>{contactCopy.track.submit}</a>
-      </CpButton>
-      <p className="cp-contact-track-help">{contactCopy.track.help}</p>
-    </section>
-  );
-}
-
-export function ContactMessageAndHelp() {
-  const [values, setValues] = useState<ContactMessageInput>({
-    name: '',
-    email: '',
-    phone: '',
-    topic: '',
-    message: '',
-  });
+export function ContactMessageForm() {
+  const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<ContactMessageErrors>({});
   const [feedback, setFeedback] = useState('');
+  const [sending, setSending] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const pending = useRef(false);
+  const submission = useRef<string | undefined>(undefined);
+  const { run, challenge } = useHumanChallenge();
+  const copy = contactCopy.message;
+
   function update(field: keyof ContactMessageInput, value: string) {
+    if (pending.current) return;
+    submission.current = undefined;
     setValues((old) => ({ ...old, [field]: value }));
     setErrors((old) => ({ ...old, [field]: undefined }));
     setFeedback('');
   }
-  function submit(event: FormEvent<HTMLFormElement>) {
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending.current) return;
+    setFeedback('');
     const nextErrors = validateContactMessage(values);
     setErrors(nextErrors);
-    setFeedback('');
-    const first = Object.keys(nextErrors)[0];
-    if (first) {
-      form.current?.querySelector<HTMLElement>(`#contact-${first}`)?.focus();
+    const firstError = Object.keys(nextErrors)[0];
+    if (firstError) {
+      form.current?.querySelector<HTMLElement>(`#contact-${firstError}`)?.focus();
       return;
     }
-    // REL-33 interim: hand the message to the visitor's email app.
-    window.location.assign(contactMessageMailto(values));
-    setFeedback(contactCopy.message.result);
+    pending.current = true;
+    setSending(true);
+    const idempotencyKey = (submission.current ??= crypto.randomUUID());
+    try {
+      const result = await run('lead-save', (turnstileToken) =>
+        sendContactMessage({ input: values, idempotencyKey, turnstileToken }),
+      );
+      if (result.ok) {
+        submission.current = undefined;
+        setValues(empty);
+        setFeedback(copy.result);
+      } else {
+        setFeedback('message' in result ? result.message : copy.failed);
+      }
+    } finally {
+      pending.current = false;
+      setSending(false);
+    }
   }
+
   return (
-    <>
-      <form
-        ref={form}
-        id="message-us"
-        className="cp-contact-message cp-contact-panel"
-        method="post"
-        noValidate
-        onSubmit={submit}
-        aria-labelledby="contact-message-title"
-      >
-        <h2 id="contact-message-title">{contactCopy.message.title}</h2>
-        <fieldset className="cp-contact-message-fields">
-          <div className="cp-contact-field-row">
-            <FormField id="contact-name" label={contactCopy.message.name.label} error={errors.name}>
-              <Input
-                className="cp-contact-input"
-                name="name"
-                value={values.name}
-                onChange={(event) => update('name', event.target.value)}
-                placeholder={contactCopy.message.name.placeholder}
-                required
-                maxLength={200}
-                autoComplete="name"
-              />
-            </FormField>
-            <FormField
-              id="contact-email"
-              label={contactCopy.message.email.label}
-              error={errors.email}
-            >
-              <Input
-                className="cp-contact-input"
-                name="email"
-                type="email"
-                value={values.email}
-                onChange={(event) => update('email', event.target.value)}
-                placeholder={contactCopy.message.email.placeholder}
-                required
-                maxLength={254}
-                autoComplete="email"
-              />
-            </FormField>
-          </div>
-          <div className="cp-contact-field-row">
-            <div className="cp-contact-phone-field">
-              <FormField
-                id="contact-phone"
-                label={contactCopy.message.phone.label}
-                hint={contactCopy.message.phone.hint}
-                error={errors.phone}
-              >
-                <Input
-                  className="cp-contact-input"
-                  name="phone"
-                  type="tel"
-                  value={values.phone}
-                  onChange={(event) => update('phone', event.target.value)}
-                  placeholder={contactCopy.message.phone.placeholder}
-                  maxLength={40}
-                  autoComplete="tel"
-                />
-              </FormField>
-              <span className="cp-contact-phone-optional">
-                {contactCopy.message.phone.optional}
-              </span>
-            </div>
-            <Select
-              name="topic"
-              required
-              value={values.topic}
-              onValueChange={(value) => update('topic', value)}
-            >
-              <FormField
-                id="contact-topic"
-                label={contactCopy.message.topic.label}
-                error={errors.topic}
-              >
-                <SelectTrigger className="cp-contact-input cp-contact-topic">
-                  <SelectValue placeholder={contactCopy.message.topic.placeholder} />
-                  <span aria-hidden="true">{contactCopy.message.topic.indicator}</span>
-                </SelectTrigger>
-              </FormField>
-              <SelectContent className="cp-design cp-contact-topic-menu">
-                {contactTopics.map((topic) => (
-                  <SelectItem key={topic.value} value={topic.value}>
-                    {topic.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <FormField
-            id="contact-message"
-            label={contactCopy.message.message.label}
-            error={errors.message}
-          >
+    <form
+      ref={form}
+      id="message-us"
+      className="cp-contact-message"
+      method="post"
+      noValidate
+      onSubmit={submit}
+      aria-labelledby="contact-message-title"
+    >
+      <h2 id="contact-message-title">{copy.title}</h2>
+      <p className="cp-contact-required">{copy.required}</p>
+      <fieldset className="cp-contact-fields" disabled={sending}>
+        <FormField id="contact-name" label={copy.name.label} error={errors.name}>
+          <Input
+            name="name"
+            value={values.name}
+            onChange={(e) => update('name', e.target.value)}
+            placeholder={copy.name.placeholder}
+            required
+            maxLength={160}
+            autoComplete="name"
+          />
+        </FormField>
+        <FormField id="contact-email" label={copy.email.label} error={errors.email}>
+          <Input
+            name="email"
+            type="email"
+            value={values.email}
+            onChange={(e) => update('email', e.target.value)}
+            placeholder={copy.email.placeholder}
+            required
+            maxLength={254}
+            autoComplete="email"
+          />
+        </FormField>
+        <Select
+          name="topic"
+          required
+          disabled={sending}
+          value={values.topic}
+          onValueChange={(value) => update('topic', value)}
+        >
+          <FormField id="contact-topic" label={copy.topic.label} error={errors.topic}>
+            <SelectTrigger>
+              <SelectValue placeholder={copy.topic.placeholder} />
+            </SelectTrigger>
+          </FormField>
+          <SelectContent className="cp-design">
+            {contactTopics.map((topic) => (
+              <SelectItem key={topic.value} value={topic.value}>
+                {topic.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <FormField id="contact-reference" label={copy.reference.label} error={errors.reference}>
+          <Input
+            name="reference"
+            value={values.reference}
+            onChange={(e) => update('reference', e.target.value)}
+            placeholder={copy.reference.placeholder}
+            maxLength={80}
+          />
+        </FormField>
+        <div className="cp-contact-message-field">
+          <FormField id="contact-message" label={copy.message.label} error={errors.message}>
             <Textarea
-              className="cp-contact-input cp-contact-textarea"
               name="message"
               value={values.message}
-              onChange={(event) => update('message', event.target.value)}
-              placeholder={contactCopy.message.message.placeholder}
+              onChange={(e) => update('message', e.target.value)}
+              placeholder={copy.message.placeholder}
               required
               maxLength={4000}
             />
           </FormField>
-        </fieldset>
-        <CpButton type="submit" scale="large">
-          {contactCopy.message.submit}
-        </CpButton>
-        <p role="status" className={feedback ? 'cp-contact-feedback' : 'sr-only'}>
-          {feedback}
-        </p>
-      </form>
-      <aside
-        id="quick-help"
-        className="cp-contact-help cp-contact-panel"
-        aria-labelledby="contact-help-title"
-      >
-        <h2 id="contact-help-title">{contactCopy.quickHelp.title}</h2>
-        {contactCopy.quickHelp.links.map((link) =>
-          'href' in link ? (
-            <a className="cp-contact-help-link" key={link.label} href={link.href}>
-              {link.label}
-              <span aria-hidden="true">{contactCopy.quickHelp.arrow}</span>
-            </a>
-          ) : (
-            <button
-              className="cp-contact-help-link"
-              key={link.label}
-              type="button"
-              onClick={() => {
-                update('topic', link.topic);
-                document.getElementById('message-us')?.scrollIntoView({
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? 'instant'
-                    : 'smooth',
-                });
-                document.getElementById('contact-message')?.focus({ preventScroll: true });
-              }}
-            >
-              {link.label}
-              <span aria-hidden="true">{contactCopy.quickHelp.arrow}</span>
-            </button>
-          ),
-        )}
-      </aside>
-    </>
+        </div>
+      </fieldset>
+      <p className="cp-contact-caution">
+        {copy.caution} <a href={copy.privacy.href}>{copy.privacy.label}</a>
+      </p>
+      {challenge}
+      <CpButton type="submit" scale="large" disabled={sending}>
+        {sending ? copy.sending : copy.submit}
+      </CpButton>
+      <p role="status" className={feedback ? 'cp-contact-feedback' : 'sr-only'}>
+        {feedback}
+      </p>
+    </form>
   );
 }

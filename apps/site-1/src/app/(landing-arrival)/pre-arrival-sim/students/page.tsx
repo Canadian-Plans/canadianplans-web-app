@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
-import { arrivalChrome } from '@content/pre-arrival';
-import { siteChromeWithPromo, siteFooter } from '@content/site-chrome';
-import { studentsLanding, studentsPlanHeading } from '@content/landing/students';
+import { finalSiteFooter, siteChrome } from '@content/site-chrome';
+import { studentsLanding } from '@content/landing/students';
 import { Footer } from '@/components/shared/chrome';
 import { SiteHeader } from '@/components/shared/site-header';
-import { PlanPicker } from '@/components/pre-arrival/interactive';
 import { componentAssets } from '@content/components';
-import { LandingPage } from '@/components/landing/landing-page';
+import { FinalStudentsPage } from '@/components/landing/students/final-page';
 import { pageMetadata } from '@/lib/page-metadata';
 import { publicRobots } from '@/lib/seo';
 
@@ -25,18 +23,14 @@ export default function StudentsPage() {
       <a className="cp-arrival-skip" href={`#${page.mainId}`}>
         {page.skip}
       </a>
-      <SiteHeader
-        planHref="#plans"
-        content={siteChromeWithPromo(arrivalChrome.promo, {
-          label: 'See home internet →',
-          href: '/home-internet',
-        })}
+      <SiteHeader planHref="#plans" content={siteChrome} />
+      <FinalStudentsPage />
+      <Footer
+        brand={siteFooterBrand}
+        content={finalSiteFooter}
+        assets={componentAssets}
+        brandHref="/"
       />
-      <LandingPage
-        content={page}
-        slots={{ plans: <PlanPicker defaultAudience="student" heading={studentsPlanHeading} /> }}
-      />
-      <Footer brand={siteFooterBrand} content={siteFooter} assets={componentAssets} brandHref="/" />
     </>
   );
 }

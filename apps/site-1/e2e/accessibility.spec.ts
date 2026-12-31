@@ -71,7 +71,7 @@ test('no serious or critical axe violations on any step of the order form', asyn
   await expectNoBlockingViolations(page, 'documents');
 
   await continueFromDocuments(page);
-  await expect(page.getByRole('heading', { name: 'Review and confirm' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Review and send' })).toBeVisible();
   await expectNoBlockingViolations(page, 'review');
 
   await acceptTermsAndPlaceOrder(page);

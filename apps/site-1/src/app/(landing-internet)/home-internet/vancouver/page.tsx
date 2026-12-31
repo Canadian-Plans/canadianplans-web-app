@@ -13,5 +13,5 @@ export const metadata: Metadata = pageMetadata(page.path, {
 });
 
 export default function VancouverInternetPage() {
-  return <InternetLanding page={page} region="Vancouver" plans={provinceInternetPlans('BC')} />;
+  return <InternetLanding page={page} plans={provinceInternetPlans('BC')} />;
 }

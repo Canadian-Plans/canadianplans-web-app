@@ -11,6 +11,7 @@ import {
 import { SITE_KEY, STUB_PORT } from './config';
 import { handleControl } from './control';
 import { StubError, header, reply, type Reply, type StubRequest } from './http';
+import { createIdentityUpload, submitIdentity } from './identity';
 import { createLead, readLead, updateLead } from './leads';
 import { state, type PlannedFailure } from './state';
 import {
@@ -40,6 +41,8 @@ type Handler = (request: StubRequest, ...params: string[]) => Reply;
 const ROUTES: readonly (readonly [string, RegExp, Handler])[] = [
   ['GET', /^\/plans$/, listPlans],
   ['POST', /^\/leads$/, createLead],
+  ['POST', /^\/leads\/([^/]+)\/identity\/uploads$/, createIdentityUpload],
+  ['POST', /^\/leads\/([^/]+)\/identity$/, submitIdentity],
   ['GET', /^\/leads\/([^/]+)$/, readLead],
   ['PATCH', /^\/leads\/([^/]+)$/, updateLead],
   ['POST', /^\/uploads\/intents$/, createUploadIntent],
@@ -199,7 +202,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     path: request.path,
     idempotencyKey: header(request, 'idempotency-key') ?? null,
     botAction: action,
-    body: request.body ?? null,
+    // The fixture only needs proof of the method and success for identity requests.
+    body: /\/identity(?:\/|$)/.test(request.path) ? null : (request.body ?? null),
     status: answer?.status ?? 0,
   });
   if (answer) send(res, answer);

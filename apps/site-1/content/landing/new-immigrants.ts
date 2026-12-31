@@ -1,3 +1,4 @@
+import { finalArtwork } from '../final-artwork';
 import {
   advisorHours,
   landingBreadcrumb,
@@ -42,6 +43,7 @@ export const newImmigrantsLanding: LandingPageContent = {
     price: '$35',
     priceSuffix: '/mo',
     photo: 'PHOTO · family with suitcases at arrivals, one of them on the phone',
+    image: finalArtwork.travellerWide,
     highlights: ['Order from any country', 'No credit check', 'Nothing paid online'],
   },
   byline: 'Updated 23 October 2026 · Checked by a Canadian Plans plan advisor',
